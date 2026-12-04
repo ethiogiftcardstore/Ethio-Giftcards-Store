@@ -8,16 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/poster-light.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@400;700&family=Sora:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@400;700&family=Sora:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Ethiopic:wght@400;700&family=Sora:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Ethiopic:wght@400;700&family=Sora:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--glow:62,224,255;--bg:#060a13;--surface:rgba(16,28,50,.7);--soft:rgba(14,24,44,.8);--text:#eaf2ff;--muted:#93a4bf;--line:rgba(110,170,255,.17);--accent:#5cc8ff;--gold:#ffc83d;--on-accent:#04121f;--a1:rgba(var(--glow),.2);--a2:rgba(43,89,255,.28);--a3:rgba(255,200,61,.08);color-scheme:dark}
 [data-theme=light]{--glow:36,70,122;--bg:#f3f6fb;--surface:rgba(255,255,255,.85);--soft:#e9eef7;--text:#14223a;--muted:#5f6f88;--line:#d9e0ec;--accent:#24467a;--gold:#e0a400;--on-accent:#fff;--a1:rgba(80,150,255,.16);--a2:rgba(36,70,122,.1);--a3:rgba(245,184,0,.12);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Manrope,ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
-html[lang=am] body{font-family:Nyala,"Noto Sans Ethiopic",Manrope,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'Plus Jakarta Sans',ui-sans-serif,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+html[lang=am] body{font-family:Nyala,"Noto Sans Ethiopic",'Plus Jakarta Sans',sans-serif}
 button,input,a{font:inherit}a{color:inherit;text-decoration:none}button{color:inherit}
 :focus-visible{outline:2px solid rgb(var(--glow));outline-offset:3px;border-radius:8px}
 .wrap{width:min(1120px,calc(100% - 64px));margin:auto}
@@ -38,15 +38,15 @@ button,input,a{font:inherit}a{color:inherit;text-decoration:none}button{color:in
 .brand{display:flex;flex:none;align-items:center;gap:11px;padding:4px 0}
 .logo{display:block;width:auto;height:46px;flex:none;transform-origin:left center;filter:drop-shadow(0 5px 10px rgba(var(--glow),.3));transition:transform .45s var(--ease)}
 .wordmark{display:flex;flex-direction:column;line-height:1}
-.wordmark b{font:800 20px/1 Sora,Manrope,sans-serif;letter-spacing:.07em;color:var(--text)}
-.wordmark i{margin-top:5px;font:800 8.5px/1 Manrope,sans-serif;font-style:normal;letter-spacing:.34em;color:var(--gold);white-space:nowrap}
+.wordmark b{font:800 20px/1 Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:.07em;color:var(--text)}
+.wordmark i{margin-top:5px;font:800 9.5px/1 'Plus Jakarta Sans',sans-serif;font-style:normal;letter-spacing:.34em;color:var(--gold);white-space:nowrap}
 .scrolled .logo{transform:scale(.88)}.brand:hover .logo{transform:rotate(-6deg) scale(1.06)}
-nav.main{position:relative;display:flex;gap:26px;color:var(--muted);font-size:13px;font-weight:700}
+nav.main{position:relative;display:flex;gap:26px;color:var(--muted);font-size:14px;font-weight:700}
 nav.main a{padding:8px 2px;transition:color .25s}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
 .nav-ink{position:absolute;left:0;bottom:0;height:2px;width:var(--w,0);transform:translateX(var(--x,0));border-radius:2px;background:linear-gradient(90deg,var(--gold),rgb(var(--glow)));box-shadow:0 0 10px rgba(var(--glow),.8);transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s}
 .actions{display:flex;gap:9px}
 .control,.account{min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.control{display:inline-flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer;font-size:12px;font-weight:800;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.control{display:inline-flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer;font-size:13px;font-weight:800;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
 .control:hover{border-color:rgba(var(--glow),.6);box-shadow:0 0 18px rgba(var(--glow),.25)}.control:active{transform:scale(.94)}
 .theme-symbol{display:inline-block;width:16px;text-align:center;font-size:17px;transition:transform .5s var(--ease)}
 [data-theme=dark] .theme-symbol{transform:rotate(180deg) scale(1.12)}
@@ -57,26 +57,26 @@ nav.main a{padding:8px 2px;transition:color .25s}nav.main a:hover,nav.main a[ari
 .account span::after{left:2px;bottom:1px;width:13px;height:7px;border-radius:8px 8px 3px 3px}
 /* hero */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px;padding:56px 0 38px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .eyebrow::before{content:"";width:22px;height:3px;border-radius:99px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-h1{max-width:570px;margin:14px 0 16px;font:800 clamp(38px,5vw,58px)/1.06 Sora,Manrope,sans-serif;letter-spacing:-.045em}
+h1{max-width:570px;margin:14px 0 16px;font:800 clamp(38px,5vw,58px)/1.06 Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em}
 html[lang=am] h1{font-family:Nyala,"Noto Sans Ethiopic",sans-serif;letter-spacing:0}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .w>span{display:inline-block}
 .copy{max-width:510px;margin:0;color:var(--muted)}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:26px}
-.primary{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:13px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:800;box-shadow:0 0 0 1px rgba(var(--glow),.4),0 10px 28px rgba(var(--glow),.35);transition:transform .3s var(--ease),box-shadow .3s}
+.primary{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:13px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:800;box-shadow:0 0 0 1px rgba(var(--glow),.4),0 10px 28px rgba(var(--glow),.35);transition:transform .3s var(--ease),box-shadow .3s}
 .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-110%)}
 .primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(var(--glow),.6),0 14px 36px rgba(var(--glow),.5)}
 .primary:hover::after{transform:translateX(110%);transition:transform .7s var(--ease)}
 .primary:active{transform:scale(.96)}
 .primary .arr{display:inline-block;transition:transform .3s var(--ease)}.primary:hover .arr{transform:translateX(4px)}
-.text-link{font-size:13px;font-weight:800;color:var(--muted);transition:color .25s}.text-link:hover{color:var(--text)}
+.text-link{font-size:14px;font-weight:800;color:var(--muted);transition:color .25s}.text-link:hover{color:var(--text)}
 .text-link .arr{display:inline-block;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
 .showcase{position:relative;aspect-ratio:16/9;perspective:900px}
 .showcase::before{content:"";position:absolute;inset:6% 4%;border-radius:30px;background:rgba(var(--glow),.45);filter:blur(34px);opacity:.5;animation:pulse 5s ease-in-out infinite}
-.kicker{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.kicker{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .tilt{position:absolute;inset:0;overflow:hidden;border-radius:22px;background:#e9eef7;box-shadow:0 0 0 1px rgba(var(--glow),.35),0 24px 60px rgba(var(--glow),.3);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease)}
 .hero-video{display:block;width:100%;height:100%;object-fit:cover}
 /* hero: video covers the full width; sharp video stays page-sized, a blurred copy fills the sides */
@@ -90,7 +90,7 @@ html[lang=am] h1{font-family:Nyala,"Noto Sans Ethiopic",sans-serif;letter-spacin
 @media(max-width:760px){main .hero{min-height:0;padding:34px 0;margin:0 0 20px}.bg-video{width:100%;left:50%}.hero-bg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 55%,transparent))}[data-theme=dark] .hero-bg::after{background:linear-gradient(180deg,rgba(6,10,19,.8),rgba(6,10,19,.5))}}
 /* delivery note + payment ticker (full-width, round icons with names) */
 .trust{margin:0 0 40px}
-.deliver{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;font-size:14px;color:var(--text)}
+.deliver{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;font-size:15px;color:var(--text)}
 .deliver svg{flex:none;width:22px;height:22px;stroke:var(--gold)}
 .deliver strong{font-weight:800}
 .ticker{position:relative;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;padding:14px 0;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -105,25 +105,25 @@ html[lang=am] h1{font-family:Nyala,"Noto Sans Ethiopic",sans-serif;letter-spacin
 @keyframes tick{to{transform:translateX(-50%)}}
 .ticker.static{-webkit-mask-image:none;mask-image:none}
 .ticker.static .tick-track{animation:none;width:auto;justify-content:center;flex-wrap:wrap;gap:12px 0;padding:0 16px}
-@media(max-width:760px){.trust{margin-bottom:30px}.deliver{font-size:13px}.tick{margin-right:44px;font-size:15px}.tick-ico{width:34px;height:34px}.tick-logo{height:40px;padding:5px 12px}}
+@media(max-width:760px){.trust{margin-bottom:30px}.deliver{font-size:14px}.tick{margin-right:44px;font-size:16px}.tick-ico{width:34px;height:34px}.tick-logo{height:40px;padding:5px 12px}}
 [data-theme=dark] .bg-light,[data-theme=light] .bg-dark{display:none}
 /* steps */
-.steps{display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:0 0 42px;color:var(--muted);font-size:11px;font-weight:700}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:0 0 42px;color:var(--muted);font-size:12px;font-weight:700}
 .step{display:inline-flex;align-items:center;gap:8px}
-.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-size:10px;transition:transform .5s var(--ease) calc(var(--i)*.35s),opacity .4s calc(var(--i)*.35s)}
+.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-size:11px;transition:transform .5s var(--ease) calc(var(--i)*.35s),opacity .4s calc(var(--i)*.35s)}
 .step-sep{width:26px;height:1px;background:linear-gradient(90deg,var(--gold),rgb(var(--glow)));transform-origin:left;transition:transform .6s var(--ease) calc(var(--i)*.35s + .25s)}
 .js .steps:not(.in) b{transform:scale(.5);opacity:0}.js .steps:not(.in) .step-sep{transform:scaleX(0)}
 /* catalog */
 .catalog{padding:30px 0 48px;border-top:1px solid var(--line)}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
-h2{margin:5px 0 0;font:800 25px/1.2 Sora,Manrope,sans-serif;letter-spacing:-.035em}
+h2{margin:5px 0 0;font:800 25px/1.2 Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:-.035em}
 html[lang=am] h2{font-family:Nyala,"Noto Sans Ethiopic",sans-serif}
 .search{display:flex;align-items:center;gap:9px;width:228px;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:width .5s var(--ease),border-color .3s,box-shadow .3s}
 .search:focus-within{width:290px;border-color:rgba(var(--glow),.7);box-shadow:0 0 20px rgba(var(--glow),.25)}
 .search-mark{position:relative;width:16px;height:16px;flex:none;color:var(--muted)}
 .search-mark::before{content:"";position:absolute;left:1px;top:1px;width:9px;height:9px;border:1.6px solid currentColor;border-radius:50%}
 .search-mark::after{content:"";position:absolute;left:10px;top:10px;width:5px;height:1.6px;background:currentColor;transform:rotate(45deg);transform-origin:left center}
-.search input{width:100%;min-width:0;border:0;outline:0;color:var(--text);background:transparent;font-size:12px}
+.search input{width:100%;min-width:0;border:0;outline:0;color:var(--text);background:transparent;font-size:13px}
 .search input::placeholder{color:var(--muted);opacity:1}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 .product{position:relative;isolation:isolate;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--surface);transition:transform .45s var(--ease),border-color .3s,box-shadow .4s,opacity .22s}
@@ -135,12 +135,12 @@ html[lang=am] h2{font-family:Nyala,"Noto Sans Ethiopic",sans-serif}
 .art img{display:block;width:100%;height:152px;object-fit:contain;transition:transform .7s var(--ease)}.product:hover .art img{transform:scale(1.07)}
 .roblox{background:#3155f6}.league{background:#080a0e}.sea{background:#000}.overwatch{background:#fff}
 .product-info{position:relative;z-index:2;padding:13px 14px 15px}
-.category{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.product-title{margin:4px 0 13px;font-size:14px;font-weight:800}
-.product-link{display:inline-flex;gap:6px;color:var(--accent);font-size:11px;font-weight:800}
+.category{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.product-title{margin:4px 0 13px;font-size:15px;font-weight:800}
+.product-link{display:inline-flex;gap:6px;color:var(--accent);font-size:12px;font-weight:800}
 .product-link .arr{display:inline-block;transition:transform .35s var(--ease)}.product:hover .arr{transform:translate(3px,-3px)}
-.empty{display:none;padding:25px 0;color:var(--muted);font-size:13px}.empty.visible{display:block;animation:rise .5s var(--ease)}
-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0 21px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.empty{display:none;padding:25px 0;color:var(--muted);font-size:14px}.empty.visible{display:block;animation:rise .5s var(--ease)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0 21px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 footer nav{display:flex;gap:19px}footer a{transition:color .25s}footer a:hover{color:var(--text)}
 /* motion */
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
@@ -153,7 +153,7 @@ footer nav{display:flex;gap:19px}footer a{transition:color .25s}footer a:hover{c
 .reveal.in{animation:rise .8s var(--ease) backwards;animation-delay:var(--d,0ms)}
 .swap main,.swap nav.main{opacity:0;transform:translateY(6px)}main,nav.main{transition:opacity .2s,transform .2s}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:2}
-@media(max-width:760px){.wrap{width:min(100% - 36px,560px)}.bar{min-height:72px;gap:10px}.logo{height:40px}.wordmark b{font-size:17px}.wordmark i{font-size:7.5px}nav.main{display:none}.hero{grid-template-columns:1fr;gap:25px;padding:40px 0 28px}.steps{gap:8px;padding-bottom:30px}.step-sep{width:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.art,.art img{min-height:130px;height:130px}}
+@media(max-width:760px){.wrap{width:min(100% - 36px,560px)}.bar{min-height:72px;gap:10px}.logo{height:40px}.wordmark b{font-size:17px}.wordmark i{font-size:8.5px}nav.main{display:none}.hero{grid-template-columns:1fr;gap:25px;padding:40px 0 28px}.steps{gap:8px;padding-bottom:30px}.step-sep{width:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.art,.art img{min-height:130px;height:130px}}
 @media(max-width:460px){.wrap{width:calc(100% - 28px)}.actions{gap:6px}.control{padding:0 9px}.section-head{align-items:start;flex-direction:column;gap:13px}.search,.search:focus-within{width:100%}.product-info{padding:11px}footer{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js [data-enter],.js .reveal,.js .w>span{opacity:1!important;transform:none!important}.js .steps b{opacity:1;transform:none}.js .steps .step-sep{transform:none}}
 /* nav fix: sections can reach the top, header offset is measured, phones get a nav row */
@@ -164,11 +164,11 @@ nav.main a{white-space:nowrap}
 .product-title{margin-bottom:10px}
 .prices{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px}
 .prices li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
-.opt b{display:block;font-size:12px;font-weight:800}
-.opt small{display:block;margin-top:2px;color:var(--muted);font-size:10px;font-weight:600;line-height:1.3}
-.price{flex:none;white-space:nowrap;color:var(--accent);font:800 13px/1 Sora,Manrope,sans-serif}
-.price i{font:700 10px/1 Manrope,sans-serif;font-style:normal;color:var(--muted)}
-@media(max-width:460px){.prices li{padding:7px 8px;gap:6px}.opt b{font-size:11px}.price{font-size:12px}}
+.opt b{display:block;font-size:13px;font-weight:800}
+.opt small{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:600;line-height:1.3}
+.price{flex:none;white-space:nowrap;color:var(--accent);font:800 14px/1 Sora,'Plus Jakarta Sans',sans-serif}
+.price i{font:700 11px/1 'Plus Jakarta Sans',sans-serif;font-style:normal;color:var(--muted)}
+@media(max-width:460px){.prices li{padding:7px 8px;gap:6px}.opt b{font-size:12px}.price{font-size:13px}}
 /* prices live in the explore dialog, not on the cards */
 .product .prices{display:none}
 .product{cursor:pointer}
@@ -181,13 +181,13 @@ dialog.detail[open]{animation:rise .35s var(--ease)}
 .detail-art{display:block;height:150px;overflow:hidden}
 .detail-art img{display:block;width:100%;height:150px;object-fit:contain}
 .detail-body{padding:16px 18px 20px}
-.detail-body h3{margin:4px 0 14px;font:800 21px/1.2 Sora,Manrope,sans-serif;letter-spacing:-.03em}
+.detail-body h3{margin:4px 0 14px;font:800 21px/1.2 Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em}
 dialog.detail .prices{display:grid;margin:0;gap:9px}
 dialog.detail .prices li{padding:12px 14px;border-radius:12px}
-dialog.detail .opt b{font-size:14px}
-dialog.detail .opt small{font-size:11px}
+dialog.detail .opt b{font-size:15px}
+dialog.detail .opt small{font-size:12px}
 dialog.detail .price{font-size:16px}
-dialog.detail .price i{font-size:11px}
+dialog.detail .price i{font-size:12px}
 .detail-close{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);backdrop-filter:blur(8px);font-size:20px;line-height:1;cursor:pointer;transition:transform .25s var(--ease),border-color .25s}
 .detail-close:hover{border-color:rgba(var(--glow),.6)}.detail-close:active{transform:scale(.9)}
 .tick-logo.dark{background:#000;box-shadow:0 0 0 1px rgba(255,200,61,.25)}
@@ -196,7 +196,7 @@ dialog.detail .price i{font-size:11px}
 .detail-close{position:sticky;top:10px;right:auto;margin:10px 10px -44px auto}
 .pay{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .pay-tabs{display:flex;gap:4px;margin:10px 0 12px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
-.pay-tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 6px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.pay-tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 6px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:13px;font-weight:800;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
 .pay-tab:hover{color:var(--text)}
 .pay-tab[aria-selected=true]{background:var(--accent);color:var(--on-accent);box-shadow:0 0 14px rgba(var(--glow),.35)}
 .pay-tab .pico{flex:none;width:24px;height:24px;overflow:hidden;border-radius:50%;background:#fff}
@@ -206,31 +206,31 @@ dialog.detail .price i{font-size:11px}
 .pay-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
 .pay-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}
 .pay-row+.pay-row{border-top:1px solid var(--line)}
-.pay-row small{display:block;color:var(--muted);font-size:11px;font-weight:600}
-.pay-row b{display:block;margin-top:2px;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.pay-row small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.pay-row b{display:block;margin-top:2px;font-size:15px;font-weight:800;overflow-wrap:anywhere}
 .pay-row b.num{font:800 16px/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em}
-.copy-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-size:11px;font-weight:800;transition:transform .2s var(--ease),border-color .25s,color .25s}
+.copy-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-size:12px;font-weight:800;transition:transform .2s var(--ease),border-color .25s,color .25s}
 .copy-btn:hover{border-color:rgba(var(--glow),.6)}.copy-btn:active{transform:scale(.94)}
 .copy-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .copy-btn .ck{display:none}.copy-btn.ok{border-color:#1fb36b;color:#1fb36b}.copy-btn.ok .cp{display:none}.copy-btn.ok .ck{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:460px){.pay-row{padding:11px 12px}.pay-row b.num{font-size:15px}}
+@media(max-width:460px){.pay-row{padding:11px 12px}.pay-row b.num{font-size:16px}}
 .pay-tab{overflow:hidden}.pay-tab .plogo{max-width:100%;height:24px;padding:4px 6px;min-width:0}.pay-tab .plogo img{max-width:100%;object-fit:contain}.pay-tab#tab-mpesa{flex:1.25}
-@media(max-width:460px){.pay-tab{gap:5px;font-size:11px;padding:0 4px}}
+@media(max-width:460px){.pay-tab{gap:5px;font-size:12px;padding:0 4px}}
 /* USDT panel */
 .net-chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 0}
-.net-chip{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.net-chip{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .net-chip:hover{color:var(--text);border-color:rgba(var(--glow),.6)}
 .net-chip[aria-pressed=true]{background:var(--accent);border-color:transparent;color:var(--on-accent)}
 .pay-qr{display:grid;place-items:center;padding:14px 14px 4px}
 .pay-qr img{display:block;width:176px;height:176px;padding:8px;border-radius:14px;background:#fff;image-rendering:pixelated}
-.pay-row .sub{display:block;margin-top:1px;color:var(--muted);font-size:11px;font-weight:600}
-.pay-row b.addr{font-size:13px;letter-spacing:.01em}
-.pay-note{margin:0;padding:10px 14px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.45}
+.pay-row .sub{display:block;margin-top:1px;color:var(--muted);font-size:12px;font-weight:600}
+.pay-row b.addr{font-size:14px;letter-spacing:.01em}
+.pay-note{margin:0;padding:10px 14px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.45}
 .pay-tab .pico.pad img{object-fit:contain;padding:3px}
 @media(max-width:460px){.pay-tabs{display:grid;grid-template-columns:1fr 1fr}.pay-tab#tab-mpesa{flex:none}}
-.pw{flex:none;text-align:right}.usd{display:block;margin-top:4px;color:var(--muted);font-size:11px;font-weight:700}
-.pay-row b.rate{font-size:15px}
+.pw{flex:none;text-align:right}.usd{display:block;margin-top:4px;color:var(--muted);font-size:12px;font-weight:700}
+.pay-row b.rate{font-size:16px}
 .net-chip{display:inline-flex;align-items:center;gap:7px;padding-left:7px}
 .nico{flex:none;display:block;width:20px;height:20px;overflow:hidden;border-radius:50%}
 .nico img{display:block;width:100%;height:100%;object-fit:cover}
@@ -243,23 +243,23 @@ dialog.detail .prices li.sel::before{border-color:var(--accent);background:radia
 .pay-row b.amt{font-size:18px;color:var(--accent)}
 /* exchange rate strip */
 .rate-strip{position:relative;z-index:49;display:flex;justify-content:center;padding:10px 16px 0}
-.rate-box{--g:34,214,120;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(var(--g),.8);border-radius:12px;background:rgba(var(--g),.12);color:var(--muted);font-size:13px;font-weight:700;box-shadow:0 0 0 1px rgba(var(--g),.25),0 0 18px rgba(var(--g),.55),0 0 42px rgba(var(--g),.25),inset 0 0 14px rgba(var(--g),.18);animation:rateGlow 2.6s ease-in-out infinite}
-.rate-box b{font:800 14px/1 Sora,Manrope,sans-serif;color:#3df098;letter-spacing:.01em;white-space:nowrap}
+.rate-box{--g:34,214,120;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(var(--g),.8);border-radius:12px;background:rgba(var(--g),.12);color:var(--muted);font-size:14px;font-weight:700;box-shadow:0 0 0 1px rgba(var(--g),.25),0 0 18px rgba(var(--g),.55),0 0 42px rgba(var(--g),.25),inset 0 0 14px rgba(var(--g),.18);animation:rateGlow 2.6s ease-in-out infinite}
+.rate-box b{font:800 15px/1 Sora,'Plus Jakarta Sans',sans-serif;color:#3df098;letter-spacing:.01em;white-space:nowrap}
 .rate-box i{font-style:normal}
 .rate-dot{flex:none;width:8px;height:8px;border-radius:50%;background:rgb(var(--g));box-shadow:0 0 10px rgb(var(--g))}
 [data-theme=light] .rate-box b{color:#0a7a41}
 @keyframes rateGlow{50%{box-shadow:0 0 0 1px rgba(var(--g),.4),0 0 26px rgba(var(--g),.8),0 0 60px rgba(var(--g),.35),inset 0 0 18px rgba(var(--g),.25)}}
-@media(max-width:460px){.rate-strip{padding:8px 12px 0}.rate-box{gap:8px;padding:7px 12px;font-size:12px}.rate-box b{font-size:13px}}
+@media(max-width:460px){.rate-strip{padding:8px 12px 0}.rate-box{gap:8px;padding:7px 12px;font-size:13px}.rate-box b{font-size:14px}}
 /* delivery contact fields */
 .contact{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-.contact-hint{margin:4px 0 12px;color:var(--muted);font-size:12px;line-height:1.45}
+.contact-hint{margin:4px 0 12px;color:var(--muted);font-size:13px;line-height:1.45}
 .field{display:block;margin-bottom:10px}
-.field>span{display:block;margin-bottom:5px;font-size:12px;font-weight:800}
-.field input{display:block;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--text);font:600 14px Manrope,Inter,sans-serif;transition:border-color .25s,box-shadow .25s}
+.field>span{display:block;margin-bottom:5px;font-size:13px;font-weight:800}
+.field input{display:block;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--text);font:600 15px 'Plus Jakarta Sans',Inter,sans-serif;transition:border-color .25s,box-shadow .25s}
 .field input::placeholder{color:var(--muted);opacity:.75;font-weight:600}
 .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--glow),.22)}
 .field input[aria-invalid=true]{border-color:#e0405f;box-shadow:0 0 0 3px rgba(224,64,95,.16)}
-.err{display:block;margin-top:5px;color:#e0405f;font-size:11px;font-weight:700;line-height:1.35}
+.err{display:block;margin-top:5px;color:#e0405f;font-size:12px;font-weight:700;line-height:1.35}
 .err:empty{display:none}
 @media(max-width:460px){.field input{font-size:16px}}
 .field[hidden]{display:none}
@@ -275,86 +275,86 @@ dialog.detail .prices li.sel::before{border-color:var(--accent);background:radia
 .upload[hidden]{display:none}
 .up-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--accent)}
 .up-ico svg,.file-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.up-txt b{display:block;font-size:14px;font-weight:800}
-.up-txt small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:600}
+.up-txt b{display:block;font-size:15px;font-weight:800}
+.up-txt small{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:600}
 .file-chip{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
 .file-chip[hidden]{display:none}
-.file-thumb{flex:none;display:grid;place-items:center;width:46px;height:46px;overflow:hidden;border-radius:10px;background:var(--surface);color:var(--accent);font-size:11px;font-weight:800}
+.file-thumb{flex:none;display:grid;place-items:center;width:46px;height:46px;overflow:hidden;border-radius:10px;background:var(--surface);color:var(--accent);font-size:12px;font-weight:800}
 .file-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .file-meta{flex:1;min-width:0}
-.file-meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:800}
-.file-meta small{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:600}
+.file-meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:800}
+.file-meta small{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:600}
 .file-x{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .25s,transform .2s var(--ease)}
 .file-x:hover{border-color:#e0405f;color:#e0405f}.file-x:active{transform:scale(.9)}
 /* how it works */
 .how{margin:0 0 56px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .steps li{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
-.step-n{display:grid;place-items:center;width:32px;height:32px;margin-bottom:12px;border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:800 14px Sora,Manrope,sans-serif}
-.steps b{display:block;margin-bottom:6px;font-size:15px;font-weight:800}
-.steps p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.step-n{display:grid;place-items:center;width:32px;height:32px;margin-bottom:12px;border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:800 15px Sora,'Plus Jakarta Sans',sans-serif}
+.steps b{display:block;margin-bottom:6px;font-size:16px;font-weight:800}
+.steps p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
 .policy,.faq{margin-top:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
 .policy{--ok:#0f9d58;--no:#d9631e;padding:22px}
 [data-theme=dark] .policy{--ok:#3ddc84;--no:#ff9a52}
-.policy h3,.faq h3{margin:0 0 8px;font:800 18px/1.25 Sora,Manrope,sans-serif;letter-spacing:-.02em}
-.policy>p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.6}
+.policy h3,.faq h3{margin:0 0 8px;font:800 18px/1.25 Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+.policy>p{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.6}
 .pol-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.pol-col h4{margin:0 0 12px;font-size:14px;font-weight:800}
+.pol-col h4{margin:0 0 12px;font-size:15px;font-weight:800}
 .pol-col.yes h4{color:var(--ok)}.pol-col.no h4{color:var(--no)}
 .pol-col ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
-.pol-col li{position:relative;padding-left:26px;font-size:13px;line-height:1.55}
+.pol-col li{position:relative;padding-left:26px;font-size:14px;line-height:1.55}
 .pol-col li::before{position:absolute;left:0;top:0;font-weight:800}
 .pol-col.yes li::before{content:"\2713";color:var(--ok)}
 .pol-col.no li::before{content:"\2715";color:var(--no)}
-.policy>.pol-note{margin:20px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text);font-size:13px;line-height:1.55}
+.policy>.pol-note{margin:20px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text);font-size:14px;line-height:1.55}
 .faq{padding:20px 22px 6px}
 .faq h3{margin-bottom:6px}
 .faq details{border-top:1px solid var(--line)}
 .faq details:first-of-type{margin-top:10px}
-.faq summary{display:flex;align-items:center;gap:12px;padding:16px 0;list-style:none;cursor:pointer;font-size:14px;font-weight:800}
+.faq summary{display:flex;align-items:center;gap:12px;padding:16px 0;list-style:none;cursor:pointer;font-size:15px;font-weight:800}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:8px;height:8px;margin:-3px 4px 0 auto;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s var(--ease)}
 .faq details[open] summary::after{transform:rotate(-135deg);margin-top:3px}
-.faq details p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.65}
+.faq details p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.65}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.pol-cols{grid-template-columns:1fr;gap:20px}.policy,.faq{padding-left:18px;padding-right:18px}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
-.tag{display:inline-block;margin:-6px 0 14px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-size:11px;font-weight:800}
+.tag{display:inline-block;margin:-6px 0 14px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-size:12px;font-weight:800}
 .tag[hidden]{display:none}
 .deliver{flex-wrap:wrap;gap:8px 30px}
 .d-item{display:inline-flex;align-items:center;gap:10px}
-@media(max-width:560px){.deliver{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:0;margin-bottom:14px}.d-item{flex-direction:column;justify-content:flex-start;gap:6px;padding:0 10px;text-align:center}.d-item+.d-item{border-left:1px solid var(--line)}.deliver strong{font-size:12px;line-height:1.35}}
+@media(max-width:560px){.deliver{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:0;margin-bottom:14px}.d-item{flex-direction:column;justify-content:flex-start;gap:6px;padding:0 10px;text-align:center}.d-item+.d-item{border-left:1px solid var(--line)}.deliver strong{font-size:13px;line-height:1.35}}
 /* per-game info in the order dialog */
 .about{margin:4px 0 20px}
 .inc{list-style:none;margin:8px 0 12px;padding:14px 16px;display:grid;gap:10px;border-radius:16px;background:color-mix(in srgb,var(--text) 5%,transparent)}
-.inc li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--text)}
+.inc li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--text)}
 .inc svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .how2{border:1px solid var(--line);border-radius:16px}
-.how2 summary{cursor:pointer;list-style:none;padding:13px 16px;font-size:14px;font-weight:800;color:var(--text);display:flex;justify-content:space-between;align-items:center}
+.how2 summary{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;font-weight:800;color:var(--text);display:flex;justify-content:space-between;align-items:center}
 .how2 summary::-webkit-details-marker{display:none}
 .how2 summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s var(--ease);margin-right:4px}
 .how2[open] summary::after{transform:rotate(-135deg)}
 .how2 ol{list-style:none;counter-reset:st;margin:0;padding:2px 16px 14px;display:grid;gap:12px}
-.how2 li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--muted)}
-.how2 li::before{content:counter(st);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:12px;font-weight:800}
+.how2 li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.how2 li::before{content:counter(st);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:13px;font-weight:800}
 /* confirm order + track order */
-.field-note{display:block;margin-top:6px;font-size:12px;line-height:1.4;color:var(--muted)}
+.field-note{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--muted)}
 .confirm{margin-top:18px}
 .confirm-btn{width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit}
 .confirm-btn:disabled{opacity:.6;cursor:wait}
-.confirm-hint{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--muted);text-align:center}
+.confirm-hint{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--muted);text-align:center}
 .order-done{margin-top:6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .order-done[hidden],.confirm-hint[hidden],.confirm-btn[hidden]{display:none}
-.od-title{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px;font-weight:800;color:var(--text)}
+.od-title{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px;font-weight:800;color:var(--text)}
 .od-title svg{flex:none;width:20px;height:20px;fill:none;stroke:#1fb86a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.od-text{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--muted)}
+.od-text{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--muted)}
 .od-id{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.od-id small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.od-id small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .od-id b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.04em;color:var(--text)}
 .od-save{margin:10px 0 0}
 .od-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .od-actions>*{flex:1 1 150px;justify-content:center;min-height:44px;border:0;cursor:pointer;font-family:inherit;text-decoration:none}
-.ghost{display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:1px solid var(--line)!important;border-radius:13px;background:transparent;color:var(--text);font-size:13px;font-weight:800}
+.ghost{display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:1px solid var(--line)!important;border-radius:13px;background:transparent;color:var(--text);font-size:14px;font-weight:800}
 .track-open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 footer nav .track-open{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 footer nav .track-open:hover{color:var(--text)}
@@ -362,14 +362,14 @@ footer nav .track-open:hover{color:var(--text)}
 body.on-track main>*:not(.track-page):not(footer){display:none!important}
 .track-page{max-width:720px;margin:0 auto;padding:22px 0 56px}
 .track-page h2{margin:20px 0 6px;font-size:clamp(26px,4vw,36px);line-height:1.1;color:var(--text)}
-.tr-hint{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--muted)}
+.tr-hint{margin:0 0 18px;font-size:15px;line-height:1.5;color:var(--muted)}
 .tr-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .tr-form .field{flex:1 1 240px;margin:0}
 .tr-form .primary{border:0;cursor:pointer;font-family:inherit}
 .tr-card{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
 .tr-id{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:800;letter-spacing:.04em;color:var(--text)}
 .tr-steps{list-style:none;margin:18px 0 6px;padding:0}
-.tr-steps li{position:relative;display:flex;gap:12px;padding-bottom:20px;font-size:14px;font-weight:700;color:var(--muted)}
+.tr-steps li{position:relative;display:flex;gap:12px;padding-bottom:20px;font-size:15px;font-weight:700;color:var(--muted)}
 .tr-steps li:last-child{padding-bottom:0}
 .tr-steps li::before{content:"";flex:none;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid var(--line)}
 .tr-steps li::after{content:"";position:absolute;left:10px;top:24px;bottom:2px;width:2px;background:var(--line)}
@@ -378,26 +378,26 @@ body.on-track main>*:not(.track-page):not(footer){display:none!important}
 .tr-steps li.done::before{background:var(--accent);border-color:var(--accent)}
 .tr-steps li.done::after{background:var(--accent)}
 .tr-steps li.now::before{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
-.tr-note{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:13px;line-height:1.5;color:var(--text)}
+.tr-note{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:14px;line-height:1.5;color:var(--text)}
 .tr-note.bad{background:rgba(224,64,95,.13)}
 .tr-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-.tr-meta small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
-.tr-meta b{font-size:13.5px;color:var(--text);word-break:break-word}
+.tr-meta small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.tr-meta b{font-size:14.5px;color:var(--text);word-break:break-word}
 .tr-mine{margin-top:26px}
 .tr-mine ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
-.tr-mine button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;text-align:left;cursor:pointer}
+.tr-mine button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text);font:inherit;font-size:14.5px;font-weight:700;text-align:left;cursor:pointer}
 .tr-mine button span{color:var(--muted);font-weight:600}
 /* per-game "how to redeem your code" card */
 .redeem{margin:18px 0 4px}
-.redeem-intro{margin:6px 0 12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.redeem-intro{margin:6px 0 12px;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .redeem-card{--rc:var(--accent);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;background:color-mix(in srgb,var(--text) 4%,transparent)}
 .redeem-card ol{list-style:none;counter-reset:rd;margin:0;padding:0;display:grid;gap:12px}
-.redeem-card li{counter-increment:rd;display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--text)}
-.redeem-card li::before{content:counter(rd);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--rc) 18%,transparent);color:var(--text);font-size:12px;font-weight:800}
-.from{margin:-5px 0 11px;font-size:12px;color:var(--muted)}.from b{color:var(--text);font-weight:800}.from i{font-style:normal}
+.redeem-card li{counter-increment:rd;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--text)}
+.redeem-card li::before{content:counter(rd);flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--rc) 18%,transparent);color:var(--text);font-size:13px;font-weight:800}
+.from{margin:-5px 0 11px;font-size:13px;color:var(--muted)}.from b{color:var(--text);font-weight:800}.from i{font-style:normal}
 /* desktop: every gift card opens as its own page */
 .gift-page{padding:22px 0 56px}
-.pg-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:800 13px Manrope,Inter,sans-serif;cursor:pointer;transition:transform .25s var(--ease),border-color .25s}
+.pg-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:800 14px 'Plus Jakarta Sans',Inter,sans-serif;cursor:pointer;transition:transform .25s var(--ease),border-color .25s}
 .pg-back:hover{border-color:rgba(var(--glow),.6);transform:translateX(-3px)}
 .pg-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 body.on-gift main>*:not(.gift-page):not(footer){display:none!important}
@@ -450,9 +450,9 @@ button,a,summary,[role=radio],[role=tab]{touch-action:manipulation}
   .rate-strip{padding-top:8px}
 }
 @media(max-width:360px){
-  .wordmark b{font-size:15px}.wordmark i{font-size:6.5px;letter-spacing:.2em}.logo{height:34px}
+  .wordmark b{font-size:16px}.wordmark i{font-size:7.5px;letter-spacing:.2em}.logo{height:34px}
   .control.language,.control.theme,.control.track-open,.account{width:36px;min-height:36px}
-  nav.main a{font-size:12px;padding:10px 3px}
+  nav.main a{font-size:13px;padding:10px 3px}
 }
 /* easier tapping on touch screens */
 @media(pointer:coarse){
@@ -478,7 +478,7 @@ button,a,summary,[role=radio],[role=tab]{touch-action:manipulation}
 .actions{position:relative}
 .account{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:42px;padding:0 12px;color:inherit;font:inherit;cursor:pointer;transition:border-color .25s,box-shadow .25s}
 .account:hover{border-color:rgba(var(--glow),.6)}
-.account b{font-size:12px;font-weight:800;white-space:nowrap}
+.account b{font-size:13px;font-weight:800;white-space:nowrap}
 .account img{width:30px;height:30px;margin-left:-6px;border-radius:50%}
 .account.in{padding:0 12px 0 6px}
 .acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:grid;gap:8px;min-width:230px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -489,25 +489,191 @@ dialog.auth{width:min(380px,calc(100% - 32px));padding:26px 22px 22px;border:1px
 dialog.auth::backdrop{background:rgba(0,0,0,.55)}
 dialog.auth h3{margin:0 0 8px;font-size:20px}
 .gate{margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);text-align:center}
-.gate p{margin:0 0 10px;font-size:13px;line-height:1.5}
-.gbtn{display:flex;justify-content:center;min-height:44px;font-size:12px;color:var(--muted)}
-.inapp{margin:10px 0 0;font-size:12px}
+.gate p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.gbtn{display:flex;justify-content:center;min-height:44px;font-size:13px;color:var(--muted)}
+.inapp{margin:10px 0 0;font-size:13px}
 @media(max-width:560px){.account b{display:none}.account,.account.in{width:42px;padding:0}}
 @media(max-width:451px){.account,.account.in{width:36px;min-width:36px;min-height:36px}}
+
+/* ---- language blocks: show only the chosen language ---- */
+html[lang=am] [data-l=en]{display:none!important}
+html:not([lang=am]) [data-l=am]{display:none!important}
+/* ---- legal pages ---- */
+body.on-legal main>*:not(.legal-page):not(footer){display:none!important}
+.legal-page{max-width:760px;margin:0 auto;padding:22px 0 56px}
+.legal-page .lg-doc[hidden]{display:none}
+.lg-doc{color:var(--text)}
+.lg-doc h2{margin:20px 0 6px;font:800 clamp(26px,4vw,34px)/1.15 Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+.lg-doc h3{margin:26px 0 8px;font:800 16px/1.3 Sora,'Plus Jakarta Sans',sans-serif}
+.lg-doc p,.lg-doc li{font-size:15px;line-height:1.7;color:var(--muted)}
+.lg-doc p{margin:0 0 12px}
+.lg-doc ul{margin:0 0 12px;padding-left:20px}
+.lg-doc li{margin-bottom:8px}
+.lg-doc b{color:var(--text)}
+.lg-up{font-weight:700;color:var(--accent)!important}
+/* ---- footer legal links look like the other footer links ---- */
+footer nav .legal-open{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+footer nav .legal-open:hover{color:var(--text)}
+/* ---- first-visit notice ---- */
+.consent{position:fixed;z-index:80;left:16px;right:16px;bottom:16px;max-width:460px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 18px 50px rgba(0,0,0,.28),0 0 0 1px rgba(var(--glow),.18)}
+.consent[hidden]{display:none}
+.cn-text{flex:1 1 240px;margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.cn-text .legal-open{display:inline;background:none;border:0;padding:0;font:800 13px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--accent);text-decoration:underline;cursor:pointer}
+.cn-ok{flex:none;min-height:40px;padding:0 18px;border:0;cursor:pointer;font-family:inherit}
+@media(max-width:460px){.consent{left:10px;right:10px;bottom:10px}.cn-ok{width:100%;justify-content:center}}
+/* ---- game pop-up back button (phones) ---- */
+dialog.detail .dc-back{position:sticky;top:10px;left:auto;right:auto;width:auto;height:40px;margin:10px 10px -50px 10px;padding:0 14px 0 10px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font:800 14px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--text);background:var(--surface);backdrop-filter:blur(8px);cursor:pointer;z-index:4}
+dialog.detail .dc-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+dialog.detail.as-page .dc-back{display:none}
+/* ---- terms gate (shows in front of the site until ticked) ---- */
+dialog.gate{position:fixed;inset:0;margin:auto;height:fit-content;text-align:left;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(var(--glow),.25)}
+dialog.gate::backdrop{background:rgba(4,10,22,.72);backdrop-filter:blur(7px)}
+dialog.gate[open]{display:flex;flex-direction:column;animation:rise .35s var(--ease)}
+.gate-head{position:relative;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.gate-lang{position:absolute;top:14px;right:14px;height:34px;padding:0 12px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;color:var(--text);cursor:pointer}
+.gate-head h2{padding-right:70px}
+.gate-brand{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.gate-head h2{margin:0 0 6px;font-size:20px;line-height:1.2;color:var(--text)}
+.gate-head p:last-child{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.gate-box{flex:1 1 auto;min-height:150px;max-height:min(330px,44dvh);overflow:auto;overscroll-behavior:contain;padding:10px 20px 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent)}
+.gate-box h2{margin:12px 0 2px;font-size:16px;color:var(--text)}
+.gate-box h2:first-child{margin-top:4px}
+.gate-box h3{margin:12px 0 4px;font-size:14px;color:var(--text)}
+.gate-box p,.gate-box li{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.gate-box p{margin:0 0 8px}
+.gate-box ul{margin:0 0 8px;padding-left:18px}
+.gate-box li{margin-bottom:4px}
+.gate-box b{color:var(--text)}
+html:not([lang="am"]) .gate-box [data-l="am"]{display:none!important}
+html[lang="am"] .gate-box [data-l="en"]{display:none!important}
+.gate-foot{display:grid;gap:12px;padding:14px 20px 18px}
+.gate-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--text);cursor:pointer}
+.gate-check input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
+.gate-ok{width:100%;justify-content:center;min-height:46px;border:0;cursor:pointer;font-family:inherit}
+.gate-ok:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.gate-note{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
+/* confirm button stays blurred and locked until the terms are ticked */
+.confirm-btn.is-locked{filter:blur(3px);opacity:.55;pointer-events:none;cursor:not-allowed}
+.sitecopy{margin:0;padding:0 0 26px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--muted)}
+/* about, why buy here, contact */
+.info{padding:34px 0 6px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.info-card{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.info-card h3{margin:0 0 6px;font-size:16px;color:var(--text)}
+.info-card p{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.info-card .lbl{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.info-card .val{margin:4px 0 14px;font-size:16px;font-weight:800;color:var(--text);word-break:break-all}
+.info-card .primary,.info-card .ghost{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:13px;text-decoration:none;font-size:14px;font-weight:800}
+.info-note{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+#help,#about,#why,#contact{scroll-margin-top:96px}
+.oh-sub{margin:26px 0 0;font-size:16px;color:var(--text)}
+.info-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.info-btns a,.info-btns button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:13px;text-decoration:none;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.info-btns .ghost{border:1px solid var(--line)!important;background:transparent;color:var(--text)}
+#order-help{scroll-margin-top:96px}
+/* telegram header buttons + footer contact */
+.tg-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;font:800 13.5px 'Plus Jakarta Sans',Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.tg-btn svg{width:16px;height:16px;flex:none;fill:currentColor}
+.tg-join{border:1px solid rgba(42,170,235,.5);background:transparent;color:#2aaaeb}
+.tg-support{border:0;background:linear-gradient(135deg,#2ab8f2,#3b6cf6);color:#fff;box-shadow:0 8px 22px rgba(43,140,255,.3)}
+@media(max-width:1400px){.tg-btn span{display:none}.tg-btn{padding:0 11px}}
+.theme-label,.control{white-space:nowrap}
+.foot-contact{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding:34px 0 26px;border-top:1px solid var(--line)}
+.fc-logo{display:block;font:800 17px Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:var(--text)}
+.fc-logo b{color:var(--accent);font-weight:800}
+.foot-contact p{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.fc-accept{font-size:13px}
+.fc-col h3{margin:0 0 12px;font-size:15px;color:var(--text)}
+.fc-col a{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;color:var(--accent);text-decoration:none;word-break:break-all}
+.fc-col a svg{width:15px;height:15px;flex:none;fill:currentColor}
+@media(max-width:720px){.foot-contact{grid-template-columns:1fr;gap:22px}}
+
+/* footer: open layout, no box */
+footer.site-foot{display:block;margin:56px 0 0;padding:40px 0 22px;border-top:1px solid var(--line);font-size:inherit;color:var(--text)}
+.sf-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:32px}
+.sf-brand p{margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.sf-more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--accent)}
+.sf-col{display:flex;flex-direction:column;gap:10px}
+.sf-col h3{margin:0 0 4px;font-size:15px;color:var(--text)}
+.sf-col a,.sf-col button{padding:0;border:0;background:none;text-align:left;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;transition:color .25s;word-break:break-word}
+.sf-col a:hover,.sf-col button:hover{color:var(--text)}
+.sf-col a span{color:var(--muted)}
+.fc-brandrow{display:flex;align-items:center;gap:12px}
+.fc-logo-img{display:block;height:46px;width:auto}
+.fc-logo{font:800 18px Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;color:var(--text)}
+.fc-logo b{color:var(--accent);font-weight:800}
+.foot-pay{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:18px}
+.pay-label{font-size:13px;font-weight:700;color:var(--muted)}
+.pay-logos{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.pay-logos li{display:block;height:40px;padding:5px 10px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.pay-logos img{display:block;height:100%;width:auto;max-width:96px;object-fit:contain}
+.about-lead{margin:18px 0 22px;max-width:760px;font-size:16px;line-height:1.7;color:var(--text)}
+.sf-games{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.sf-games h3{margin:0 0 12px;font-size:14px;color:var(--text)}
+.sf-game-links{display:flex;flex-wrap:wrap;gap:10px 22px}
+.sf-game-links a{font-size:14px;color:var(--muted)}
+.sf-game-links a:hover{color:var(--text)}
+.sf-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.sf-bottom p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+@media(max-width:980px){.sf-grid{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
+@media(max-width:560px){.sf-grid{grid-template-columns:1fr;gap:26px}footer.site-foot{padding-top:30px}}
+
+/* FAQ */
+.fq-sec{max-width:760px;margin:64px auto 0;text-align:center}
+.fq-head{margin-bottom:26px}
+.fq-head h2{margin:8px 0 0;text-align:center}
+.fq-sub{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.fq-sub a{color:var(--accent);font-weight:700}
+.fq-list{display:flex;flex-direction:column;gap:12px;text-align:left}
+.fq-item{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.fq-item summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;cursor:pointer;list-style:none;font-size:15.5px;font-weight:700;color:var(--text)}
+.fq-item summary::-webkit-details-marker{display:none}
+.fq-chev{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);transition:transform .3s var(--ease)}
+.fq-chev svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fq-item[open] .fq-chev{transform:rotate(180deg)}
+.fq-item p{margin:0;padding:0 20px 18px;font-size:14.5px;line-height:1.65;color:var(--muted)}
+/* payment logos: one row */
+.foot-pay{flex-wrap:wrap;min-width:0;margin:0 0 28px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.pay-logos{flex-wrap:wrap;overflow:visible;max-width:100%}
+
+/* refund rules link */
+.refund-rules{display:inline-block;margin-top:14px;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#refunds{scroll-margin-top:96px}
+.refunds-head{margin:34px 0 16px;scroll-margin-top:96px}
+body.on-track .sf-more,body.on-track .sf-explore,body.on-track .foot-pay,body.on-track .sf-games{display:none!important}
+.faq-sub{margin:-4px 0 14px;font-size:14px;color:var(--muted)}
+.faq-sub a{color:var(--accent);font-weight:700}
+.sf-col a.sf-mail{display:flex;align-items:center;gap:8px}
+.sf-mail svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.faq-head{text-align:center;margin:0 0 26px}
+.faq-head .eyebrow{justify-content:center}
+.faq-h{margin:10px 0 6px;font:800 clamp(26px,3vw,34px)/1.15 Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;color:var(--text)}
+.faq-sub{margin:0;font-size:15px;color:var(--muted)}
+.faq-sub a{color:var(--text);font-weight:800}
+.mail-btn{gap:8px;flex-wrap:nowrap;white-space:nowrap;padding:10px 18px;min-height:46px;line-height:1.3;text-align:center}
+.mail-btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mail-addr{font-weight:600;opacity:.85;white-space:nowrap}
+.sf-mail span{white-space:nowrap}
+.rate-in-bar{display:flex;flex:none;align-items:center}
+.rate-in-bar .rate-box{margin:0}
+@media(max-width:760px){.bar{flex-wrap:wrap}.rate-in-bar{order:9;flex:0 0 100%;justify-content:center;padding-bottom:8px}}
+@media(max-width:560px){.mail-btn{font-size:13px;gap:6px;padding:10px 12px}}
+/* FAQ sits directly on the page, no box */
+.faq{border:0;border-radius:0;background:none;padding:0;margin-top:0}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="progress" aria-hidden="true"><i></i></div>
-<div class="rate-strip"><div class="rate-box" role="note"><span class="rate-dot" aria-hidden="true"></span><span data-i18n="rate">Exchange rate</span><b>1 USD = 181 <i data-i18n="etb">ETB</i></b></div></div>
+
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#home" aria-label="Ethio Giftcards home" data-i18n-aria="brandHome"><img class="logo" alt="" src="assets/logo.svg" decoding="async"><span class="wordmark" aria-hidden="true"><b>ETHIO</b><i>GIFT CARDS</i></span></a>
     <nav class="main" aria-label="Main navigation" data-i18n-aria="mainNav">
-      <a href="#home" data-i18n="home">Home</a><a href="#cards" data-i18n="giftCards">Gift cards</a><a href="#how" data-i18n="how">How it works</a><a href="#help" data-i18n="help">Help</a><i class="nav-ink" aria-hidden="true"></i>
+      <a href="#home" data-i18n="home">Home</a><a href="#cards" data-i18n="giftCards">Gift cards</a><a href="#how" data-i18n="how">How it works</a><a href="#help" data-i18n="help">FAQ</a><i class="nav-ink" aria-hidden="true"></i>
     </nav>
-    <div class="actions">
+    <div class="rate-in-bar"><div class="rate-box" role="note"><span class="rate-dot" aria-hidden="true"></span><span data-i18n="rate">Exchange rate</span><b>1 USD = 181 <i data-i18n="etb">ETB</i></b></div></div><div class="actions"><a class="tg-btn tg-join" data-i18n-aria="joinChannel" href="https://t.me/ethiogiftcardsofficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.1 0 1.4l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.6 3.4c.6.4 1.3.1 1.5-.6L23 4.8c.2-.9-.6-1.5-1.5-1.3z"/></svg><span data-i18n="joinChannel">Join Channel</span></a><a class="tg-btn tg-support" data-i18n-aria="directSupport" href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.1 0 1.4l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.6 3.4c.6.4 1.3.1 1.5-.6L23 4.8c.2-.9-.6-1.5-1.5-1.3z"/></svg><span data-i18n="directSupport">Direct Support</span></a>
       <button class="control language" type="button" aria-label="Switch language to Amharic">አማ</button>
       <button class="control theme" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span class="theme-symbol" aria-hidden="true">◐</span><span class="theme-label">Dark mode</span></button>
       <button class="control track-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/></svg><span data-i18n="trackOrder">Track order</span></button>
@@ -518,6 +684,113 @@ dialog.auth h3{margin:0 0 8px;font-size:20px}
 <main class="wrap" id="ethio-store">
   <section class="gift-page" id="gift-page" hidden><button type="button" class="pg-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="backAll">All gift cards</span></button></section>
   <section class="track-page" id="track-page" hidden><button type="button" class="pg-back" id="track-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="backAll">All gift cards</span></button><h2 data-i18n="trackTitle">Track your order</h2><p class="tr-hint" data-i18n="trackHint">Enter the order ID you got when you confirmed your order.</p><div class="gate" id="tr-gate"><div class="gbtn"></div><p class="tr-hint inapp" hidden data-i18n="inappNote">If the Google button doesn’t appear, open this page in Chrome or Safari.</p></div><form class="tr-form" id="tr-form" novalidate hidden style="display:none"><label class="field"><span data-i18n="orderIdLbl">Order ID</span><input id="tr-id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ETH-7K3M9Q"></label><button type="submit" class="primary" data-i18n="trackBtn">Track</button></form><div id="tr-out" aria-live="polite"></div><div class="tr-mine" id="tr-mine"></div></section>
+<section class="legal-page" id="legal-page" hidden><button type="button" class="pg-back" id="legal-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="legalBack">Back</span></button><article class="lg-doc" data-doc="privacy"><div class="lg" data-l="en"><h2>Privacy policy</h2><p class="lg-up">Last updated: December 2026</p>
+<p>Ethio Giftcards Store (“we”, “us”) sells digital gift card codes through this website. This page explains what information we collect, why, and what you can do about it.</p>
+<h3>1. What we collect</h3>
+<ul><li><b>Sign-in details:</b> when you sign in with Google we receive your name, email address, profile picture and a Google account ID. We never receive or see your Google password.</li>
+<li><b>Order details:</b> the game, pack, amount, payment method, your Telegram username or email (for receiving the code) and your phone number.</li>
+<li><b>Payment proof:</b> the receipt photo or PDF you upload.</li>
+<li><b>Technical information:</b> what is needed to run the site safely, such as limits on how many orders one account can place.</li>
+<li><b>On your device:</b> your sign-in session, your language and theme choice, the fact that you accepted this notice, and a copy of your recent orders, stored in your browser.</li></ul>
+<h3>2. Why we use it</h3>
+<p>To take and check your order, send you your code, show your order status in “My orders”, prevent fraud and misuse, answer your questions, and keep the records we are required to keep. We do not use your details for advertising.</p>
+<h3>3. Who sees it</h3>
+<p>The store owner sees your orders and receipts. We rely on these services to run the site: Google (sign-in), Cloudflare (hosting and short-term order storage), Telegram (where the owner receives orders and receipts) and GitHub Pages (website hosting). We do not sell your information.</p>
+<h3>4. How long we keep it</h3>
+<p>Order details are kept in our order system for up to 90 days. Order messages and receipts kept in the owner’s Telegram chat are kept only as long as needed for records and to settle disputes, after which they are deleted. Information stored in your browser stays there until you sign out or clear your browser data.</p>
+<h3>5. Your choices</h3>
+<p>You can sign out at any time. You can ask us to show, correct or delete your information by contacting us (see below). We will delete it when we no longer need it, except where we must keep it by law.</p>
+<h3>6. Security</h3>
+<p>Google sign-in is checked on our server, and sessions last 30 days. We do not collect card numbers. Payments are made directly to the account shown on the site.</p>
+<h3>7. Children</h3>
+<p>This service is for people aged 18 or over, or for minors with a parent or guardian’s permission.</p>
+<h3>8. Changes</h3>
+<p>We may update this policy. The date at the top shows the latest version.</p>
+<h3>9. Contact</h3>
+<p>Email: <b>[your contact email]</b> · Telegram: <b>[your Telegram username]</b></p></div><div class="lg" data-l="am"><h2>የግላዊነት ፖሊሲ</h2><p class="lg-up">መጨረሻ የተዘመነው፦ ታኅሣሥ 2026</p>
+<p>ኢቲዮ ጊፍትካርድስ ስቶር (“እኛ”) በዚህ ድረ-ገጽ ዲጂታል ስጦታ ካርድ ኮዶችን ይሸጣል። ይህ ገጽ ምን መረጃ እንደምንሰበስብ፣ ለምን እንደሆነ እና እርስዎ ምን ማድረግ እንደሚችሉ ያብራራል።</p>
+<h3>1. የምንሰበስበው</h3>
+<ul><li><b>የመግቢያ መረጃ፦</b> በGoogle ሲገቡ ስምዎን፣ ኢሜይልዎን፣ የመገለጫ ስዕልዎን እና የGoogle አካውንት መለያ እናገኛለን። የGoogle የይለፍ ቃልዎን በፍጹም አናይም።</li>
+<li><b>የትዕዛዝ መረጃ፦</b> ጨዋታው፣ ጥቅሉ፣ መጠኑ፣ የክፍያ መንገዱ፣ ኮዱን ለመቀበል የሚጠቀሙበት የቴሌግራም ስም ወይም ኢሜይል እና ስልክ ቁጥርዎ።</li>
+<li><b>የክፍያ ማረጋገጫ፦</b> የሚጭኑት የደረሰኝ ፎቶ ወይም PDF።</li>
+<li><b>ቴክኒካዊ መረጃ፦</b> ድረ-ገጹን በደህና ለማስኬድ የሚያስፈልግ፣ ለምሳሌ አንድ አካውንት ስንት ትዕዛዝ ማስገባት እንደሚችል ገደብ።</li>
+<li><b>በመሣሪያዎ ላይ፦</b> የመግቢያ ክፍለ ጊዜዎ፣ የቋንቋ እና የገጽታ ምርጫዎ፣ ይህን ማስታወቂያ መቀበልዎ፣ እንዲሁም የቅርብ ትዕዛዞችዎ ቅጂ በአሳሽዎ ውስጥ ይቀመጣሉ።</li></ul>
+<h3>2. ለምን እንጠቀምበታለን</h3>
+<p>ትዕዛዝዎን ለመቀበል እና ለማረጋገጥ፣ ኮድዎን ለመላክ፣ ትዕዛዝዎ ያለበትን ደረጃ በ“ትዕዛዞቼ” ለማሳየት፣ ማጭበርበርን ለመከላከል፣ ጥያቄዎችዎን ለመመለስ እና በሕግ የሚጠበቅብንን መዝገብ ለመያዝ። መረጃዎን ለማስታወቂያ አንጠቀምም።</p>
+<h3>3. ማን ያያዋል</h3>
+<p>የሱቁ ባለቤት ትዕዛዞችን እና ደረሰኞችን ያያል። ድረ-ገጹን ለማስኬድ እነዚህን አገልግሎቶች እንጠቀማለን፦ Google (መግቢያ)፣ Cloudflare (ማስተናገጃ እና የአጭር ጊዜ የትዕዛዝ ማከማቻ)፣ ቴሌግራም (ባለቤቱ ትዕዛዞችን የሚቀበልበት) እና GitHub Pages (የድረ-ገጽ ማስተናገጃ)። መረጃዎን አንሸጥም።</p>
+<h3>4. ለምን ያህል ጊዜ እናስቀምጣለን</h3>
+<p>የትዕዛዝ ዝርዝሮች በትዕዛዝ ስርዓታችን እስከ 90 ቀናት ይቀመጣሉ። በባለቤቱ ቴሌግራም ውስጥ ያሉ የትዕዛዝ መልዕክቶች እና ደረሰኞች ለመዝገብ እና ክርክሮችን ለመፍታት የሚያስፈልጉትን ያህል ብቻ ይቆያሉ፤ ከዚያ በኋላ ይሰረዛሉ። በአሳሽዎ የተቀመጠ መረጃ ዘግተው እስኪወጡ ወይም የአሳሽ መረጃውን እስኪያጸዱ ድረስ ይቆያል።</p>
+<h3>5. የእርስዎ ምርጫ</h3>
+<p>በማንኛውም ጊዜ መውጣት ይችላሉ። መረጃዎን እንዲያሳዩ፣ እንዲያስተካክሉ ወይም እንዲሰርዙ ከእኛ ጋር በመገናኘት መጠየቅ ይችላሉ። በሕግ ማቆየት ካልተጠበቀብን በቀር ከእንግዲህ ሲያስፈልገን አይኖርም ብለን ስንወስን እንሰርዘዋለን።</p>
+<h3>6. ደህንነት</h3>
+<p>የGoogle መግቢያ በአገልጋያችን ይረጋገጣል፤ ክፍለ ጊዜዎች ለ30 ቀናት ይቆያሉ። የካርድ ቁጥር አንሰበስብም። ክፍያ በድረ-ገጹ ላይ ለሚታየው አካውንት በቀጥታ ይላካል።</p>
+<h3>7. ልጆች</h3>
+<p>ይህ አገልግሎት ለ18 ዓመት እና ከዚያ በላይ ለሆኑ ወይም ለታዳጊዎች በወላጅ ወይም አሳዳጊ ፈቃድ ብቻ ነው።</p>
+<h3>8. ለውጦች</h3>
+<p>ይህን ፖሊሲ ልናሻሽለው እንችላለን። ከላይ ያለው ቀን የመጨረሻውን ስሪት ያሳያል።</p>
+<h3>9. መገናኛ</h3>
+<p>ኢሜይል፦ <b>[የእርስዎ ኢሜይል]</b> · ቴሌግራም፦ <b>[የእርስዎ የቴሌግራም ስም]</b></p></div></article><article class="lg-doc" data-doc="terms"><div class="lg" data-l="en"><h2>Terms &amp; conditions</h2><p class="lg-up">Last updated: December 2026</p>
+<p>These terms apply when you use Ethio Giftcards Store and buy digital gift card codes from us. By placing an order you agree to them.</p>
+<h3>1. What we sell</h3>
+<p>We sell digital codes for Roblox, League of Legends, Sea of Thieves and Overwatch 2 amounts, obtained from independent third-party sellers. We are not affiliated with or endorsed by Roblox Corporation, Riot Games, Microsoft/Xbox or Blizzard Entertainment. All trademarks belong to their owners.</p>
+<h3>2. Prices</h3>
+<p>Prices are in Ethiopian birr (ETB), with dollar amounts shown for reference at the exchange rate displayed on the site. The price shown when you confirm your order applies. We may change prices and rates at any time, but not for an order you have already confirmed.</p>
+<h3>3. Placing an order</h3>
+<p>You must sign in with Google to order. Choose your pack, pick how you want to receive the code (Telegram or email), add your phone number, pay the exact amount, upload your receipt and confirm. An order is accepted once we have received your details and receipt. We check your payment before we send the code.</p>
+<h3>4. Payment</h3>
+<p>You can pay with Telebirr, CBE, M-Pesa, Binance Pay or USDT, to the account or address shown on the site. Send the exact amount. For USDT, send only USDT on the network you selected. We are not responsible for payments sent to the wrong account, network or amount, or for payments that do not match the order.</p>
+<h3>5. Delivery</h3>
+<p>We aim to send your code within 48 hours or less after we confirm your payment, to the Telegram username or email you gave us. Please make sure those details are correct. We are not responsible for delivery delays caused by wrong details or by Telegram or email services.</p>
+<h3>6. Redeeming your code</h3>
+<p>Each code works only for the game, platform and region it is sold for. Roblox cards are global and are redeemed at roblox.com/redeem on the account you want to top up. Check the account before you redeem: once a code has been redeemed it cannot be moved or reversed. Keep your code private.</p>
+<h3>7. Refunds and replacements</h3>
+<p>Check the pack, the amount and your Telegram or email before you pay. Once a code has been sent we can’t take it back, because a code that has been seen may already be used.</p><p>When we refund or replace</p><ul><li>You paid but we didn’t deliver your code. We refund you in full.</li><li>You accidentally paid twice for one order. We send the extra payment back.</li><li>The code we sent doesn’t work, or it’s the wrong card. Our codes come from third-party sellers, so this shouldn’t happen, but if it does we look into it and, where the fault is ours, replace it or refund you.</li><li>You chose the wrong pack but tell us before we’ve sent the code. We switch it or refund you.</li></ul><p>When we can’t</p><ul><li>Someone else used your code, for example you passed it on or a stranger persuaded you to send it. We can’t recover a code once it’s in other hands.</li><li>You expected something different from what the game gives for that code. What happens inside the game is outside our control.</li><li>The details you gave us were wrong and we delivered exactly what you asked for.</li><li>You changed your mind after the code was delivered.</li></ul><p>If something looks wrong, message us before you do anything else. The sooner we hear, the more we can do.</p><p>These rights do not limit any rights you have under the law.</p>
+
+<h3>8. Your responsibilities</h3>
+<p>You must give correct details, keep your code private, and not resell codes bought from us. You must not use the site for fraud or to break any law or any game publisher’s terms. We may refuse or cancel orders where we suspect fraud or misuse.</p>
+<h3>9. Game terms</h3>
+<p>Using a code is subject to the terms of the game publisher. We are not responsible for account bans, changes or problems caused by the publisher or the game.</p>
+<h3>10. Limit of liability</h3>
+<p>To the extent the law allows, our total liability for any order is limited to the amount you paid for that order. We are not liable for indirect losses such as lost profits or missed gaming.</p>
+<h3>11. Accounts</h3>
+<p>You are responsible for activity on your Google sign-in and for keeping it secure.</p>
+<h3>12. Changes</h3>
+<p>We may update these terms. The updated version applies from the date shown at the top of the page and does not change orders already confirmed.</p>
+<h3>13. Governing law</h3>
+<p>These terms are governed by the laws of Ethiopia.</p>
+<h3>14. Contact</h3>
+<p>Email: <b>[your contact email]</b> · Telegram: <b>[your Telegram username]</b></p></div><div class="lg" data-l="am"><h2>ውሎች እና ሁኔታዎች</h2><p class="lg-up">መጨረሻ የተዘመነው፦ ታኅሣሥ 2026</p>
+<p>ኢቲዮ ጊፍትካርድስ ስቶርን ሲጠቀሙ እና ከእኛ ዲጂታል ስጦታ ካርድ ኮዶችን ሲገዙ እነዚህ ውሎች ይሠራሉ። ትዕዛዝ ሲያስገቡ ይስማማሉ ማለት ነው።</p>
+<h3>1. የምንሸጠው</h3>
+<p>ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 መጠኖች ዲጂታል ኮዶችን እንሸጣለን፤ ኮዶቹን ከገለልተኛ ሶስተኛ ወገን ሻጮች እናገኛለን። ከRoblox Corporation፣ Riot Games፣ Microsoft/Xbox ወይም Blizzard Entertainment ጋር ግንኙነት ወይም ድጋፍ የለንም። የንግድ ምልክቶች የባለቤቶቻቸው ናቸው።</p>
+<h3>2. ዋጋዎች</h3>
+<p>ዋጋዎች በኢትዮጵያ ብር (ETB) ናቸው፤ የዶላር መጠን ለማጣቀሻ በድረ-ገጹ ላይ በሚታየው የምንዛሪ ተመን ይታያል። ትዕዛዙን ሲያረጋግጡ የሚታየው ዋጋ ይሠራል። ዋጋዎችን እና ተመኖችን በማንኛውም ጊዜ ልንቀይር እንችላለን፤ ነገር ግን አስቀድመው ለተረጋገጠ ትዕዛዝ አይደለም።</p>
+<h3>3. ትዕዛዝ ማስገባት</h3>
+<p>ለማዘዝ በGoogle መግባት አለብዎት። ጥቅልዎን ይምረጡ፣ ኮዱን በቴሌግራም ወይም በኢሜይል እንዴት መቀበል እንደሚፈልጉ ይምረጡ፣ ስልክ ቁጥርዎን ያስገቡ፣ ትክክለኛውን መጠን ይክፈሉ፣ ደረሰኝዎን ይጫኑ እና ያረጋግጡ። ዝርዝሮችዎ እና ደረሰኝዎ ሲደርሱን ትዕዛዙ ይቀበላል። ኮዱን ከመላካችን በፊት ክፍያዎን እናረጋግጣለን።</p>
+<h3>4. ክፍያ</h3>
+<p>በቴሌብር፣ በCBE፣ በኤም-ፔሳ፣ በBinance Pay ወይም በUSDT መክፈል ይችላሉ፤ ወደ አካውንቱ ወይም አድራሻው ይከፍላሉ። ትክክለኛውን መጠን ይላኩ። ለUSDT የመረጡትን ኔትወርክ ብቻ ይጠቀሙ። ወደ ተሳሳተ አካውንት፣ ኔትወርክ ወይም መጠን የተላከ ክፍያ ወይም ከትዕዛዙ ጋር የማይገጣጠም ክፍያ ኃላፊነት አንወስድም።</p>
+<h3>5. ማድረስ</h3>
+<p>ክፍያዎን ካረጋገጥን በኋላ ኮዱን በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ ለቴሌግራም ስም ወይም ለኢሜይል ለመላክ እንጥራለን። እነዚያ ዝርዝሮች ትክክል መሆናቸውን ያረጋግጡ። በተሳሳቱ ዝርዝሮች ወይም በቴሌግራም እና ኢሜይል አገልግሎቶች ምክንያት ለሚዘገይ ማድረስ ኃላፊነት አንወስድም።</p>
+<h3>6. ኮድዎን መጠቀም</h3>
+<p>እያንዳንዱ ኮድ የሚሠራው ለተሸጠለት ጨዋታ፣ ፕላትፎርም እና ክልል ብቻ ነው። የRoblox ካርዶች ግሎባል ናቸው፤ ማሻሻል በሚፈልጉት አካውንት roblox.com/redeem ላይ ይጠቀሙባቸው። ከመጠቀምዎ በፊት አካውንቱን ያረጋግጡ፤ አንዴ ኮድ ከተጠቀመ ወደ ሌላ ማዛወር ወይም መመለስ አይቻልም። ኮዱን በሚስጥር ይያዙት።</p>
+<h3>7. ተመላሽ ገንዘብ እና ምትክ</h3>
+<p>ከመክፈልዎ በፊት ጥቅሉን፣ መጠኑን እና የቴሌግራም ወይም የኢሜይል አድራሻዎን ያረጋግጡ። ኮድ አንዴ ከተላከ መመለስ አንችልም፤ ምክንያቱም የታየ ኮድ ቀደም ብሎ ጥቅም ላይ ውሎ ሊሆን ይችላል።</p><p>ገንዘብ የምንመልስበት ወይም የምንተካበት</p><ul><li>ከፍለዋል ነገር ግን ኮዱን አልላክንም። ሙሉ ገንዘብዎን እንመልሳለን።</li><li>ለአንድ ትዕዛዝ በስህተት ሁለት ጊዜ ከፍለዋል። ተጨማሪውን ክፍያ እንመልሳለን።</li><li>የላክንልዎት ኮድ አይሰራም ወይም የተሳሳተ ካርድ ነው። ኮዶቻችን ከሶስተኛ ወገን ሻጮች የሚመጡ ስለሆነ ይህ መሆን የለበትም፤ ከሆነ ግን እንመረምራለን፤ ስህተቱ የእኛ ከሆነ እንተካለን ወይም ገንዘብዎን እንመልሳለን።</li><li>የተሳሳተ ጥቅል መርጠዋል እና ኮዱን ከመላካችን በፊት ነግረውናል። እንቀይርልዎታለን ወይም ገንዘብዎን እንመልሳለን።</li></ul><p>የማንችልበት</p><ul><li>ኮዱን ሌላ ሰው ተጠቅሞበታል፤ ለምሳሌ አሳልፈው ሰጥተውታል ወይም ባዕድ ሰው አሳምኖ እንዲልኩለት አድርጓል። ኮድ በሌላ ሰው እጅ ከገባ መመለስ አንችልም።</li><li>ኮዱ ከሰጠው ነገር የተለየ ይጠብቁ ነበር። በጨዋታው ውስጥ የሚሆነው ነገር በእኛ ቁጥጥር ስር አይደለም።</li><li>የሰጡን መረጃ የተሳሳተ ነበር፤ እኛም የጠየቁንን በትክክል ልከናል።</li><li>ኮዱ ከተላከ በኋላ ሃሳብዎን ቀይረዋል።</li></ul><p>የሆነ ነገር ትክክል ካልመሰለዎት ሌላ ምንም ከማድረግዎ በፊት መልዕክት ይላኩልን። ቶሎ ባወቅን መጠን የበለጠ መርዳት እንችላለን።</p><p>እነዚህ መብቶች በሕግ ያሎት መብቶችን አይገድቡም።</p>
+
+<h3>8. የእርስዎ ኃላፊነት</h3>
+<p>ትክክለኛ ዝርዝሮችን መስጠት፣ ኮድዎን በሚስጥር መያዝ እና ከእኛ የገዙትን ኮድ እንደገና አለመሸጥ አለብዎት። ድረ-ገጹን ለማጭበርበር ወይም ማንኛውንም ሕግ ወይም የጨዋታ አሳታሚ ውል ለመጣስ መጠቀም የለብዎትም። ማጭበርበር ወይም አላግባብ መጠቀም ከተጠረጠረ ትዕዛዝ ልንቀበል ወይም ልንሰርዝ እንችላለን።</p>
+<h3>9. የጨዋታ ውሎች</h3>
+<p>ኮድ መጠቀም የጨዋታ አሳታሚውን ውል ይከተላል። በአሳታሚው ወይም በጨዋታው ምክንያት ለሚመጣ የአካውንት እገዳ፣ ለውጥ ወይም ችግር ኃላፊነት አንወስድም።</p>
+<h3>10. የኃላፊነት ገደብ</h3>
+<p>ሕግ በሚፈቅደው ልክ፣ ለማንኛውም ትዕዛዝ ያለን ጠቅላላ ኃላፊነት ለዚያ ትዕዛዝ በከፈሉት መጠን ብቻ የተገደበ ነው። እንደ ጠፋ ትርፍ ወይም የጠፋ ጨዋታ ያሉ ቀጥተኛ ያልሆኑ ኪሳራዎች ኃላፊነት አንወስድም።</p>
+<h3>11. አካውንቶች</h3>
+<p>በGoogle መግቢያዎ ላይ ለሚደረጉ እንቅስቃሴዎች እና ደህንነቱን ለመጠበቅ ኃላፊነቱ የእርስዎ ነው።</p>
+<h3>12. ለውጦች</h3>
+<p>እነዚህን ውሎች ልናሻሽላቸው እንችላለን። የተሻሻለው ስሪት ከገጹ አናት ቀን ጀምሮ ይሠራል፤ አስቀድመው የተረጋገጡ ትዕዛዞችን አይለውጥም።</p>
+<h3>13. የሚተዳደርበት ሕግ</h3>
+<p>እነዚህ ውሎች በኢትዮጵያ ሕጎች ይተዳደራሉ።</p>
+<h3>14. መገናኛ</h3>
+<p>ኢሜይል፦ <b>[የእርስዎ ኢሜይል]</b> · ቴሌግራም፦ <b>[የእርስዎ የቴሌግራም ስም]</b></p></div></article></section>
   <section class="hero" id="home">
     <div class="hero-bg" aria-hidden="true"><video class="bg-video bg-light" muted loop playsinline preload="none" poster="assets/poster-light.jpg"><source data-src="assets/hero-light.mp4" type="video/mp4"></video><video class="bg-video bg-dark" muted loop playsinline preload="none" poster="assets/poster-dark.jpg"><source data-src="assets/hero-dark.mp4" type="video/mp4"></video></div>
     <div>
@@ -543,19 +816,23 @@ dialog.auth h3{margin:0 0 8px;font-size:20px}
     </div>
     <p class="empty" aria-live="polite">No matching cards. Try another search.</p>
   </section>
-  <section class="how" id="how" aria-labelledby="how-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="how">How it works</span><h2 id="how-title" data-i18n="howTitle">Your code in four simple steps</h2></div></div><ol class="steps reveal"><li><span class="step-n" aria-hidden="true">1</span><b data-i18n="s1t">Pick and pay</b><p data-i18n="s1d">Choose your game and pack, then send the exact amount with Telebirr, CBE, M-Pesa, Binance Pay or USDT.</p></li><li><span class="step-n" aria-hidden="true">2</span><b data-i18n="s2t">Send your receipt</b><p data-i18n="s2d">Upload your payment receipt and tell us where to deliver: Telegram or email.</p></li><li><span class="step-n" aria-hidden="true">3</span><b data-i18n="s3t">We send your code</b><p data-i18n="s3d">Once we confirm your payment, your code arrives within 48 hours or less.</p></li><li><span class="step-n" aria-hidden="true">4</span><b data-i18n="s4t">Redeem it yourself</b><p data-i18n="s4d">Enter the code on the game’s official site or app. We never need your password.</p></li></ol><div class="policy reveal"><h3 data-i18n="refTitle">Refunds and replacements</h3><p data-i18n="refIntro">Check the pack, the amount and your Telegram or email before you pay. Once a code has been sent we can’t take it back, because a code that has been seen may already be used.</p><div class="pol-cols"><div class="pol-col yes"><h4 data-i18n="helpTitle">When we refund or replace</h4><ul><li><span data-i18n="h1">You paid but we didn’t deliver your code. We refund you in full.</span></li><li><span data-i18n="h2">You accidentally paid twice for one order. We send the extra payment back.</span></li><li><span data-i18n="h3">The code we sent doesn’t work, or it’s the wrong card. Our codes come from third-party sellers, so this shouldn’t happen, but if it does we look into it and, where the fault is ours, replace it or refund you.</span></li><li><span data-i18n="h4">You chose the wrong pack but tell us before we’ve sent the code. We switch it or refund you.</span></li></ul></div><div class="pol-col no"><h4 data-i18n="noTitle">When we can’t</h4><ul><li><span data-i18n="n1">Someone else used your code, for example you passed it on or a stranger persuaded you to send it. We can’t recover a code once it’s in other hands.</span></li><li><span data-i18n="n2">You expected something different from what the game gives for that code. What happens inside the game is outside our control.</span></li><li><span data-i18n="n3">The details you gave us were wrong and we delivered exactly what you asked for.</span></li><li><span data-i18n="n4">You changed your mind after the code was delivered.</span></li></ul></div></div><p class="pol-note" data-i18n="refNote">If something looks wrong, message us before you do anything else. The sooner we hear, the more we can do.</p></div><div class="faq reveal"><h3 data-i18n="faqTitle">Common questions</h3><details><summary><span data-i18n="q1">How long does delivery take?</span></summary><p data-i18n="a1">Within 48 hours or less after we confirm your payment.</p></details><details><summary><span data-i18n="q7">Is the code genuine?</span></summary><p data-i18n="a7">Yes. Our codes come from third-party sellers.</p></details><details><summary><span data-i18n="q8">Do your gift cards work worldwide?</span></summary><p data-i18n="a8">Only Roblox cards work globally. All our other gift cards are region-locked to Ethiopia. To redeem a Roblox card, go to roblox.com/redeem on the account you want to top up.</p></details><details><summary><span data-i18n="q2">Which payment methods can I use?</span></summary><p data-i18n="a2">Telebirr, CBE and M-Pesa in Ethiopian birr, or Binance Pay in USDT, or a USDT transfer on the BEP20 (BSC) or ERC20 (Ethereum) network.</p></details><details><summary><span data-i18n="q3">How do I pay with USDT?</span></summary><p data-i18n="a3">Open the USDT tab, pick a network, then scan the QR code or copy the address. Send exactly the amount shown, and only USDT on the network you chose, because funds sent on another network can be lost.</p></details><details><summary><span data-i18n="q4">Should I choose Telegram or email?</span></summary><p data-i18n="a4">Telegram is the fastest. Choose email if you’re outside Ethiopia or don’t use Telegram.</p></details><details><summary><span data-i18n="q5">How do I redeem my code?</span></summary><p data-i18n="a5">Open the game’s official website or app, find the redeem or gift card option and enter your code. Your account stays fully in your hands, and we never ask for your password.</p></details><details><summary><span data-i18n="q6">What do you do with my receipt and contact details?</span></summary><p data-i18n="a6">We use your receipt only to check your payment, and your Telegram or email only to send your code.</p></details></div></section>
-  <footer id="help" class="reveal"><span data-i18n="footer">Ethio Giftcards · Digital gift cards</span><nav aria-label="Footer navigation" data-i18n-aria="footerNav"><a href="#help" data-i18n="contact">Contact</a><a href="#help" data-i18n="orderHelp">Order help</a><button type="button" class="track-open" data-i18n="trackOrder">Track order</button></nav></footer>
-</main>
+  <section class="how" id="how" aria-labelledby="how-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="how">How it works</span><h2 id="how-title" data-i18n="howTitle">Your code in four simple steps</h2></div></div><ol class="steps reveal"><li><span class="step-n" aria-hidden="true">1</span><b data-i18n="s1t">Pick and pay</b><p data-i18n="s1d">Choose your game and pack, then send the exact amount with Telebirr, CBE, M-Pesa, Binance Pay or USDT.</p></li><li><span class="step-n" aria-hidden="true">2</span><b data-i18n="s2t">Send your receipt</b><p data-i18n="s2d">Upload your payment receipt and tell us where to deliver: Telegram or email.</p></li><li><span class="step-n" aria-hidden="true">3</span><b data-i18n="s3t">We send your code</b><p data-i18n="s3d">Once we confirm your payment, your code arrives within 48 hours or less.</p></li><li><span class="step-n" aria-hidden="true">4</span><b data-i18n="s4t">Redeem it yourself</b><p data-i18n="s4d">Enter the code on the game’s official site or app. We never need your password.</p></li></ol><div class="refunds-head reveal" id="refunds"><span class="eyebrow" data-i18n="refTitle">Refunds and replacements</span></div><div class="policy reveal"><p data-i18n="refIntro">Check the pack, the amount and your Telegram or email before you pay. Once a code has been sent we can’t take it back, because a code that has been seen may already be used.</p><div class="pol-cols"><div class="pol-col yes"><h4 data-i18n="helpTitle">When we refund or replace</h4><ul><li><span data-i18n="h1">You paid but we didn’t deliver your code. We refund you in full.</span></li><li><span data-i18n="h2">You accidentally paid twice for one order. We send the extra payment back.</span></li><li><span data-i18n="h3">The code we sent doesn’t work, or it’s the wrong card. Our codes come from third-party sellers, so this shouldn’t happen, but if it does we look into it and, where the fault is ours, replace it or refund you.</span></li><li><span data-i18n="h4">You chose the wrong pack but tell us before we’ve sent the code. We switch it or refund you.</span></li></ul></div><div class="pol-col no"><h4 data-i18n="noTitle">When we can’t</h4><ul><li><span data-i18n="n1">Someone else used your code, for example you passed it on or a stranger persuaded you to send it. We can’t recover a code once it’s in other hands.</span></li><li><span data-i18n="n2">You expected something different from what the game gives for that code. What happens inside the game is outside our control.</span></li><li><span data-i18n="n3">The details you gave us were wrong and we delivered exactly what you asked for.</span></li><li><span data-i18n="n4">You changed your mind after the code was delivered.</span></li></ul></div></div><p class="pol-note" data-i18n="refNote">If something looks wrong, message us before you do anything else. The sooner we hear, the more we can do.</p></div></section>
+  <section class="info" id="help"><div class="faq reveal"><div class="faq-head"><span class="eyebrow" data-i18n="fqEye">FAQ</span><h3 class="faq-h" data-i18n="fqTitle">Questions, answered.</h3><p class="faq-sub"><span data-i18n="fqSub">Still unsure? Message</span> <a href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener">@ethiogiftcards_support</a></p></div><details><summary><span data-i18n="q1">How long does delivery take?</span></summary><p data-i18n="a1">Within 48 hours or less after we confirm your payment.</p></details><details><summary><span data-i18n="q7">Is the code genuine?</span></summary><p data-i18n="a7">Yes. Our codes come from third-party sellers.</p></details><details><summary><span data-i18n="q8">Do your gift cards work worldwide?</span></summary><p data-i18n="a8">Only Roblox cards work globally. All our other gift cards are region-locked to Ethiopia. To redeem a Roblox card, go to roblox.com/redeem on the account you want to top up.</p></details><details><summary><span data-i18n="q2">Which payment methods can I use?</span></summary><p data-i18n="a2">Telebirr, CBE and M-Pesa in Ethiopian birr, or Binance Pay in USDT, or a USDT transfer on the BEP20 (BSC) or ERC20 (Ethereum) network.</p></details><details><summary><span data-i18n="q3">How do I pay with USDT?</span></summary><p data-i18n="a3">Open the USDT tab, pick a network, then scan the QR code or copy the address. Send exactly the amount shown, and only USDT on the network you chose, because funds sent on another network can be lost.</p></details><details><summary><span data-i18n="q4">Should I choose Telegram or email?</span></summary><p data-i18n="a4">Telegram is the fastest. Choose email if you’re outside Ethiopia or don’t use Telegram.</p></details><details><summary><span data-i18n="q5">How do I redeem my code?</span></summary><p data-i18n="a5">Open the game’s official website or app, find the redeem or gift card option and enter your code. Your account stays fully in your hands, and we never ask for your password.</p></details><details><summary><span data-i18n="q6">What do you do with my receipt and contact details?</span></summary><p data-i18n="a6">We use your receipt only to check your payment, and your Telegram or email only to send your code.</p></details><details><summary><span data-i18n="fq1q">Q</span></summary><p data-i18n="fq1a">A</p></details><details><summary><span data-i18n="fq3q">Q</span></summary><p data-i18n="fq3a">A</p></details><details><summary><span data-i18n="fq6q">Q</span></summary><p data-i18n="fq6a">A</p></details><details><summary><span data-i18n="fq7q">Q</span></summary><p data-i18n="fq7a">A</p></details></div></section>
+<section class="info" id="order-help" aria-labelledby="oh-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="ohEyebrow">Order help</span><h2 id="oh-title" data-i18n="ohTitle">Get help with your order</h2><p class="info-note" data-i18n="ohIntro">Tell us your order ID and what happened. The sooner you message us, the faster we can check it.</p></div></div><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="ohS1t">1. Find your order ID</h3><p data-i18n="ohS1d">It appears after you confirm your order, and under My orders on this device.</p></div><div class="info-card"><h3 data-i18n="ohS2t">2. Message us</h3><p data-i18n="ohS2d">Send your order ID, the game and pack, and a screenshot of the problem on Telegram or email.</p></div><div class="info-card"><h3 data-i18n="ohS3t">3. We check and reply</h3><p data-i18n="ohS3d">We check your payment and order, then tell you the next step.</p></div></div><h3 class="oh-sub" data-i18n="ohIssuesTitle">Common problems</h3><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="i1t">I have not received my code</h3><p data-i18n="i1d">Codes are sent within 48 hours or less after we confirm your payment. If that time has passed, message us with your order ID.</p></div><div class="info-card"><h3 data-i18n="i2t">My code does not work</h3><p data-i18n="i2d">Check that you redeemed it on the official site or app, with the right region and platform. Then send us a screenshot of the error and your order ID.</p></div><div class="info-card"><h3 data-i18n="i3t">I paid but my order is not confirmed</h3><p data-i18n="i3d">Send your receipt, the time you paid and your order ID. We will check the payment against our records.</p></div><div class="info-card"><h3 data-i18n="i4t">I entered the wrong Telegram or email</h3><p data-i18n="i4d">Tell us straight away with your order ID. We can fix it if the code has not been sent yet, but we cannot always change details after it has been sent.</p></div></div><div class="info-btns reveal"><a class="primary mail-btn" href="mailto:ethiogiftcards.et@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-i18n="emailBtn">Send an email</span><span class="mail-addr">ethiogiftcards.et@gmail.com</span></a><a class="ghost" href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener" data-i18n="tgBtn">Message on Telegram</a><button type="button" class="ghost legal-open" data-legal="terms" data-i18n="ohTermsBtn">Read the refund rules</button></div><p class="info-note" data-i18n="ohNote">We will never ask for your game password.</p></section>
+<section class="info" id="about" aria-labelledby="about-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="aboutEyebrow">About us</span><h2 id="about-title" data-i18n="aboutTitle">Who we are</h2></div></div><p class="about-lead reveal" data-i18n="aboutText"></p><div class="info-grid reveal"><div class="info-card reveal"><h3 data-i18n="ab1t"></h3><p data-i18n="ab1d"></p></div><div class="info-card reveal"><h3 data-i18n="ab2t"></h3><p data-i18n="ab2d"></p></div><div class="info-card reveal"><h3 data-i18n="ab3t"></h3><p data-i18n="ab3d"></p></div><div class="info-card reveal"><h3 data-i18n="ab4t"></h3><p data-i18n="ab4d"></p></div><div class="info-card reveal"><h3 data-i18n="ab5t"></h3><p data-i18n="ab5d"></p></div></div></section>
+<section class="info" id="why" aria-labelledby="why-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="whyEyebrow">Why buy here</span><h2 id="why-title" data-i18n="whyTitle">Why buy from us</h2></div></div><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="w1t">Pay your way</h3><p data-i18n="w1d">Pay with Telebirr, CBE, M-Pesa, Binance Pay, USDT or Ethereum.</p></div><div class="info-card"><h3 data-i18n="w3t">Track every order</h3><p data-i18n="w3d">Get an order ID and check its status on our Track order page.</p></div><div class="info-card"><h3 data-i18n="w4t">Help when you need it</h3><p data-i18n="w4d">Message us on Telegram or email if anything goes wrong with your order.</p></div></div></section>
+<footer class="site-foot" aria-label="Site information"><div class="sf-grid"><div class="sf-brand"><div class="fc-brandrow"><img class="fc-logo-img" src="assets/logo.svg" alt="Ethio Giftcards" decoding="async"><span class="fc-logo">ETHIO <b>GIFT CARDS</b></span></div><p data-i18n="fAbout"></p><a class="sf-more" href="#about" data-i18n="fMore">Read more about us</a></div><div class="sf-col" id="contact"><h3 data-i18n="fcTelegram">Telegram</h3><a href="https://t.me/ethiogiftcardsofficial" target="_blank" rel="noopener" data-i18n="tgChanFull">Join our Telegram channel: @ethiogiftcardsofficial</a><a href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener" data-i18n="tgSupFull">Message our Telegram support: @ethiogiftcards_support</a></div><div class="sf-col"><h3 data-i18n="contact">Contact</h3><a class="sf-mail" href="mailto:ethiogiftcards.et@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>ethiogiftcards.et@gmail.com</span></a><a href="#order-help" data-i18n="orderHelp">Order help</a><button type="button" class="track-open" data-i18n="trackOrder">My orders</button></div><div class="sf-col sf-explore"><h3 data-i18n="fExplore">Explore</h3><a href="#about" data-i18n="aboutEyebrow">About us</a><a href="#help" data-i18n="fqEye">FAQ</a><a href="#cards" data-i18n="giftCards">Gift cards</a><a href="#how" data-i18n="how">How it works</a></div><div class="sf-col"><h3 data-i18n="fLegal">Help and legal</h3><button type="button" class="legal-open" data-legal="privacy" data-i18n="privacyLink">Privacy policy</button><button type="button" class="legal-open" data-legal="terms" data-i18n="termsLink">Terms &amp; conditions</button><a href="#refunds" data-i18n="refTitle">Refunds and replacements</a></div></div><div class="foot-pay"><span class="pay-label" data-i18n="weAccept">We accept</span><ul class="pay-logos"><li><img src="assets/pay-telebirr.webp" alt="Telebirr" loading="lazy" decoding="async"></li><li><img src="assets/pay-cbe.webp" alt="Commercial Bank of Ethiopia" loading="lazy" decoding="async"></li><li><img src="assets/pay-mpesa.webp" alt="M-Pesa" loading="lazy" decoding="async"></li><li><img src="assets/pay-binance.webp" alt="Binance Pay" loading="lazy" decoding="async"></li><li><img src="assets/pay-usdt.webp" alt="USDT" loading="lazy" decoding="async"></li><li><img src="assets/pay-eth.webp" alt="Ethereum" loading="lazy" decoding="async"></li></ul></div><div class="sf-games"><h3 data-i18n="fGames">Our gift cards</h3><div class="sf-game-links"><a href="#cards" data-i18n="fRoblox">Roblox</a><a href="#cards" data-i18n="fLol">League of Legends</a><a href="#cards" data-i18n="fSot">Sea of Thieves</a><a href="#cards" data-i18n="fOw">Overwatch 2</a></div></div><div class="sf-bottom"><p class="sitecopy" data-i18n="copyright">© 2026 Ethio Giftcards. All rights reserved.</p></div></footer>
+<dialog class="gate" id="gate" aria-labelledby="gate-t" aria-describedby="gate-d"><div class="gate-head"><button type="button" class="control gate-lang" id="gate-lang" data-i18n="langSwitch">አማ</button><p class="gate-brand">Ethio Giftcards</p><h2 id="gate-t" data-i18n="gateTitle">Before you continue</h2><p id="gate-d" data-i18n="termsGateText">Please read our Terms &amp; conditions and Privacy policy, then tick the box to continue.</p></div><div class="gate-box" id="gate-box" tabindex="0"></div><div class="gate-foot"><label class="gate-check"><input type="checkbox" id="gate-check"><span data-i18n="gateCheck">I have read and agree to the Terms &amp; conditions and Privacy policy</span></label><button type="button" class="primary gate-ok" id="gate-ok" disabled data-i18n="gateOk">Continue</button><p class="gate-note" data-i18n="gateNote">We are an independent seller and are not affiliated with the game brands we sell.</p></div></dialog>
 <dialog class="auth" id="auth" aria-labelledby="auth-t"><button type="button" class="detail-close" id="auth-x" aria-label="Close">×</button><h3 id="auth-t" data-i18n="authTitle">Sign in with Google</h3><p class="tr-hint" data-i18n="authText">Sign in or create your account with Google. One tap, and we never see your password.</p><div class="gbtn"></div><p class="tr-hint inapp" hidden data-i18n="inappNote">If the Google button doesn’t appear, open this page in Chrome or Safari.</p></dialog>
-<dialog class="detail" aria-labelledby="detail-title"><button type="button" class="detail-close" data-i18n-aria="close" aria-label="Close">×</button><div class="detail-art"></div><div class="detail-body"><div class="category" data-i18n="prices">Prices</div><h3 id="detail-title"></h3><span class="tag" id="detail-tag" data-i18n="tagGlobal" hidden>Global card</span><div class="detail-list"></div><div class="about" hidden><div class="category" id="inc-title">What’s included</div><ul class="inc"></ul><details class="how2" open><summary data-i18n="how">How it works</summary><ol></ol></details><div class="redeem" hidden><div class="category" id="redeem-title"></div><p class="redeem-intro"></p><div class="redeem-card"><ol></ol></div></div></div><div class="contact"><div class="category" data-i18n="deliverTo">Send my code to</div><p class="contact-hint" data-i18n="deliverHint">Choose how you want to receive your code. Telegram is fastest; email works anywhere in the world.</p><div class="contact-tabs" role="radiogroup" data-i18n-aria="deliverTo"><button type="button" class="pay-tab" id="via-tg" role="radio" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11.5 20 14 15l5 3z"/></svg><span data-i18n="viaTg">Telegram</span></button><button type="button" class="pay-tab" id="via-email" role="radio" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-i18n="viaEmail">Email</span></button></div><label class="field" id="field-tg"><span data-i18n="tgLabel">Telegram username</span><input id="tg" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@username" maxlength="33" aria-describedby="tg-err"><small class="err" id="tg-err" role="alert"></small></label><label class="field" id="field-email" hidden><span data-i18n="emailLabel">Email</span><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" maxlength="120" aria-describedby="email-err"><small class="err" id="email-err" role="alert"></small></label><label class="field" id="field-phone"><span data-i18n="phoneLabel">Phone number</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" spellcheck="false" placeholder="+251 912 345 678" maxlength="20" aria-describedby="phone-err"><small class="field-note" data-i18n="phoneNote">Only used to reach you if there is a problem with your order.</small><small class="err" id="phone-err" role="alert"></small></label></div><div class="pay"><div class="category" data-i18n="payWith">Pay with</div><div class="pay-tabs" role="tablist"></div><div class="pay-card" role="tabpanel"></div></div><div class="receipt"><div class="category" data-i18n="receiptTitle">Add your payment receipt</div><input type="file" id="receipt" accept="image/*,application/pdf" hidden aria-describedby="receipt-err"><button type="button" class="upload" id="upload-btn"><span class="up-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span><span class="up-txt"><b data-i18n="uploadReceipt">Upload receipt file</b><small data-i18n="uploadHint">Photo or PDF · max 10MB</small></span></button><div class="file-chip" id="file-chip" hidden><span class="file-thumb" id="file-thumb" aria-hidden="true"></span><span class="file-meta"><b id="file-name"></b><small id="file-size"></small></span><button type="button" class="file-x" id="file-x" data-i18n-aria="removeFile" aria-label="Remove file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><small class="err" id="receipt-err" role="alert"></small><div class="gate" id="order-gate"><p data-i18n="gateText">Sign in with Google to place an order.</p><div class="gbtn"></div><p class="tr-hint inapp" hidden data-i18n="inappNote">If the Google button doesn’t appear, open this page in Chrome or Safari.</p></div><div class="confirm"><button type="button" class="primary confirm-btn" id="confirm-btn"><span data-i18n="confirmOrder">Confirm order</span></button><small class="err" id="confirm-err" role="alert"></small><p class="confirm-hint" data-i18n="confirmHint">Confirm after you have paid and added your receipt.</p><div class="order-done" id="order-done" hidden></div></div></div></div></dialog>
+<dialog class="detail" aria-labelledby="detail-title"><button type="button" class="detail-close dc-back" data-i18n-aria="backAll" aria-label="All gift cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="backAll">All gift cards</span></button><div class="detail-art"></div><div class="detail-body"><div class="category" data-i18n="prices">Prices</div><h3 id="detail-title"></h3><span class="tag" id="detail-tag" data-i18n="tagGlobal" hidden>Global card</span><div class="detail-list"></div><div class="about" hidden><div class="category" id="inc-title">What’s included</div><ul class="inc"></ul><details class="how2" open><summary data-i18n="how">How it works</summary><ol></ol></details><div class="redeem" hidden><div class="category" id="redeem-title"></div><p class="redeem-intro"></p><div class="redeem-card"><ol></ol></div></div></div><div class="contact"><div class="category" data-i18n="deliverTo">Send my code to</div><p class="contact-hint" data-i18n="deliverHint">Choose how you want to receive your code. Telegram is fastest; email works anywhere in the world.</p><div class="contact-tabs" role="radiogroup" data-i18n-aria="deliverTo"><button type="button" class="pay-tab" id="via-tg" role="radio" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11.5 20 14 15l5 3z"/></svg><span data-i18n="viaTg">Telegram</span></button><button type="button" class="pay-tab" id="via-email" role="radio" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-i18n="viaEmail">Email</span></button></div><label class="field" id="field-tg"><span data-i18n="tgLabel">Telegram username</span><input id="tg" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@username" maxlength="33" aria-describedby="tg-err"><small class="err" id="tg-err" role="alert"></small></label><label class="field" id="field-email" hidden><span data-i18n="emailLabel">Email</span><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" maxlength="120" aria-describedby="email-err"><small class="err" id="email-err" role="alert"></small></label><label class="field" id="field-phone"><span data-i18n="phoneLabel">Phone number</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" spellcheck="false" placeholder="+251 912 345 678" maxlength="20" aria-describedby="phone-err"><small class="field-note" data-i18n="phoneNote">Only used to reach you if there is a problem with your order.</small><small class="err" id="phone-err" role="alert"></small></label></div><div class="pay"><div class="category" data-i18n="payWith">Pay with</div><div class="pay-tabs" role="tablist"></div><div class="pay-card" role="tabpanel"></div></div><div class="receipt"><div class="category" data-i18n="receiptTitle">Add your payment receipt</div><input type="file" id="receipt" accept="image/*,application/pdf" hidden aria-describedby="receipt-err"><button type="button" class="upload" id="upload-btn"><span class="up-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span><span class="up-txt"><b data-i18n="uploadReceipt">Upload receipt file</b><small data-i18n="uploadHint">Photo or PDF · max 10MB</small></span></button><div class="file-chip" id="file-chip" hidden><span class="file-thumb" id="file-thumb" aria-hidden="true"></span><span class="file-meta"><b id="file-name"></b><small id="file-size"></small></span><button type="button" class="file-x" id="file-x" data-i18n-aria="removeFile" aria-label="Remove file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><small class="err" id="receipt-err" role="alert"></small><div class="gate" id="order-gate"><p data-i18n="gateText">Sign in with Google to place an order.</p><div class="gbtn"></div><p class="tr-hint inapp" hidden data-i18n="inappNote">If the Google button doesn’t appear, open this page in Chrome or Safari.</p></div><div class="confirm"><button type="button" class="primary confirm-btn" id="confirm-btn"><span data-i18n="confirmOrder">Confirm order</span></button><small class="err" id="confirm-err" role="alert"></small><p class="confirm-hint" data-i18n="confirmHint">Confirm after you have paid and added your receipt.</p><div class="order-done" id="order-done" hidden></div></div></div></div></dialog>
 <script>
 const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover)").matches;
 const langBtn=$(".language"),themeBtn=$(".theme"),themeLabel=$(".theme-label"),input=$(".search input"),empty=$(".empty"),h1=$("h1"),ink=$(".nav-ink");
 const products=$$(".product"),header=$(".site-header"),bar=$(".progress i"),links=$$("nav.main a");
 const copy={
-en:{signIn:"Sign in",signOut:"Sign out",authTitle:"Sign in with Google",authText:"Sign in or create your account with Google. One tap, and we never see your password.",gateText:"Sign in with Google to place an order.",inappNote:"If the Google button doesn’t appear, open this page in Chrome or Safari.",needSignIn:"Please sign in with Google first.",noOrders:"You haven’t placed any orders yet.",gSetup:"Google sign-in isn’t set up yet.",globalAll:"Roblox cards work globally",q7:"Is the code genuine?",a7:"Yes. Our codes come from third-party sellers.",q8:"Do your gift cards work worldwide?",a8:"Only Roblox cards work globally. All our other gift cards are region-locked to Ethiopia. To redeem a Roblox card, go to roblox.com/redeem on the account you want to top up.",tagGlobal:"Global card",tagLocal:"Ethiopia region only",backAll:"All gift cards",fromLbl:"From",inclTitle:"What’s included",howTitle:"Your code in four simple steps",s1t:"Pick and pay",s1d:"Choose your game and pack, then send the exact amount with Telebirr, CBE, M-Pesa, Binance Pay or USDT.",s2t:"Send your receipt",s2d:"Upload your payment receipt and tell us where to deliver: Telegram or email.",s3t:"We send your code",s3d:"Once we confirm your payment, your code arrives within 48 hours or less.",s4t:"Redeem it yourself",s4d:"Enter the code on the game’s official site or app. We never need your password.",refTitle:"Refunds and replacements",refIntro:"Check the pack, the amount and your Telegram or email before you pay. Once a code has been sent we can’t take it back, because a code that has been seen may already be used.",helpTitle:"When we refund or replace",h1:"You paid but we didn’t deliver your code. We refund you in full.",h2:"You accidentally paid twice for one order. We send the extra payment back.",h3:"The code we sent doesn’t work, or it’s the wrong card. Our codes come from third-party sellers, so this shouldn’t happen, but if it does we look into it and, where the fault is ours, replace it or refund you.",h4:"You chose the wrong pack but tell us before we’ve sent the code. We switch it or refund you.",noTitle:"When we can’t",n1:"Someone else used your code, for example you passed it on or a stranger persuaded you to send it. We can’t recover a code once it’s in other hands.",n2:"You expected something different from what the game gives for that code. What happens inside the game is outside our control.",n3:"The details you gave us were wrong and we delivered exactly what you asked for.",n4:"You changed your mind after the code was delivered.",refNote:"If something looks wrong, message us before you do anything else. The sooner we hear, the more we can do.",faqTitle:"Common questions",q1:"How long does delivery take?",a1:"Within 48 hours or less after we confirm your payment.",q2:"Which payment methods can I use?",a2:"Telebirr, CBE and M-Pesa in Ethiopian birr, or Binance Pay in USDT, or a USDT transfer on the BEP20 (BSC) or ERC20 (Ethereum) network.",q3:"How do I pay with USDT?",a3:"Open the USDT tab, pick a network, then scan the QR code or copy the address. Send exactly the amount shown, and only USDT on the network you chose, because funds sent on another network can be lost.",q4:"Should I choose Telegram or email?",a4:"Telegram is the fastest. Choose email if you’re outside Ethiopia or don’t use Telegram.",q5:"How do I redeem my code?",a5:"Open the game’s official website or app, find the redeem or gift card option and enter your code. Your account stays fully in your hands, and we never ask for your password.",q6:"What do you do with my receipt and contact details?",a6:"We use your receipt only to check your payment, and your Telegram or email only to send your code.",receiptTitle:"Add your payment receipt",uploadReceipt:"Upload receipt file",uploadHint:"Photo or PDF · max 10MB",receiptType:"Please choose a photo or a PDF.",receiptSize:"That file is over 10MB. Please choose a smaller one.",removeFile:"Remove file",deliverTo:"Send my code to",deliverHint:"Choose how you want to receive your code. Telegram is fastest; email works anywhere in the world.",viaTg:"Telegram",viaEmail:"Email",tgLabel:"Telegram username",emailLabel:"Email",tgErr:"Enter a valid Telegram username (5–32 letters, numbers or _).",emailErr:"Enter a valid email address.",amount:"Amount to pay",rate:"Exchange rate",trackChecking:"Checking your order…",network:"Network",usdtAddr:"USDT address",binanceId:"Binance ID",binanceNote:"In the Binance app, scan the QR code or open Pay, then Send, and enter the Binance ID. Send exactly the USDT amount shown.",usdtNote:"Send only USDT, and only on the selected network. Funds sent on another network may be lost.",copy:"Copy",copied:"Copied",accountName:"Account name",telebirrNo:"Telebirr number",mpesaNo:"M-Pesa number",cbeNo:"CBE account number",prices:"Prices",close:"Close",etb:"ETB",home:"Home",giftCards:"Gift cards",how:"How it works",help:"Help",darkMode:"Dark mode",lightMode:"Light mode",eyebrow:"Gifts for game time",heroTitle:"Welcome to ETHIO Giftcards Store.",heroCopy:"Shop gift cards for Roblox, League of Legends, Sea of Thieves, and Overwatch 2.",browse:"Browse gift cards",showcaseTitle:"A little something for their next level.",showcaseCopy:"Pick a game. Find the right card.",ticket:"Game card",payWith:"Pay with",delivery:"Delivery within 48 hours or less",payAria:"Telebirr, Commercial Bank of Ethiopia, M-Pesa, Binance Pay, USDT and Ethereum",catalog:"Browse the catalog",catalogTitle:"Find a card by game",search:"Search gift cards",productType:"Game card",explore:"Explore card",empty:"No matching cards. Try another search.",footer:"Ethio Giftcards · Digital gift cards",contact:"Contact",orderHelp:"Order help",brandHome:"Ethio Giftcards home",mainNav:"Main navigation",footerNav:"Footer navigation",accountHelp:"Account and help",trackOrder:"My orders",confirmOrder:"Confirm order",confirmHint:"Confirm after you have paid and added your receipt.",receiptMissing:"Please add your payment receipt first.",tgReq:"Enter your Telegram username.",emReq:"Enter your email.",orderFail:"We couldn’t send your order. Check your connection and try again.",orderOkTitle:"Order received",orderOkText:"We’ll check your payment and send your code within 48 hours or less.",orderIdLbl:"Order ID",saveId:"You can follow this order any time in My orders.",sendTg:"Send details on Telegram",trackTitle:"My orders",trackHint:"Sign in with Google to see your orders and their status.",trackBtn:"Track",trackNone:"No order found with this ID. Check it and try again.",trackMine:"Your orders",st1:"Order received",st2:"Payment confirmed",st3:"Code delivered",nRec:"We have your order and receipt. We’re checking your payment.",nConf:"Your payment is confirmed. Your code is being prepared.",nDeliv:"Your code has been delivered. Check your Telegram or email.",stIssue:"There’s a problem with this order. Please contact us.",trGame:"Gift card",trAmount:"Amount",trPaid:"Paid with",trSent:"Code sent to",trPlaced:"Placed",phoneLabel:"Phone number",phoneNote:"Only used to reach you if there is a problem with your order.",phoneErr:"Enter a valid phone number, e.g. +251 912 345 678.",phoneReq:"Enter your phone number.",trPhone:"Phone"},
-am:{signIn:"ግባ",signOut:"ውጣ",authTitle:"በGoogle ይግቡ",authText:"በGoogle አካውንትዎ ይግቡ ወይም አዲስ አካውንት ይክፈቱ። አንድ ንክኪ ብቻ ነው፤ የይለፍ ቃልዎን በፍጹም አናይም።",gateText:"ትዕዛዝ ለመስጠት በGoogle ይግቡ።",inappNote:"የGoogle አዝራሩ ካልታየ ይህን ገጽ በChrome ወይም Safari ይክፈቱ።",needSignIn:"እባክዎ መጀመሪያ በGoogle ይግቡ።",noOrders:"እስካሁን ምንም ትዕዛዝ አላስገቡም።",gSetup:"የGoogle መግቢያ ገና አልተዘጋጀም።",globalAll:"የRoblox ካርዶች በመላው ዓለም ይሠራሉ",q7:"ኮዱ ትክክለኛ ነው?",a7:"አዎ። ኮዶቻችን የሚመጡት ከሶስተኛ ወገን ሻጮች ነው።",q8:"ካርዶቻችሁ በመላው ዓለም ይሠራሉ?",a8:"የRoblox ካርዶች ብቻ በመላው ዓለም ይሠራሉ። ሌሎቹ ካርዶቻችን በሙሉ ለኢትዮጵያ ክልል የተቆለፉ ናቸው። የRoblox ካርድ ማሻሻል በሚፈልጉት አካውንት roblox.com/redeem ላይ ይጠቀሙት።",tagGlobal:"ግሎባል ካርድ",tagLocal:"ለኢትዮጵያ ክልል ብቻ",backAll:"ሁሉም የስጦታ ካርዶች",fromLbl:"መነሻ ዋጋ",inclTitle:"ምን ያካትታል",howTitle:"ኮድዎን በአራት ቀላል ደረጃዎች ያግኙ",s1t:"ይምረጡ እና ይክፈሉ",s1d:"ጨዋታዎን እና ጥቅሉን ይምረጡ፣ ከዚያ ትክክለኛውን መጠን በቴሌብር፣ በCBE፣ በኤም-ፔሳ፣ በBinance Pay ወይም በUSDT ይላኩ።",s2t:"ደረሰኝዎን ይላኩ",s2d:"የክፍያ ደረሰኝዎን ይጫኑ እና ኮዱ የሚላክበትን ይምረጡ፦ ቴሌግራም ወይም ኢሜይል።",s3t:"ኮድዎን እንልካለን",s3d:"ክፍያዎን ካረጋገጥን በኋላ ኮድዎ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ ይደርስዎታል።",s4t:"እራስዎ ይጠቀሙት",s4d:"ኮዱን በጨዋታው ኦፊሴላዊ ድረ-ገጽ ወይም መተግበሪያ ላይ ያስገቡ። የይለፍ ቃልዎን በፍጹም አንጠይቅም።",refTitle:"ተመላሽ ገንዘብ እና ምትክ",refIntro:"ከመክፈልዎ በፊት ጥቅሉን፣ መጠኑን እና የቴሌግራም ወይም የኢሜይል አድራሻዎን ያረጋግጡ። ኮድ አንዴ ከተላከ መመለስ አንችልም፤ ምክንያቱም የታየ ኮድ ቀደም ብሎ ጥቅም ላይ ውሎ ሊሆን ይችላል።",helpTitle:"ገንዘብ የምንመልስበት ወይም የምንተካበት",h1:"ከፍለዋል ነገር ግን ኮዱን አልላክንም። ሙሉ ገንዘብዎን እንመልሳለን።",h2:"ለአንድ ትዕዛዝ በስህተት ሁለት ጊዜ ከፍለዋል። ተጨማሪውን ክፍያ እንመልሳለን።",h3:"የላክንልዎት ኮድ አይሰራም ወይም የተሳሳተ ካርድ ነው። ኮዶቻችን ከሶስተኛ ወገን ሻጮች የሚመጡ ስለሆነ ይህ መሆን የለበትም፤ ከሆነ ግን እንመረምራለን፤ ስህተቱ የእኛ ከሆነ እንተካለን ወይም ገንዘብዎን እንመልሳለን።",h4:"የተሳሳተ ጥቅል መርጠዋል እና ኮዱን ከመላካችን በፊት ነግረውናል። እንቀይርልዎታለን ወይም ገንዘብዎን እንመልሳለን።",noTitle:"የማንችልበት",n1:"ኮዱን ሌላ ሰው ተጠቅሞበታል፤ ለምሳሌ አሳልፈው ሰጥተውታል ወይም ባዕድ ሰው አሳምኖ እንዲልኩለት አድርጓል። ኮድ በሌላ ሰው እጅ ከገባ መመለስ አንችልም።",n2:"ኮዱ ከሰጠው ነገር የተለየ ይጠብቁ ነበር። በጨዋታው ውስጥ የሚሆነው ነገር በእኛ ቁጥጥር ስር አይደለም።",n3:"የሰጡን መረጃ የተሳሳተ ነበር፤ እኛም የጠየቁንን በትክክል ልከናል።",n4:"ኮዱ ከተላከ በኋላ ሃሳብዎን ቀይረዋል።",refNote:"የሆነ ነገር ትክክል ካልመሰለዎት ሌላ ምንም ከማድረግዎ በፊት መልዕክት ይላኩልን። ቶሎ ባወቅን መጠን የበለጠ መርዳት እንችላለን።",faqTitle:"የተለመዱ ጥያቄዎች",q1:"ማድረስ ምን ያህል ጊዜ ይወስዳል?",a1:"ክፍያዎን ካረጋገጥን በኋላ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ።",q2:"የትኞቹን የክፍያ መንገዶች መጠቀም እችላለሁ?",a2:"ቴሌብር፣ CBE እና ኤም-ፔሳ በብር፣ ወይም Binance Pay በUSDT፣ ወይም USDT በBEP20 (BSC) ወይም ERC20 (Ethereum) ኔትወርክ።",q3:"በUSDT እንዴት እከፍላለሁ?",a3:"የUSDT ትርን ይክፈቱ፣ ኔትወርክ ይምረጡ፣ ከዚያ QR ኮዱን ስካን ያድርጉ ወይም አድራሻውን ይቅዱ። የሚታየውን መጠን በትክክል ይላኩ፤ እንዲሁም በመረጡት ኔትወርክ USDT ብቻ ይላኩ፤ በሌላ ኔትወርክ የተላከ ገንዘብ ሊጠፋ ይችላል።",q4:"ቴሌግራም ወይስ ኢሜይል ልምረጥ?",a4:"ቴሌግራም ፈጣኑ ነው። ከኢትዮጵያ ውጭ ከሆኑ ወይም ቴሌግራም የማይጠቀሙ ከሆነ ኢሜይል ይምረጡ።",q5:"ኮዴን እንዴት እጠቀማለሁ?",a5:"የጨዋታውን ኦፊሴላዊ ድረ-ገጽ ወይም መተግበሪያ ይክፈቱ፣ ኮድ ማስገቢያ ወይም የስጦታ ካርድ አማራጩን ያግኙ እና ኮዱን ያስገቡ። አካውንትዎ ሙሉ በሙሉ በእርስዎ እጅ ይቆያል፤ የይለፍ ቃልዎን በፍጹም አንጠይቅም።",q6:"በደረሰኜ እና በመገናኛ መረጃዬ ምን ታደርጋላችሁ?",a6:"ደረሰኝዎን ክፍያዎን ለማረጋገጥ ብቻ፣ የቴሌግራም ወይም የኢሜይል አድራሻዎን ደግሞ ኮዱን ለመላክ ብቻ እንጠቀማለን።",receiptTitle:"የክፍያ ደረሰኝዎን ያያይዙ",uploadReceipt:"ደረሰኝ ይጫኑ",uploadHint:"ፎቶ ወይም PDF · ከፍተኛ 10MB",receiptType:"ፎቶ ወይም PDF ይምረጡ።",receiptSize:"ፋይሉ ከ10MB በላይ ነው። ትንሽ ፋይል ይምረጡ።",removeFile:"ፋይሉን አስወግድ",deliverTo:"ኮዱ የሚላክበት",deliverHint:"ኮዱን የሚቀበሉበትን መንገድ ይምረጡ። ቴሌግራም ፈጣኑ ነው፤ ኢሜይል በመላው ዓለም ይሠራል።",viaTg:"ቴሌግራም",viaEmail:"ኢሜይል",tgLabel:"የቴሌግራም ተጠቃሚ ስም",emailLabel:"ኢሜይል",tgErr:"ትክክለኛ የቴሌግራም ስም ያስገቡ (5–32 ፊደል፣ ቁጥር ወይም _)።",emailErr:"ትክክለኛ ኢሜይል ያስገቡ።",amount:"የሚከፈል መጠን",rate:"የምንዛሪ ተመን",trackChecking:"ትዕዛዝዎን በማረጋገጥ ላይ…",network:"ኔትወርክ",usdtAddr:"የUSDT አድራሻ",binanceId:"የBinance መታወቂያ (ID)",binanceNote:"በBinance መተግበሪያ QR ኮዱን ስካን ያድርጉ ወይም Pay ን ይክፈቱ፣ ከዚያ Send ን ይምረጡ እና Binance ID ን ያስገቡ። የሚታየውን የUSDT መጠን በትክክል ይላኩ።",usdtNote:"USDT ብቻ ይላኩ፣ እና በተመረጠው ኔትወርክ ብቻ። በሌላ ኔትወርክ የተላከ ገንዘብ ሊጠፋ ይችላል።",copy:"ቅዳ",copied:"ተቀድቷል",accountName:"የአካውንት ስም",telebirrNo:"የቴሌብር ቁጥር",mpesaNo:"የኤም-ፔሳ ቁጥር",cbeNo:"የCBE አካውንት ቁጥር",prices:"ዋጋዎች",close:"ዝጋ",etb:"ብር",home:"መነሻ",giftCards:"የስጦታ ካርዶች",how:"አሰራሩ",help:"እገዛ",darkMode:"ጨለማ ሁነታ",lightMode:"ብርሃን ሁነታ",eyebrow:"ለጨዋታ ጊዜ ስጦታዎች",heroTitle:"እንኳን ወደ ETHIO Giftcards Store በደህና መጡ።",heroCopy:"እዚህ ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 የስጦታ ካርዶችን መግዛት ይችላሉ።",browse:"የስጦታ ካርዶችን ይመልከቱ",showcaseTitle:"ለሚቀጥለው ደረጃ ትንሽ ስጦታ።",showcaseCopy:"ጨዋታ ይምረጡ። ተስማሚ ካርድ ያግኙ።",ticket:"የጨዋታ ካርድ",payWith:"በዚህ ይክፈሉ",delivery:"ርክክብ በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ ይፈጸማል።",payAria:"ቴሌብር፣ የኢትዮጵያ ንግድ ባንክ፣ ኤም-ፔሳ፣ ቢናንስ ፔይ፣ USDT እና ኢቴሬም",catalog:"ካታሎጉን ይመልከቱ",catalogTitle:"በጨዋታ ካርድ ይምረጡ",search:"የስጦታ ካርድ ይፈልጉ",productType:"የጨዋታ ካርድ",explore:"ካርዱን ይመልከቱ",empty:"ተዛማጅ ካርድ አልተገኘም። ሌላ ፍለጋ ይሞክሩ።",footer:"Ethio Giftcards · ዲጂታል የስጦታ ካርዶች",contact:"ያግኙን",orderHelp:"የትዕዛዝ እገዛ",brandHome:"Ethio Giftcards መነሻ",mainNav:"ዋና ማውጫ",footerNav:"የግርጌ ማውጫ",accountHelp:"መለያ እና እገዛ",trackOrder:"ትዕዛዞቼ",confirmOrder:"ትዕዛዝ አረጋግጥ",confirmHint:"ክፍያ ከፈጸሙ እና ደረሰኝ ካያያዙ በኋላ ያረጋግጡ።",receiptMissing:"እባክዎ መጀመሪያ የክፍያ ደረሰኝዎን ያያይዙ።",tgReq:"የቴሌግራም ተጠቃሚ ስምዎን ያስገቡ።",emReq:"ኢሜይልዎን ያስገቡ።",orderFail:"ትዕዛዝዎን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",orderOkTitle:"ትዕዛዝዎ ደርሶናል",orderOkText:"ክፍያዎን አረጋግጠን ኮዱን በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ እንልካለን።",orderIdLbl:"የትዕዛዝ ቁጥር",saveId:"ይህን ትዕዛዝ በማንኛውም ጊዜ በ«ትዕዛዞቼ» ውስጥ መከታተል ይችላሉ።",sendTg:"ዝርዝሩን በቴሌግራም ላክ",trackTitle:"ትዕዛዞቼ",trackHint:"ትዕዛዞችዎን እና ሁኔታቸውን ለማየት በGoogle ይግቡ።",trackBtn:"ፈልግ",trackNone:"በዚህ ቁጥር ምንም ትዕዛዝ አልተገኘም። ቁጥሩን አረጋግጠው እንደገና ይሞክሩ።",trackMine:"ትዕዛዞችዎ",st1:"ትዕዛዝ ደርሷል",st2:"ክፍያ ተረጋግጧል",st3:"ኮዱ ተልኳል",nRec:"ትዕዛዝዎን እና ደረሰኝዎን ተቀብለናል። ክፍያዎን እያረጋገጥን ነው።",nConf:"ክፍያዎ ተረጋግጧል። ኮድዎ እየተዘጋጀ ነው።",nDeliv:"ኮድዎ ተልኳል። ቴሌግራምዎን ወይም ኢሜይልዎን ይመልከቱ።",stIssue:"በዚህ ትዕዛዝ ላይ ችግር አለ። እባክዎ ያነጋግሩን።",trGame:"የስጦታ ካርድ",trAmount:"መጠን",trPaid:"የከፈሉበት",trSent:"ኮዱ የሚላክበት",trPlaced:"የተመዘገበበት ጊዜ",phoneLabel:"ስልክ ቁጥር",phoneNote:"በትዕዛዝዎ ላይ ችግር ከተፈጠረ ለማግኘት ብቻ ይጠቅማል።",phoneErr:"ትክክለኛ ስልክ ቁጥር ያስገቡ፣ ለምሳሌ +251 912 345 678።",phoneReq:"ስልክ ቁጥርዎን ያስገቡ።",trPhone:"ስልክ"}};
+en:{privacyLink:"Privacy policy",termsLink:"Terms & conditions",andWord:"and",consentText:"We use your Google name and email to take orders and your receipt to check payments. By continuing you agree to our",consentEnd:"and",consentOk:"I agree",legalBack:"Back",langSwitch:"አማ",langSwitchAria:"Switch language to Amharic",joinChannel:"Join Channel",directSupport:"Direct Support",fcTag:"Digital gift cards, delivered by Telegram or email.",weAccept:"We accept",fcTelegram:"Telegram",fcChannel:"Channel",fcSupport:"Support",ohEyebrow:"Order help",ohTitle:"Get help with your order",ohIntro:"Tell us your order ID and what happened. The sooner you message us, the faster we can check it.",ohS1t:"1. Find your order ID",ohS1d:"It appears after you confirm your order, and under My orders on this device.",ohS2t:"2. Message us",ohS2d:"Send your order ID, the game and pack, and a screenshot of the problem on Telegram or email.",ohS3t:"3. We check and reply",ohS3d:"We check your payment and order, then tell you the next step.",ohIssuesTitle:"Common problems",i1t:"I have not received my code",i1d:"Codes are sent within 48 hours or less after we confirm your payment. If that time has passed, message us with your order ID.",i2t:"My code does not work",i2d:"Check that you redeemed it on the official site or app, with the right region and platform. Then send us a screenshot of the error and your order ID.",i3t:"I paid but my order is not confirmed",i3d:"Send your receipt, the time you paid and your order ID. We will check the payment against our records.",i4t:"I entered the wrong Telegram or email",i4d:"Tell us straight away with your order ID. We can fix it if the code has not been sent yet, but we cannot always change details after it has been sent.",ohTermsBtn:"Terms and conditions",ohNote:"We will never ask for your game password.",aboutEyebrow:"About us",aboutTitle:"Who we are",aboutText:"Ethio Giftcards is an independent seller based in Ethiopia. We sell digital gift cards for Roblox, League of Legends, Sea of Thieves and Overwatch 2, and send your code by Telegram or email. We are not affiliated with the game companies whose cards we sell.",tgChanFull:"Join our Telegram channel: @ethiogiftcardsofficial",tgSupFull:"Message our Telegram support: @ethiogiftcards_support",fqEye:"FAQ",fqTitle:"Questions, answered.",fqSub:"Still unsure? Message",fq1q:"How do I purchase products?",fq2q:"What payment methods do you accept?",fq3q:"Do you offer refunds?",fq4q:"How long does it take to receive my code?",fq5q:"Are your digital products legitimate?",fq6q:"How do I contact customer support?",fq7q:"What if I encounter issues with my account?",fq8q:"Do you deliver to Addis Ababa and other cities?",fq1a:"Choose your game and pack, pay with Telebirr, CBE, M-Pesa, Binance Pay or USDT, upload your receipt, tell us where to send your code (Telegram or email), then tap Confirm order.",fq2a:"Telebirr, CBE and M-Pesa in Ethiopian birr, Binance Pay, and USDT on the BEP20 (BSC) or ERC20 (Ethereum) network.",fq3a:"Yes, in the cases listed in our refund rules. If you paid and we did not deliver, you get a full refund. A code that has already been sent can only be refunded if it is faulty.",fq4a:"Within 48 hours or less after we confirm your payment.",fq5a:"Our codes come from third-party sellers, and we check every order before we send it. We are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",fq6a:"Message @ethiogiftcards_support on Telegram, or email ethiogiftcards.et@gmail.com. Include your order ID.",fq7a:"Message us with your order ID and a screenshot of the problem. We check your order and reply with the next step. We never ask for your game password.",fq8a:"Our products are digital, so nothing is shipped. Your code is sent to your Telegram or email wherever you are. Roblox cards work globally; our other cards are for the Ethiopia region.",refRules:"Refund rules",ab1t:"What we sell",ab1d:"Gift cards for Roblox, League of Legends, Sea of Thieves and Overwatch 2, in packs from small to large. Roblox cards work worldwide; our other cards are for the Ethiopia region.",ab2t:"How we deliver",ab2d:"After we check your payment and receipt, we send your code by Telegram or email within 48 hours or less. Tell us where to send it when you order.",ab3t:"How you pay",ab3d:"Telebirr, CBE and M-Pesa in birr, or Binance Pay and USDT. Every payment is checked against our records before we send anything.",ab4t:"Our promise",ab4d:"We never ask for your game password. Refunds and replacements follow our refund rules, and we answer questions on Telegram and email.",ab5t:"Who we are",ab5d:"An independent seller based in Ethiopia. We are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",fAbout:"Digital gift cards for gamers in Ethiopia. Pay in birr or USDT, and get your code on Telegram or email.",fMore:"Read more about us",fGames:"Our gift cards",fExplore:"Explore",fLegal:"Help and legal",fRights:"Brand names belong to their respective owners. Ethio Giftcards is an independent reseller.",fRoblox:"Roblox",fLol:"League of Legends",fSot:"Sea of Thieves",fOw:"Overwatch 2",whyEyebrow:"Why buy here",whyTitle:"Why buy from us",w1t:"Pay your way",w1d:"Pay with Telebirr, CBE, M-Pesa, Binance Pay, USDT or Ethereum.",w3t:"Track every order",w3d:"Get an order ID and check its status on our Track order page.",w4t:"Help when you need it",w4d:"Message us on Telegram or email if anything goes wrong with your order.",contactEyebrow:"Contact",contactTitle:"We are here to help",contactEmailLbl:"Email",contactTgLbl:"Telegram",emailBtn:"Send an email",tgBtn:"Message on Telegram",contactText:"Questions about an order or a card? Message us and we will reply as soon as we can.",gateTitle:"Before you continue",termsGateText:"Please read our Terms & conditions and Privacy policy, then tick the box to continue.",gateCheck:"I have read and agree to the Terms & conditions and Privacy policy",gateOk:"Continue",gateNote:"We are an independent seller and are not affiliated with the game brands we sell.",unlockHint:"Tick the agreement box at the top of the page to unlock this button.",copyright:"© 2026 Ethio Giftcards. All rights reserved. We are an independent seller and are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",privacyTitle:"Privacy policy",termsTitle:"Terms & conditions",legalUpdated:"Last updated: December 2026",signIn:"Sign in",signOut:"Sign out",authTitle:"Sign in with Google",authText:"Sign in or create your account with Google. One tap, and we never see your password.",gateText:"Sign in with Google to place an order.",inappNote:"If the Google button doesn’t appear, open this page in Chrome or Safari.",needSignIn:"Please sign in with Google first.",noOrders:"You haven’t placed any orders yet.",gSetup:"Google sign-in isn’t set up yet.",globalAll:"Roblox cards work globally",q7:"Is the code genuine?",a7:"Yes. Our codes come from third-party sellers.",q8:"Do your gift cards work worldwide?",a8:"Only Roblox cards work globally. All our other gift cards are region-locked to Ethiopia. To redeem a Roblox card, go to roblox.com/redeem on the account you want to top up.",tagGlobal:"Global card",tagLocal:"Ethiopia region only",backAll:"All gift cards",fromLbl:"From",inclTitle:"What’s included",howTitle:"Your code in four simple steps",s1t:"Pick and pay",s1d:"Choose your game and pack, then send the exact amount with Telebirr, CBE, M-Pesa, Binance Pay or USDT.",s2t:"Send your receipt",s2d:"Upload your payment receipt and tell us where to deliver: Telegram or email.",s3t:"We send your code",s3d:"Once we confirm your payment, your code arrives within 48 hours or less.",s4t:"Redeem it yourself",s4d:"Enter the code on the game’s official site or app. We never need your password.",refTitle:"Refunds and replacements",refIntro:"Check the pack, the amount and your Telegram or email before you pay. Once a code has been sent we can’t take it back, because a code that has been seen may already be used.",helpTitle:"When we refund or replace",h1:"You paid but we didn’t deliver your code. We refund you in full.",h2:"You accidentally paid twice for one order. We send the extra payment back.",h3:"The code we sent doesn’t work, or it’s the wrong card. Our codes come from third-party sellers, so this shouldn’t happen, but if it does we look into it and, where the fault is ours, replace it or refund you.",h4:"You chose the wrong pack but tell us before we’ve sent the code. We switch it or refund you.",noTitle:"When we can’t",n1:"Someone else used your code, for example you passed it on or a stranger persuaded you to send it. We can’t recover a code once it’s in other hands.",n2:"You expected something different from what the game gives for that code. What happens inside the game is outside our control.",n3:"The details you gave us were wrong and we delivered exactly what you asked for.",n4:"You changed your mind after the code was delivered.",refNote:"If something looks wrong, message us before you do anything else. The sooner we hear, the more we can do.",faqTitle:"FAQ",q1:"How long does delivery take?",a1:"Within 48 hours or less after we confirm your payment.",q2:"Which payment methods can I use?",a2:"Telebirr, CBE and M-Pesa in Ethiopian birr, or Binance Pay in USDT, or a USDT transfer on the BEP20 (BSC) or ERC20 (Ethereum) network.",q3:"How do I pay with USDT?",a3:"Open the USDT tab, pick a network, then scan the QR code or copy the address. Send exactly the amount shown, and only USDT on the network you chose, because funds sent on another network can be lost.",q4:"Should I choose Telegram or email?",a4:"Telegram is the fastest. Choose email if you’re outside Ethiopia or don’t use Telegram.",q5:"How do I redeem my code?",a5:"Open the game’s official website or app, find the redeem or gift card option and enter your code. Your account stays fully in your hands, and we never ask for your password.",q6:"What do you do with my receipt and contact details?",a6:"We use your receipt only to check your payment, and your Telegram or email only to send your code.",receiptTitle:"Add your payment receipt",uploadReceipt:"Upload receipt file",uploadHint:"Photo or PDF · max 10MB",receiptType:"Please choose a photo or a PDF.",receiptSize:"That file is over 10MB. Please choose a smaller one.",removeFile:"Remove file",deliverTo:"Send my code to",deliverHint:"Choose how you want to receive your code. Telegram is fastest; email works anywhere in the world.",viaTg:"Telegram",viaEmail:"Email",tgLabel:"Telegram username",emailLabel:"Email",tgErr:"Enter a valid Telegram username (5–32 letters, numbers or _).",emailErr:"Enter a valid email address.",amount:"Amount to pay",rate:"Exchange rate",trackChecking:"Checking your order…",network:"Network",usdtAddr:"USDT address",binanceId:"Binance ID",binanceNote:"In the Binance app, scan the QR code or open Pay, then Send, and enter the Binance ID. Send exactly the USDT amount shown.",usdtNote:"Send only USDT, and only on the selected network. Funds sent on another network may be lost.",copy:"Copy",copied:"Copied",accountName:"Account name",telebirrNo:"Telebirr number",mpesaNo:"M-Pesa number",cbeNo:"CBE account number",prices:"Prices",close:"Close",etb:"ETB",home:"Home",giftCards:"Gift cards",how:"How it works",help:"FAQ",darkMode:"Dark mode",lightMode:"Light mode",eyebrow:"Gifts for game time",heroTitle:"Welcome to ETHIO Giftcards Store.",heroCopy:"Shop gift cards for Roblox, League of Legends, Sea of Thieves, and Overwatch 2.",browse:"Browse gift cards",showcaseTitle:"A little something for their next level.",showcaseCopy:"Pick a game. Find the right card.",ticket:"Game card",payWith:"Pay with",delivery:"Delivery within 48 hours or less",payAria:"Telebirr, Commercial Bank of Ethiopia, M-Pesa, Binance Pay, USDT and Ethereum",catalog:"Browse the catalog",catalogTitle:"Find a card by game",search:"Search gift cards",productType:"Game card",explore:"Explore card",empty:"No matching cards. Try another search.",footer:"Ethio Giftcards · Digital gift cards",contact:"Contact",orderHelp:"Order help",brandHome:"Ethio Giftcards home",mainNav:"Main navigation",footerNav:"Footer navigation",accountHelp:"Account and help",trackOrder:"My orders",confirmOrder:"Confirm order",confirmHint:"Confirm after you have paid and added your receipt.",receiptMissing:"Please add your payment receipt first.",tgReq:"Enter your Telegram username.",emReq:"Enter your email.",orderFail:"We couldn’t send your order. Check your connection and try again.",orderOkTitle:"Order received",orderOkText:"We’ll check your payment and send your code within 48 hours or less.",orderIdLbl:"Order ID",saveId:"You can follow this order any time in My orders.",sendTg:"Send details on Telegram",trackTitle:"My orders",trackHint:"Sign in with Google to see your orders and their status.",trackBtn:"Track",trackNone:"No order found with this ID. Check it and try again.",trackMine:"Your orders",st1:"Order received",st2:"Payment confirmed",st3:"Code delivered",nRec:"We have your order and receipt. We’re checking your payment.",nConf:"Your payment is confirmed. Your code is being prepared.",nDeliv:"Your code has been delivered. Check your Telegram or email.",stIssue:"There’s a problem with this order. Please contact us.",trGame:"Gift card",trAmount:"Amount",trPaid:"Paid with",trSent:"Code sent to",trPlaced:"Placed",phoneLabel:"Phone number",phoneNote:"Only used to reach you if there is a problem with your order.",phoneErr:"Enter a valid phone number, e.g. +251 912 345 678.",phoneReq:"Enter your phone number.",trPhone:"Phone"},
+am:{privacyLink:"የግላዊነት ፖሊሲ",termsLink:"ውሎች እና ሁኔታዎች",andWord:"እና",consentText:"ትዕዛዞችን ለመቀበል የGoogle ስምዎን እና ኢሜይልዎን፣ ክፍያን ለማረጋገጥ ደረሰኝዎን እንጠቀማለን። በመቀጠልዎ የሚከተሉትን ተስማምተዋል፦",consentEnd:"እና",consentOk:"እስማማለሁ",legalBack:"ተመለስ",langSwitch:"EN",langSwitchAria:"ቋንቋን ወደ እንግሊዝኛ ይቀይሩ",joinChannel:"ቻናላችንን ይቀላቀሉ",directSupport:"በቀጥታ ያነጋግሩን",fcTag:"ዲጂታል የስጦታ ካርዶች፣ በቴሌግራም ወይም በኢሜይል ይደርሳሉ።",weAccept:"የምንቀበለው",fcTelegram:"ቴሌግራም",fcChannel:"ቻናል",fcSupport:"ድጋፍ",ohEyebrow:"የትዕዛዝ እገዛ",ohTitle:"ስለ ትዕዛዝዎ እገዛ ያግኙ",ohIntro:"የትዕዛዝ ቁጥርዎን እና ምን እንደተፈጠረ ይንገሩን። ቶሎ ባነጋገሩን ቁጥር በፍጥነት እንመረምራለን።",ohS1t:"1. የትዕዛዝ ቁጥርዎን ያግኙ",ohS1d:"ትዕዛዙን ካረጋገጡ በኋላ ይታያል፤ በዚህ መሣሪያ ላይ ባሉ «ትዕዛዞቼ» ውስጥም ይገኛል።",ohS2t:"2. ያነጋግሩን",ohS2d:"የትዕዛዝ ቁጥርዎን፣ የጨዋታውን እና የፓኬጁን ስም እና የችግሩን ስክሪንሾት በቴሌግራም ወይም በኢሜይል ይላኩ።",ohS3t:"3. እናረጋግጥና እንመልሳለን",ohS3d:"ክፍያዎን እና ትዕዛዝዎን እናረጋግጣለን፤ ከዚያም የሚቀጥለውን እርምጃ እንነግርዎታለን።",ohIssuesTitle:"የተለመዱ ችግሮች",i1t:"ኮዱ አልደረሰኝም",i1d:"ክፍያዎን ካረጋገጥን በኋላ ኮዶች በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ይላካሉ። ጊዜው ካለፈ የትዕዛዝ ቁጥርዎን ይዘው ያነጋግሩን።",i2t:"ኮዴ አይሰራም",i2d:"ኮዱን በጨዋታው ይፋዊ ድረ-ገጽ ወይም መተግበሪያ ላይ፣ ትክክለኛ ክልል እና ፕላትፎርም ላይ መጠቀምዎን ያረጋግጡ። ከዚያ የስህተቱን ስክሪንሾት እና የትዕዛዝ ቁጥርዎን ይላኩ።",i3t:"ከፍዬ ትዕዛዙ አልተረጋገጠም",i3d:"ደረሰኝዎን፣ የከፈሉበትን ጊዜ እና የትዕዛዝ ቁጥርዎን ይላኩ። ክፍያውን ከመዝገባችን ጋር እናረጋግጣለን።",i4t:"የተሳሳተ ቴሌግራም ወይም ኢሜይል አስገብቻለሁ",i4d:"በትዕዛዝ ቁጥርዎ ወዲያውኑ ይንገሩን። ኮዱ ከመላኩ በፊት ከሆነ ለማስተካከል እንሞክራለን፤ ኮዱ ከተላከ በኋላ ሁልጊዜ ማስተካከል አንችልም።",ohTermsBtn:"ውሎች እና ሁኔታዎች",ohNote:"ለጨዋታ የይለፍ ቃልዎ ፈጽሞ አንጠይቅም።",aboutEyebrow:"ስለ እኛ",aboutTitle:"እኛ ማን ነን",aboutText:"Ethio Giftcards በኢትዮጵያ የሚገኝ ገለልተኛ ሻጭ ነው። ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 ዲጂታል የስጦታ ካርዶችን እንሸጣለን፤ ኮዱን በቴሌግራም ወይም በኢሜይል እንልካለን። ካርዶቹን ከምንሸጣቸው የጨዋታ ኩባንያዎች ጋር ግንኙነት የለንም።",tgChanFull:"የቴሌግራም ቻናላችንን ይቀላቀሉ፦ @ethiogiftcardsofficial",tgSupFull:"የቴሌግራም ድጋፋችንን ያነጋግሩ፦ @ethiogiftcards_support",fqEye:"ተደጋጋሚ ጥያቄዎች",fqTitle:"ጥያቄዎች፣ መልስ አግኝተዋል።",fqSub:"አሁንም እርግጠኛ ካልሆኑ ይላኩ",fq1q:"ምርቶችን እንዴት እገዛለሁ?",fq2q:"የትኞቹን የክፍያ መንገዶች ትቀበላላችሁ?",fq3q:"ተመላሽ ገንዘብ ትሰጣላችሁ?",fq4q:"ኮዴን ለመቀበል ስንት ጊዜ ይወስዳል?",fq5q:"ዲጂታል ምርቶቻችሁ ህጋዊ ናቸው?",fq6q:"የደንበኞች ድጋፍን እንዴት አገኛለሁ?",fq7q:"በአካውንቴ ላይ ችግር ቢያጋጥመኝስ?",fq8q:"ወደ አዲስ አበባ እና ሌሎች ከተሞች ታደርሳላችሁ?",fq1a:"ጨዋታዎን እና ጥቅልዎን ይምረጡ፣ በቴሌብር፣ በCBE፣ በኤም-ፔሳ፣ በBinance Pay ወይም በUSDT ይክፈሉ፣ ደረሰኝዎን ይጫኑ፣ ኮዱ የሚላክበትን ቴሌግራም ወይም ኢሜይል ይንገሩን፣ ከዚያ ትዕዛዝ አረጋግጥ የሚለውን ይጫኑ።",fq2a:"በቴሌብር፣ በCBE እና በኤም-ፔሳ በብር፣ በBinance Pay፣ እና በUSDT በBEP20 (BSC) ወይም ERC20 (Ethereum) አውታረ መረብ።",fq3a:"አዎ፣ በተመላሽ ህጎቻችን በተዘረዘሩት ጉዳዮች። ከፍለው ያልደረሰዎ ከሆነ ሙሉ ገንዘብዎ ይመለሳል። የተላከ ኮድ ካልተበላሸ በቀር ተመላሽ አይደረግም።",fq4a:"ክፍያዎን ካረጋገጥን በኋላ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ።",fq5a:"ኮዶቻችን ከሶስተኛ ወገን ሻጮች ይመጣሉ፤ እያንዳንዱን ትዕዛዝ ከመላኩ በፊት እናረጋግጣለን። ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",fq6a:"በቴሌግራም @ethiogiftcards_support ያነጋግሩን ወይም ethiogiftcards.et@gmail.com ኢሜይል ይላኩ። የትዕዛዝ ቁጥርዎን ያካትቱ።",fq7a:"የትዕዛዝ ቁጥርዎን እና የችግሩን ስክሪንሾት ይላኩልን። ትዕዛዙን አጣርተን የሚቀጥለውን ደረጃ እንነግርዎታለን። የጨዋታ የይለፍ ቃልዎን ፈጽሞ አንጠይቅም።",fq8a:"ምርቶቻችን ዲጂታል ስለሆኑ የሚላክ ነገር የለም። ኮድዎ በቴሌግራም ወይም ኢሜይል ወደ ያሉበት ይደርሳል። የRoblox ካርዶች በዓለም ዙሪያ ይሰራሉ፤ ሌሎቹ ካርዶች ለኢትዮጵያ ክልል ብቻ ናቸው።",refRules:"የተመላሽ ህጎች",ab1t:"የምንሸጠው",ab1d:"ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 የስጦታ ካርዶችን በተለያዩ ጥቅሎች እናቀርባለን። የRoblox ካርዶች በዓለም ዙሪያ ይሰራሉ፤ ሌሎቹ ካርዶች ለኢትዮጵያ ክልል ብቻ ናቸው።",ab2t:"ኮዱን እንዴት እንልካለን",ab2d:"ክፍያዎን እና ደረሰኙን ካረጋገጥን በኋላ ኮዱን በቴሌግራም ወይም በኢሜይል በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ እንልካለን። ትዕዛዝ ሲያስገቡ ኮዱ የሚላክበትን ቦታ ይንገሩን።",ab3t:"እንዴት ይከፍላሉ",ab3d:"በቴሌብር፣ በሲቢኢ እና በኤም-ፔሳ በብር፤ ወይም በBinance Pay እና USDT ይከፍላሉ። ማንኛውም ክፍያ ከመላኩ በፊት ከመዝገባችን ጋር ይረጋገጣል።",ab4t:"ቃላችን",ab4d:"የጨዋታ የይለፍ ቃልዎን ፈጽሞ አንጠይቅም። ተመላሽ እና ምትክ የሚሆነው በተመላሽ ህጎቻችን መሰረት ነው፤ ጥያቄዎችዎን በቴሌግራም እና በኢሜይል እንመልሳለን።",ab5t:"ማን ነን",ab5d:"በኢትዮጵያ የሚገኝ ገለልተኛ ሻጭ ነን። ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",fAbout:"ለኢትዮጵያ ተጫዋቾች ዲጂታል የስጦታ ካርዶች። በብር ወይም በUSDT ይክፈሉ፤ ኮዱን በቴሌግራም ወይም በኢሜይል ያገኛሉ።",fMore:"ስለ እኛ ተጨማሪ ያንብቡ",fGames:"የስጦታ ካርዶቻችን",fExplore:"ያስሱ",fLegal:"እገዛ እና ህጎች",fRights:"የምርት ስሞች የየባለቤቶቻቸው ናቸው። Ethio Giftcards ገለልተኛ ሻጭ ነው።",fRoblox:"Roblox",fLol:"League of Legends",fSot:"Sea of Thieves",fOw:"Overwatch 2",whyEyebrow:"ለምን እዚህ ይግዙ",whyTitle:"ከእኛ ለመግዛት የሚያበቁ ምክንያቶች",w1t:"በሚመችዎ መንገድ ይክፈሉ",w1d:"በTelebirr፣ CBE፣ M-Pesa፣ Binance Pay፣ USDT ወይም Ethereum ይክፈሉ።",w3t:"ትዕዛዝዎን ይከታተሉ",w3d:"የትዕዛዝ ቁጥር ያገኛሉ፤ ሁኔታውን በ«ትዕዛዝ ተከታተል» ገጽ ላይ ያዩታል።",w4t:"ሲፈልጉ እንረዳዎታለን",w4d:"ትዕዛዝዎ ላይ ችግር ከተፈጠረ በቴሌግራም ወይም በኢሜይል ያነጋግሩን።",contactEyebrow:"ያግኙን",contactTitle:"ለመርዳት ዝግጁ ነን",contactEmailLbl:"ኢሜይል",contactTgLbl:"ቴሌግራም",emailBtn:"ኢሜይል ላክ",tgBtn:"በቴሌግራም ያነጋግሩ",contactText:"ስለ ትዕዛዝዎ ወይም ስለ ካርድ ጥያቄ አለዎት? ያነጋግሩን፤ በተቻለ ፍጥነት እንመልሳለን።",gateTitle:"ከመቀጠልዎ በፊት",termsGateText:"እባክዎ የውሎች እና ሁኔታዎችን እና የግላዊነት ፖሊሲን ያንብቡ፣ ከዚያም ለመቀጠል ሳጥኑን ይምረጡ።",gateCheck:"የውሎች እና ሁኔታዎችን እና የግላዊነት ፖሊሲን አንብቤ ተስማምቻለሁ",gateOk:"ቀጥል",gateNote:"ገለልተኛ ሻጭ ነን፤ ከምንሸጣቸው የጨዋታ ብራንዶች ጋር ግንኙነት የለንም።",unlockHint:"ይህን ቁልፍ ለመክፈት በገጹ ላይ ያለውን የውሎች ሳጥን ይምረጡ።",copyright:"© 2026 Ethio Giftcards። መብቱ በህግ የተጠበቀ ነው። ገለልተኛ ሻጭ ነን፤ ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",privacyTitle:"የግላዊነት ፖሊሲ",termsTitle:"ውሎች እና ሁኔታዎች",legalUpdated:"መጨረሻ የተዘመነው፦ ታኅሣሥ 2026",signIn:"ግባ",signOut:"ውጣ",authTitle:"በGoogle ይግቡ",authText:"በGoogle አካውንትዎ ይግቡ ወይም አዲስ አካውንት ይክፈቱ። አንድ ንክኪ ብቻ ነው፤ የይለፍ ቃልዎን በፍጹም አናይም።",gateText:"ትዕዛዝ ለመስጠት በGoogle ይግቡ።",inappNote:"የGoogle አዝራሩ ካልታየ ይህን ገጽ በChrome ወይም Safari ይክፈቱ።",needSignIn:"እባክዎ መጀመሪያ በGoogle ይግቡ።",noOrders:"እስካሁን ምንም ትዕዛዝ አላስገቡም።",gSetup:"የGoogle መግቢያ ገና አልተዘጋጀም።",globalAll:"የRoblox ካርዶች በመላው ዓለም ይሠራሉ",q7:"ኮዱ ትክክለኛ ነው?",a7:"አዎ። ኮዶቻችን የሚመጡት ከሶስተኛ ወገን ሻጮች ነው።",q8:"ካርዶቻችሁ በመላው ዓለም ይሠራሉ?",a8:"የRoblox ካርዶች ብቻ በመላው ዓለም ይሠራሉ። ሌሎቹ ካርዶቻችን በሙሉ ለኢትዮጵያ ክልል የተቆለፉ ናቸው። የRoblox ካርድ ማሻሻል በሚፈልጉት አካውንት roblox.com/redeem ላይ ይጠቀሙት።",tagGlobal:"ግሎባል ካርድ",tagLocal:"ለኢትዮጵያ ክልል ብቻ",backAll:"ሁሉም የስጦታ ካርዶች",fromLbl:"መነሻ ዋጋ",inclTitle:"ምን ያካትታል",howTitle:"ኮድዎን በአራት ቀላል ደረጃዎች ያግኙ",s1t:"ይምረጡ እና ይክፈሉ",s1d:"ጨዋታዎን እና ጥቅሉን ይምረጡ፣ ከዚያ ትክክለኛውን መጠን በቴሌብር፣ በCBE፣ በኤም-ፔሳ፣ በBinance Pay ወይም በUSDT ይላኩ።",s2t:"ደረሰኝዎን ይላኩ",s2d:"የክፍያ ደረሰኝዎን ይጫኑ እና ኮዱ የሚላክበትን ይምረጡ፦ ቴሌግራም ወይም ኢሜይል።",s3t:"ኮድዎን እንልካለን",s3d:"ክፍያዎን ካረጋገጥን በኋላ ኮድዎ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ ይደርስዎታል።",s4t:"እራስዎ ይጠቀሙት",s4d:"ኮዱን በጨዋታው ኦፊሴላዊ ድረ-ገጽ ወይም መተግበሪያ ላይ ያስገቡ። የይለፍ ቃልዎን በፍጹም አንጠይቅም።",refTitle:"ተመላሽ ገንዘብ እና ምትክ",refIntro:"ከመክፈልዎ በፊት ጥቅሉን፣ መጠኑን እና የቴሌግራም ወይም የኢሜይል አድራሻዎን ያረጋግጡ። ኮድ አንዴ ከተላከ መመለስ አንችልም፤ ምክንያቱም የታየ ኮድ ቀደም ብሎ ጥቅም ላይ ውሎ ሊሆን ይችላል።",helpTitle:"ገንዘብ የምንመልስበት ወይም የምንተካበት",h1:"ከፍለዋል ነገር ግን ኮዱን አልላክንም። ሙሉ ገንዘብዎን እንመልሳለን።",h2:"ለአንድ ትዕዛዝ በስህተት ሁለት ጊዜ ከፍለዋል። ተጨማሪውን ክፍያ እንመልሳለን።",h3:"የላክንልዎት ኮድ አይሰራም ወይም የተሳሳተ ካርድ ነው። ኮዶቻችን ከሶስተኛ ወገን ሻጮች የሚመጡ ስለሆነ ይህ መሆን የለበትም፤ ከሆነ ግን እንመረምራለን፤ ስህተቱ የእኛ ከሆነ እንተካለን ወይም ገንዘብዎን እንመልሳለን።",h4:"የተሳሳተ ጥቅል መርጠዋል እና ኮዱን ከመላካችን በፊት ነግረውናል። እንቀይርልዎታለን ወይም ገንዘብዎን እንመልሳለን።",noTitle:"የማንችልበት",n1:"ኮዱን ሌላ ሰው ተጠቅሞበታል፤ ለምሳሌ አሳልፈው ሰጥተውታል ወይም ባዕድ ሰው አሳምኖ እንዲልኩለት አድርጓል። ኮድ በሌላ ሰው እጅ ከገባ መመለስ አንችልም።",n2:"ኮዱ ከሰጠው ነገር የተለየ ይጠብቁ ነበር። በጨዋታው ውስጥ የሚሆነው ነገር በእኛ ቁጥጥር ስር አይደለም።",n3:"የሰጡን መረጃ የተሳሳተ ነበር፤ እኛም የጠየቁንን በትክክል ልከናል።",n4:"ኮዱ ከተላከ በኋላ ሃሳብዎን ቀይረዋል።",refNote:"የሆነ ነገር ትክክል ካልመሰለዎት ሌላ ምንም ከማድረግዎ በፊት መልዕክት ይላኩልን። ቶሎ ባወቅን መጠን የበለጠ መርዳት እንችላለን።",faqTitle:"ተደጋጋሚ ጥያቄዎች",q1:"ማድረስ ምን ያህል ጊዜ ይወስዳል?",a1:"ክፍያዎን ካረጋገጥን በኋላ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ።",q2:"የትኞቹን የክፍያ መንገዶች መጠቀም እችላለሁ?",a2:"ቴሌብር፣ CBE እና ኤም-ፔሳ በብር፣ ወይም Binance Pay በUSDT፣ ወይም USDT በBEP20 (BSC) ወይም ERC20 (Ethereum) ኔትወርክ።",q3:"በUSDT እንዴት እከፍላለሁ?",a3:"የUSDT ትርን ይክፈቱ፣ ኔትወርክ ይምረጡ፣ ከዚያ QR ኮዱን ስካን ያድርጉ ወይም አድራሻውን ይቅዱ። የሚታየውን መጠን በትክክል ይላኩ፤ እንዲሁም በመረጡት ኔትወርክ USDT ብቻ ይላኩ፤ በሌላ ኔትወርክ የተላከ ገንዘብ ሊጠፋ ይችላል።",q4:"ቴሌግራም ወይስ ኢሜይል ልምረጥ?",a4:"ቴሌግራም ፈጣኑ ነው። ከኢትዮጵያ ውጭ ከሆኑ ወይም ቴሌግራም የማይጠቀሙ ከሆነ ኢሜይል ይምረጡ።",q5:"ኮዴን እንዴት እጠቀማለሁ?",a5:"የጨዋታውን ኦፊሴላዊ ድረ-ገጽ ወይም መተግበሪያ ይክፈቱ፣ ኮድ ማስገቢያ ወይም የስጦታ ካርድ አማራጩን ያግኙ እና ኮዱን ያስገቡ። አካውንትዎ ሙሉ በሙሉ በእርስዎ እጅ ይቆያል፤ የይለፍ ቃልዎን በፍጹም አንጠይቅም።",q6:"በደረሰኜ እና በመገናኛ መረጃዬ ምን ታደርጋላችሁ?",a6:"ደረሰኝዎን ክፍያዎን ለማረጋገጥ ብቻ፣ የቴሌግራም ወይም የኢሜይል አድራሻዎን ደግሞ ኮዱን ለመላክ ብቻ እንጠቀማለን።",receiptTitle:"የክፍያ ደረሰኝዎን ያያይዙ",uploadReceipt:"ደረሰኝ ይጫኑ",uploadHint:"ፎቶ ወይም PDF · ከፍተኛ 10MB",receiptType:"ፎቶ ወይም PDF ይምረጡ።",receiptSize:"ፋይሉ ከ10MB በላይ ነው። ትንሽ ፋይል ይምረጡ።",removeFile:"ፋይሉን አስወግድ",deliverTo:"ኮዱ የሚላክበት",deliverHint:"ኮዱን የሚቀበሉበትን መንገድ ይምረጡ። ቴሌግራም ፈጣኑ ነው፤ ኢሜይል በመላው ዓለም ይሠራል።",viaTg:"ቴሌግራም",viaEmail:"ኢሜይል",tgLabel:"የቴሌግራም ተጠቃሚ ስም",emailLabel:"ኢሜይል",tgErr:"ትክክለኛ የቴሌግራም ስም ያስገቡ (5–32 ፊደል፣ ቁጥር ወይም _)።",emailErr:"ትክክለኛ ኢሜይል ያስገቡ።",amount:"የሚከፈል መጠን",rate:"የምንዛሪ ተመን",trackChecking:"ትዕዛዝዎን በማረጋገጥ ላይ…",network:"ኔትወርክ",usdtAddr:"የUSDT አድራሻ",binanceId:"የBinance መታወቂያ (ID)",binanceNote:"በBinance መተግበሪያ QR ኮዱን ስካን ያድርጉ ወይም Pay ን ይክፈቱ፣ ከዚያ Send ን ይምረጡ እና Binance ID ን ያስገቡ። የሚታየውን የUSDT መጠን በትክክል ይላኩ።",usdtNote:"USDT ብቻ ይላኩ፣ እና በተመረጠው ኔትወርክ ብቻ። በሌላ ኔትወርክ የተላከ ገንዘብ ሊጠፋ ይችላል።",copy:"ቅዳ",copied:"ተቀድቷል",accountName:"የአካውንት ስም",telebirrNo:"የቴሌብር ቁጥር",mpesaNo:"የኤም-ፔሳ ቁጥር",cbeNo:"የCBE አካውንት ቁጥር",prices:"ዋጋዎች",close:"ዝጋ",etb:"ብር",home:"መነሻ",giftCards:"የስጦታ ካርዶች",how:"አሰራሩ",help:"ተደጋጋሚ ጥያቄዎች",darkMode:"ጨለማ ሁነታ",lightMode:"ብርሃን ሁነታ",eyebrow:"ለጨዋታ ጊዜ ስጦታዎች",heroTitle:"እንኳን ወደ ETHIO Giftcards Store በደህና መጡ።",heroCopy:"እዚህ ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 የስጦታ ካርዶችን መግዛት ይችላሉ።",browse:"የስጦታ ካርዶችን ይመልከቱ",showcaseTitle:"ለሚቀጥለው ደረጃ ትንሽ ስጦታ።",showcaseCopy:"ጨዋታ ይምረጡ። ተስማሚ ካርድ ያግኙ።",ticket:"የጨዋታ ካርድ",payWith:"በዚህ ይክፈሉ",delivery:"ርክክብ በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ ይፈጸማል።",payAria:"ቴሌብር፣ የኢትዮጵያ ንግድ ባንክ፣ ኤም-ፔሳ፣ ቢናንስ ፔይ፣ USDT እና ኢቴሬም",catalog:"ካታሎጉን ይመልከቱ",catalogTitle:"በጨዋታ ካርድ ይምረጡ",search:"የስጦታ ካርድ ይፈልጉ",productType:"የጨዋታ ካርድ",explore:"ካርዱን ይመልከቱ",empty:"ተዛማጅ ካርድ አልተገኘም። ሌላ ፍለጋ ይሞክሩ።",footer:"Ethio Giftcards · ዲጂታል የስጦታ ካርዶች",contact:"ያግኙን",orderHelp:"የትዕዛዝ እገዛ",brandHome:"Ethio Giftcards መነሻ",mainNav:"ዋና ማውጫ",footerNav:"የግርጌ ማውጫ",accountHelp:"መለያ እና እገዛ",trackOrder:"ትዕዛዞቼ",confirmOrder:"ትዕዛዝ አረጋግጥ",confirmHint:"ክፍያ ከፈጸሙ እና ደረሰኝ ካያያዙ በኋላ ያረጋግጡ።",receiptMissing:"እባክዎ መጀመሪያ የክፍያ ደረሰኝዎን ያያይዙ።",tgReq:"የቴሌግራም ተጠቃሚ ስምዎን ያስገቡ።",emReq:"ኢሜይልዎን ያስገቡ።",orderFail:"ትዕዛዝዎን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",orderOkTitle:"ትዕዛዝዎ ደርሶናል",orderOkText:"ክፍያዎን አረጋግጠን ኮዱን በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ እንልካለን።",orderIdLbl:"የትዕዛዝ ቁጥር",saveId:"ይህን ትዕዛዝ በማንኛውም ጊዜ በ«ትዕዛዞቼ» ውስጥ መከታተል ይችላሉ።",sendTg:"ዝርዝሩን በቴሌግራም ላክ",trackTitle:"ትዕዛዞቼ",trackHint:"ትዕዛዞችዎን እና ሁኔታቸውን ለማየት በGoogle ይግቡ።",trackBtn:"ፈልግ",trackNone:"በዚህ ቁጥር ምንም ትዕዛዝ አልተገኘም። ቁጥሩን አረጋግጠው እንደገና ይሞክሩ።",trackMine:"ትዕዛዞችዎ",st1:"ትዕዛዝ ደርሷል",st2:"ክፍያ ተረጋግጧል",st3:"ኮዱ ተልኳል",nRec:"ትዕዛዝዎን እና ደረሰኝዎን ተቀብለናል። ክፍያዎን እያረጋገጥን ነው።",nConf:"ክፍያዎ ተረጋግጧል። ኮድዎ እየተዘጋጀ ነው።",nDeliv:"ኮድዎ ተልኳል። ቴሌግራምዎን ወይም ኢሜይልዎን ይመልከቱ።",stIssue:"በዚህ ትዕዛዝ ላይ ችግር አለ። እባክዎ ያነጋግሩን።",trGame:"የስጦታ ካርድ",trAmount:"መጠን",trPaid:"የከፈሉበት",trSent:"ኮዱ የሚላክበት",trPlaced:"የተመዘገበበት ጊዜ",phoneLabel:"ስልክ ቁጥር",phoneNote:"በትዕዛዝዎ ላይ ችግር ከተፈጠረ ለማግኘት ብቻ ይጠቅማል።",phoneErr:"ትክክለኛ ስልክ ቁጥር ያስገቡ፣ ለምሳሌ +251 912 345 678።",phoneReq:"ስልክ ቁጥርዎን ያስገቡ።",trPhone:"ስልክ"}};
 const lang=()=>root.lang==="am"?"am":"en",dark=()=>root.dataset.theme==="dark";
 function prefs(){try{return JSON.parse(localStorage.getItem("ethio-store-prefs")||"{}")||{}}catch{return{}}}
 function save(){try{localStorage.setItem("ethio-store-prefs",JSON.stringify({theme:root.dataset.theme,language:lang()}))}catch{}}
@@ -630,7 +907,7 @@ detailTitle.textContent=p.querySelector(".product-title").textContent;{const tg=
 detailList.replaceChildren(p.querySelector(".prices").cloneNode(true));setupOptions();
 curInfo=p.dataset.name;renderInfo();const hw=$(".how2");if(hw)hw.open=true;if(wide.matches)showPage(p,!np);else detail.showModal()}
 products.forEach(p=>p.addEventListener("click",()=>openDetail(p)));
-$(".detail-close").addEventListener("click",()=>detail.close());
+detail.querySelector(".detail-close").addEventListener("click",()=>detail.close());
 detail.addEventListener("click",e=>{if(e.target===detail&&!pageKey)detail.close()});
 /* per-game "what's included" + "how it works" (shown in the order dialog) */
 var curInfo=null;
@@ -828,7 +1105,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("#acct-menu"))$("#acc
 $("#auth-x").addEventListener("click",()=>authDlg.close());
 /* ---------- confirm order + track order ---------- */
 const ORDER_ENDPOINT="";  /* optional: URL (Formspree, Google Apps Script, your server) that receives every order + receipt */
-const SELLER_TELEGRAM=""; /* optional: your Telegram username without @ , adds a "Send details on Telegram" button */
+const SELLER_TELEGRAM="ethiogiftcards_support"; /* optional: your Telegram username without @ , adds a "Send details on Telegram" button */
 const ORDER_STATUS={};    /* set a customer's status here, e.g. "ETH-7K3M9Q":"confirmed"  (received | confirmed | delivered | issue) */
 const OKEY="ethio-store-orders-v2";
 const okOrder=o=>!!o&&typeof o==="object"&&/^ETH-[A-Z2-9]{6}$/.test(o.id)&&typeof o.game==="string"&&typeof o.pack==="string"&&!!o.contact&&typeof o.contact.value==="string"&&Number.isFinite(Number(o.etb));
@@ -837,7 +1114,7 @@ const saveOrders=a=>{try{localStorage.setItem(OKEY,JSON.stringify(a.slice(0,100)
 const newId=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint32Array(6);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(r);else for(let i=0;i<6;i++)r[i]=Math.floor(Math.random()*4e9);return"ETH-"+[...r].map(n=>c[n%c.length]).join("")};
 const cBtn=$("#confirm-btn"),cErr=$("#confirm-err"),done=$("#order-done"),cHint=$(".confirm-hint");let lastOrder=null;
 function cfmErr(k){if(k){cErr.dataset.i18n=k;cErr.textContent=copy[lang()][k]}else{delete cErr.dataset.i18n;cErr.textContent=""}}
-function resetConfirm(){lastOrder=null;done.hidden=true;done.replaceChildren();cBtn.hidden=false;cBtn.disabled=false;cHint.hidden=false;cfmErr("")}
+function resetConfirm(){lastOrder=null;done.hidden=true;done.replaceChildren();cBtn.hidden=false;cHint.hidden=false;cfmErr("");syncLock()}
 products.forEach(p=>p.addEventListener("click",resetConfirm));
 function renderDone(){if(!lastOrder){return}const c=copy[lang()],o=lastOrder;done.hidden=false;
 done.innerHTML='<p class="od-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></p><p class="od-text"></p><div class="od-id"><div><small></small><b></b></div></div><p class="od-text od-save"></p><div class="od-actions"></div>';
@@ -847,7 +1124,7 @@ done.querySelector(".od-id").append(copyBtn(o.id));done.querySelector(".od-save"
 const acts=done.querySelector(".od-actions"),t=document.createElement("button");t.type="button";t.className="primary";t.textContent=c.trackOrder;t.addEventListener("click",()=>showTrack(o.id));acts.append(t);
 if(SELLER_TELEGRAM){const a=document.createElement("a");a.className="ghost";a.target="_blank";a.rel="noopener";a.textContent=c.sendTg;
 a.href="https://t.me/"+SELLER_TELEGRAM+"?text="+encodeURIComponent("Order "+o.id+"\n"+o.game+" · "+o.pack+"\n"+Number(o.etb).toLocaleString("en-US")+" ETB via "+o.pay+"\nSend code to: "+o.contact.value+"\nPhone: "+o.phone);acts.append(a)}}
-cBtn.addEventListener("click",async()=>{cfmErr("");if(!authOk()){renderAuth();cfmErr("needSignIn");if(gReady)google.accounts.id.prompt();return}const f=getReceipt(),ct=getContact();let ok=true;
+cBtn.addEventListener("click",async()=>{cfmErr("");if(!accepted){cfmErr("unlockHint");return}if(!authOk()){renderAuth();cfmErr("needSignIn");if(gReady)google.accounts.id.prompt();return}const f=getReceipt(),ct=getContact();let ok=true;
 if(!ct.valid){const key=via==="tg"?(tgVal()?"tgErr":"tgReq"):(emVal()?"emailErr":"emReq");setErr(via==="tg"?tgIn:emIn,key);ok=false}
 checkPh();const phOk=PHRE.test(phClean(phVal()));if(!phOk){setErr(phIn,phVal()?"phoneErr":"phoneReq");ok=false}
 if(!f){setErr(rIn,"receiptMissing");ok=false}
@@ -886,6 +1163,38 @@ $("#track-back").addEventListener("click",()=>{hideTrack();goTo("#cards",cardsLi
 document.addEventListener("click",e=>{if(!onTrack())return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href").length>1)hideTrack()},true);
 addEventListener("popstate",e=>{if(onTrack()&&!(e.state&&e.state.track))hideTrack()});
 addEventListener("load",()=>{if(location.hash==="#track")showTrack(null,false)});
+/* ---------- legal pages + first-visit notice ---------- */
+const legalPage=$("#legal-page"),LEGAL_KEY="ethio-legal-accepted";
+const onLegal=()=>document.body.classList.contains("on-legal");
+function showLegal(kind,push){if(!legalPage)return;if(pageKey)hidePage();if(detail.open)detail.close();if(onTrack())hideTrack();
+document.body.classList.add("on-legal");legalPage.hidden=false;
+$$(".lg-doc").forEach(d=>d.hidden=d.dataset.doc!==kind);
+document.title=copy[lang()][kind==="terms"?"termsTitle":"privacyTitle"]+" · "+baseTitle;scrollTo(0,0);onScroll();
+if(push!==false){try{history.pushState({legal:kind},"","#"+kind)}catch{}}}
+function hideLegal(){if(!onLegal())return;document.body.classList.remove("on-legal");legalPage.hidden=true;document.title=baseTitle;onScroll()}
+$("#legal-back").addEventListener("click",()=>{if(history.state&&history.state.legal)history.back();else{hideLegal();goTo("#cards",cardsLink())}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-legal]");if(b){e.preventDefault();showLegal(b.dataset.legal)}},false);
+document.addEventListener("click",e=>{if(!onLegal())return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href").length>1)hideLegal()},true);
+addEventListener("popstate",e=>{if(onLegal()&&!(e.state&&e.state.legal))hideLegal()});
+addEventListener("load",()=>{const h=location.hash.slice(1);if(h==="privacy"||h==="terms")showLegal(h,false)});
+/* ---- terms gate: in front of the site until the customer ticks "I agree" ---- */
+const GATE_KEY="ethio-gate-v3";  /* change the version to ask every customer again after you update the terms */
+const gate=$("#gate"),gCheck=$("#gate-check"),gOk=$("#gate-ok"),gBox=$("#gate-box"),gateLangBtn=$("#gate-lang");
+gateLangBtn.addEventListener("click",()=>setLanguage(lang()==="en"?"am":"en",true));
+let accepted=false;try{accepted=!!localStorage.getItem(GATE_KEY)}catch{}
+/* copy the full Terms and Privacy text (both languages) into the box; the language switch shows the right one */
+gBox.replaceChildren(...["termsTitle","privacyTitle"].flatMap((k,i)=>{const h=document.createElement("h2");h.dataset.i18n=k;
+  const parts=[...document.querySelectorAll('article.lg-doc[data-doc="'+(i?"privacy":"terms")+'"] > .lg')].map(n=>{const c=n.cloneNode(true);c.querySelectorAll("h2,.lg-up").forEach(e=>e.remove());return c});return[h,...parts]}));
+function syncLock(){const on=accepted;cBtn.disabled=!on;cBtn.classList.toggle("is-locked",!on);cBtn.setAttribute("aria-disabled",String(!on));
+  cHint.dataset.i18n=on?"confirmHint":"unlockHint";cHint.textContent=copy[lang()][cHint.dataset.i18n]}
+function acceptGate(){accepted=true;try{localStorage.setItem(GATE_KEY,new Date().toISOString())}catch{}gate.close();syncLock()}
+gCheck.addEventListener("change",()=>{gOk.disabled=!gCheck.checked});
+gOk.addEventListener("click",()=>{if(gCheck.checked)acceptGate()});
+gate.addEventListener("cancel",e=>{if(!accepted)e.preventDefault()});
+if(!accepted)gate.showModal();
+syncLock();
+/* at the very bottom of the page, show anything still waiting to fade in (the footer on tall screens) */
+addEventListener("scroll",()=>{if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)$$(".reveal:not(.in)").forEach(e=>e.classList.add("in"))},{passive:true});
 /* init */
 const saved=prefs();setTheme(saved.theme||"light");setLanguage(saved.language||"en");
 langBtn.addEventListener("click",switchLanguage);themeBtn.addEventListener("click",switchTheme);
