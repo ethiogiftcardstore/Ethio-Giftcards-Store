@@ -929,18 +929,46 @@ dialog.detail .dc-back{display:flex;width:fit-content;margin:10px 10px -50px 10p
   .info-card{padding:16px}
 }
 
-/* trending now */
-.trending{max-width:var(--max,1120px);margin:56px auto 0;padding:0 18px}
-.trend-grid{display:grid;grid-template-columns:minmax(0,320px);gap:18px}
-.trend-card{box-shadow:0 0 0 1px rgba(var(--glow),.35),0 18px 40px rgba(var(--glow),.18)}
-
+/* trending now: single centered card with stacked layers */
+.trending{max-width:440px;margin:56px auto 0;padding:0 18px;text-align:center}
+.tr-label{font-size:12px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;font-weight:800;margin:0 0 18px}
+.tr-stack{position:relative;padding-top:36px}
+.tr-layer{position:absolute;left:0;right:0;top:36px;bottom:0;border-radius:22px;background:var(--surface);border:1px solid var(--line);transition:transform .6s var(--ease)}
+.tr-layer.l1{transform:translateY(-12px) scale(.96);opacity:.6}
+.tr-layer.l2{transform:translateY(-24px) scale(.92);opacity:.38}
+.tr-layer.l3{transform:translateY(-36px) scale(.88);opacity:.2}
+.tr-card{position:relative;z-index:2;text-align:left;padding:20px;border-radius:22px;background:linear-gradient(160deg,#0f2250,#0a1430 55%,#0b1020);border:1px solid rgba(34,211,238,.3);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 40px rgba(49,85,246,.25)}
+[data-theme=light] .tr-card{background:#ffffff;border-color:var(--line);box-shadow:0 18px 44px rgba(20,34,58,.12)}
+.tr-head{display:flex;gap:16px;align-items:flex-start}
+.tr-icon{width:84px;height:84px;border-radius:18px;object-fit:cover;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.tr-kicker{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800;text-transform:uppercase}
+.tr-title{font-size:26px;margin:4px 0 6px;color:var(--text);line-height:1.1}
+.tr-desc{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.tr-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tr-tile{border-radius:14px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);transition:transform .3s var(--ease),border-color .3s}
+.tr-tile:hover{transform:translateY(-2px);border-color:var(--accent)}
+.tr-tile small{display:block;font-size:12px;color:var(--muted)}
+.tr-tile b{display:block;font-size:17px;color:var(--text);margin-top:2px}
+.tr-foot{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.tr-pays{display:flex;flex-wrap:wrap;gap:8px}
+.tr-pay{display:inline-flex;align-items:center;height:32px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.tr-pay img{height:18px;width:auto;max-width:90px;object-fit:contain}
+.tr-buy{align-self:flex-end;text-decoration:none}
+.tr-card.tr-in{animation:trIn .6s var(--ease) both}
+@keyframes trIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.tr-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px}
+.tr-dots{display:flex;gap:7px}
+.tr-dot{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .35s var(--ease),background .3s}
+.tr-dot.on{width:26px;background:#22d3ee}
+.tr-pause{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:transparent;color:#c9d3ea;cursor:pointer;font-size:10px}
+@media(max-width:520px){.tr-title{font-size:22px}.tr-icon{width:68px;height:68px}}
+@media(prefers-reduced-motion:reduce){.tr-card.tr-in{animation:none}}
 /* ---- comprehensive mobile layout & responsiveness fixes ---- */
 @media(max-width:760px){
   .account.in{width:auto!important;min-width:0!important;max-width:116px;padding:0 4px!important;gap:6px;overflow:hidden}
   .account.in b{display:inline!important;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .account.out b{display:none!important}
   .trending{margin:34px auto 0;padding:0}
-  .trend-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
   .track-page{padding:16px 0 44px}
   .acct-hero{gap:14px;margin:10px 0 20px}
   .acct-avatar{width:48px;height:48px}
@@ -1148,7 +1176,31 @@ dialog.detail .dc-back{display:flex;width:fit-content;margin:10px 10px -50px 10p
     <div class="deliver"><span class="d-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong data-i18n="delivery">Delivery within 48 hours or less</strong></span><span class="d-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><strong data-i18n="globalAll">Roblox cards work globally</strong></span></div>
     <div class="ticker" role="img" data-i18n-aria="payAria" aria-label="Telebirr, Commercial Bank of Ethiopia, M-Pesa, Binance Pay, USDT and Ethereum"><div class="tick-track"><span class="tick"><span class="tick-ico"><img src="assets/pay-telebirr.webp" loading="lazy" decoding="async" alt="" width="112" height="112"></span><b>Telebirr</b></span><span class="tick"><span class="tick-ico"><img src="assets/pay-cbe.webp" loading="lazy" decoding="async" alt="" width="176" height="176"></span><b>CBE</b></span><span class="tick"><span class="tick-logo"><img src="assets/pay-mpesa.webp" loading="lazy" decoding="async" alt="M-Pesa" width="640" height="249"></span></span><span class="tick"><span class="tick-logo dark"><img src="assets/pay-binance.webp" loading="lazy" decoding="async" alt="Binance Pay" width="720" height="128"></span></span><span class="tick"><span class="tick-ico pad"><img src="assets/pay-usdt.webp" loading="lazy" decoding="async" alt="" width="176" height="176"></span><b>USDT</b></span><span class="tick"><span class="tick-ico"><img src="assets/pay-eth.webp" loading="lazy" decoding="async" alt="" width="176" height="176"></span><b>Ethereum</b></span></div></div>
   </section>
-  <section class="trending" id="trending" aria-labelledby="trend-title"><div class="section-head reveal"><div><div class="kicker">Hot right now</div><h2 id="trend-title">Trending now</h2></div></div><div class="trend-grid"><article class="product reveal trend-card" style="--g:#3155f6" data-name="roblox" data-tag="global"><div class="art roblox"><img src="assets/card-roblox.png" loading="lazy" decoding="async" alt="Roblox"></div><div class="product-info"><div class="category" data-i18n="productType">Game card</div><h3 class="product-title">Roblox</h3><ul class="prices"><li data-etb="180" data-usd="0.93"><span class="opt"><b>50 Robux</b><small>Global</small></span><span class="pw"><span class="price">180 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $0.93</small></span></li><li data-etb="290" data-usd="1.49"><span class="opt"><b>100 Robux</b><small>Global</small></span><span class="pw"><span class="price">290 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $1.49</small></span></li><li data-etb="725" data-usd="3.74"><span class="opt"><b>300 Robux</b><small>Global</small></span><span class="pw"><span class="price">725 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $3.74</small></span></li><li data-etb="1165" data-usd="6.01"><span class="opt"><b>400 Robux</b><small>Global</small></span><span class="pw"><span class="price">1,165 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $6.01</small></span></li><li data-etb="1330" data-usd="6.86"><span class="opt"><b>500 Robux</b><small>Global</small></span><span class="pw"><span class="price">1,330 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $6.86</small></span></li><li data-etb="1830" data-usd="9.43"><span class="opt"><b>800 Robux</b><small>Global</small></span><span class="pw"><span class="price">1,830 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $9.43</small></span></li><li data-etb="1850" data-usd="9.54"><span class="opt"><b>840 Robux</b><small>Global</small></span><span class="pw"><span class="price">1,850 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $9.54</small></span></li><li data-etb="2030" data-usd="10.46"><span class="opt"><b>1,000 Robux</b><small>Global</small></span><span class="pw"><span class="price">2,030 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $10.46</small></span></li><li data-etb="2210" data-usd="11.39"><span class="opt"><b>1,050 Robux</b><small>Global</small></span><span class="pw"><span class="price">2,210 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $11.39</small></span></li><li data-etb="3330" data-usd="17.16"><span class="opt"><b>1,500 Robux</b><small>Global</small></span><span class="pw"><span class="price">3,330 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $17.16</small></span></li><li data-etb="4190" data-usd="21.60"><span class="opt"><b>2,000 Robux</b><small>Global</small></span><span class="pw"><span class="price">4,190 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $21.60</small></span></li></ul><button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button></div></article></div></section><section class="catalog" id="cards">
+  <section class="trending" id="trending" aria-labelledby="trend-title">
+  <h2 id="trend-title" class="tr-label">Trending now</h2>
+  <div class="tr-stack">
+    <div class="tr-layer l3"></div><div class="tr-layer l2"></div><div class="tr-layer l1"></div>
+    <article class="tr-card" id="tr-card">
+      <div class="tr-head">
+        <img class="tr-icon" src="assets/card-roblox.png" alt="Roblox" decoding="async">
+        <div>
+          <div class="tr-kicker">Trending now</div>
+          <h3 class="tr-title" id="tr-title">Roblox Robux</h3>
+          <p class="tr-desc" id="tr-desc"></p>
+        </div>
+      </div>
+      <ul class="tr-grid" id="tr-grid"></ul>
+      <div class="tr-foot">
+        <div class="tr-pays"><span class="tr-pay"><img src="assets/pay-telebirr.webp" alt="Telebirr" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-cbe.webp" alt="Commercial Bank of Ethiopia" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-mpesa.webp" alt="M-Pesa" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-binance.webp" alt="Binance Pay" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-usdt.webp" alt="USDT" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-eth.webp" alt="Ethereum" loading="lazy" decoding="async"></span></div>
+        <a class="primary tr-buy" href="#cards">Buy now <span class="arr">&rarr;</span></a>
+      </div>
+    </article>
+  </div>
+  <div class="tr-controls">
+    <div class="tr-dots" id="tr-dots"></div>
+    <button class="tr-pause" id="tr-pause" type="button" aria-label="Pause">&#10074;&#10074;</button>
+  </div>
+</section><section class="catalog" id="cards">
     <div class="section-head reveal"><div><div class="kicker" data-i18n="catalog">Browse the catalog</div><h2 data-i18n="catalogTitle">Find a card by game</h2></div>
       <label class="search"><span class="search-mark" aria-hidden="true"></span><input type="search" placeholder="Search gift cards" aria-label="Search gift cards"></label>
     </div>
@@ -1164,7 +1216,10 @@ dialog.detail .dc-back{display:flex;width:fit-content;margin:10px 10px -50px 10p
   <section class="info" id="help"><div class="faq reveal"><div class="faq-head"><span class="eyebrow" data-i18n="fqEye">FAQ</span><h3 class="faq-h" data-i18n="fqTitle">Questions, answered.</h3><p class="faq-sub"><span data-i18n="fqSub">Still unsure? Message</span> <a href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener">@ethiogiftcards_support</a></p></div><details><summary><span data-i18n="q1">How long does delivery take?</span></summary><p data-i18n="a1">Within 48 hours or less after we confirm your payment.</p></details><details><summary><span data-i18n="q7">Is the code genuine?</span></summary><p data-i18n="a7">Yes. Our codes come from authorized distributors.</p></details><details><summary><span data-i18n="q8">Do your gift cards work worldwide?</span></summary><p data-i18n="a8">Only Roblox cards work globally. All our other gift cards are region-locked to Ethiopia. To redeem a Roblox card, go to roblox.com/redeem on the account you want to top up.</p></details><details><summary><span data-i18n="q2">Which payment methods can I use?</span></summary><p data-i18n="a2">Telebirr, CBE and M-Pesa in Ethiopian birr, or Binance Pay in USDT, or a USDT transfer on the BEP20 (BSC) or ERC20 (Ethereum) network.</p></details><details><summary><span data-i18n="q3">How do I pay with USDT?</span></summary><p data-i18n="a3">Open the USDT tab, pick a network, then scan the QR code or copy the address. Send exactly the amount shown, and only USDT on the network you chose, because funds sent on another network can be lost.</p></details><details><summary><span data-i18n="q4">Should I choose Telegram or email?</span></summary><p data-i18n="a4">Telegram is the fastest. Choose email if you’re outside Ethiopia or don’t use Telegram.</p></details><details><summary><span data-i18n="q5">How do I redeem my code?</span></summary><p data-i18n="a5">Open the game’s official website or app, find the redeem or gift card option and enter your code. Your account stays fully in your hands, and we never ask for your password.</p></details><details><summary><span data-i18n="q6">What do you do with my receipt and contact details?</span></summary><p data-i18n="a6">We use your receipt only to check your payment, and your Telegram or email only to send your code.</p></details></div></section>
 <section class="info" id="order-help" aria-labelledby="oh-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="ohEyebrow">Order help</span><h2 id="oh-title" data-i18n="ohTitle">Get help with your order</h2><p class="info-note" data-i18n="ohIntro">Tell us your order ID and what happened. The sooner you message us, the faster we can check it.</p></div></div><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="ohS1t">1. Find your order ID</h3><p data-i18n="ohS1d">It appears after you confirm your order, and under My orders on this device.</p></div><div class="info-card"><h3 data-i18n="ohS2t">2. Message us</h3><p data-i18n="ohS2d">Send your order ID, the game and pack, and a screenshot of the problem on Telegram or email.</p></div><div class="info-card"><h3 data-i18n="ohS3t">3. We check and reply</h3><p data-i18n="ohS3d">We check your payment and order, then tell you the next step.</p></div></div><h3 class="oh-sub" data-i18n="ohIssuesTitle">Common problems</h3><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="i1t">I have not received my code</h3><p data-i18n="i1d">Codes are sent within 48 hours or less after we confirm your payment. If that time has passed, message us with your order ID.</p></div><div class="info-card"><h3 data-i18n="i2t">My code does not work</h3><p data-i18n="i2d">Check that you redeemed it on the official site or app, with the right region and platform. Then send us a screenshot of the error and your order ID.</p></div><div class="info-card"><h3 data-i18n="i3t">I paid but my order is not confirmed</h3><p data-i18n="i3d">Send your receipt, the time you paid and your order ID. We will check the payment against our records.</p></div><div class="info-card"><h3 data-i18n="i4t">I entered the wrong Telegram or email</h3><p data-i18n="i4d">Tell us straight away with your order ID. We can fix it if the code has not been sent yet, but we cannot always change details after it has been sent.</p></div></div><div class="info-btns reveal"><a class="primary mail-btn" href="mailto:ethiogiftcards.et@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-i18n="emailBtn">Send an email</span><span class="mail-addr">ethiogiftcards.et@gmail.com</span></a><a class="ghost" href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener" data-i18n="tgBtn">Message on Telegram</a><button type="button" class="ghost legal-open" data-legal="terms" data-i18n="ohTermsBtn">Read the refund rules</button></div><p class="info-note" data-i18n="ohNote">We will never ask for your game password.</p></section>
 <section class="info" id="about" aria-labelledby="about-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="aboutEyebrow">About us</span><h2 id="about-title" data-i18n="aboutTitle">Who we are</h2></div></div><p class="about-lead reveal" data-i18n="aboutText"></p><div class="info-card reveal" style="margin:0 0 18px"><h3>Who runs it</h3><p>This store is run by Zablon-Mamushet. Payments are received through accounts held by people connected to the store, and the store is responsible for every order.</p></div><div class="info-grid reveal"><div class="info-card reveal"><h3 data-i18n="ab1t"></h3><p data-i18n="ab1d"></p></div><div class="info-card reveal"><h3 data-i18n="ab2t"></h3><p data-i18n="ab2d"></p></div><div class="info-card reveal"><h3 data-i18n="ab3t"></h3><p data-i18n="ab3d"></p></div><div class="info-card reveal"><h3 data-i18n="ab4t"></h3><p data-i18n="ab4d"></p></div><div class="info-card reveal"><h3 data-i18n="ab5t"></h3><p data-i18n="ab5d"></p></div></div></section>
-<section class="info" id="why" aria-labelledby="why-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="whyEyebrow">Why buy here</span><h2 id="why-title" data-i18n="whyTitle">Why buy from us</h2></div></div><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="w1t">Pay your way</h3><p data-i18n="w1d">Pay with Telebirr, CBE, M-Pesa, Binance Pay, USDT or Ethereum.</p></div><div class="info-card"><h3 data-i18n="w3t">Live order tracking</h3><p data-i18n="w3d">Sign in with Google to view all your orders and track live payment and delivery updates in My orders.</p></div><div class="info-card"><h3 data-i18n="w4t">Help when you need it</h3><p data-i18n="w4d">Message us on Telegram or email if anything goes wrong with your order.</p></div></div></section>
+<section class="info" id="why" aria-labelledby="why-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="whyEyebrow">Why buy here</span><h2 id="why-title" data-i18n="whyTitle">Why buy from us</h2></div></div><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="w1t">Pay your way</h3><p data-i18n="w1d">Pay with Telebirr, CBE, M-Pesa, Binance Pay, USDT or Ethereum.</p></div><div class="info-card"><h3 data-i18n="w3t">Live order tracking</h3><p data-i18n="w3d">Sign in with Google to view all your orders and track live payment and delivery updates in My orders.</p></div><div class="info-card"><h3 data-i18n="w4t">Help when you need it</h3><p data-i18n="w4d">Message us on Telegram or email if anything goes wrong with your order.</p></div><div class="info-card"><h3>Codes from trusted sellers</h3><p>We buy our codes from Amazon and other third-party sellers, and every card on the site is shown with its price before you pay.</p></div>
+<div class="info-card"><h3>Your password stays yours</h3><p>We never ask for your game password. We only need your name, phone number, receipt, Telegram username and email to deliver your code.</p></div>
+<div class="info-card"><h3>Codes delivered within 48 hours</h3><p>After we check your payment and receipt, we send your code by Telegram or email, usually within 48 hours or less.</p></div>
+</div></section>
 <footer class="site-foot" aria-label="Site information"><div class="sf-grid"><div class="sf-brand"><div class="fc-brandrow"><img class="fc-logo-img" src="assets/logo.svg" alt="Ethio Giftcards" decoding="async"><span class="fc-logo">ETHIO <b>GIFT CARDS</b></span></div><p data-i18n="fAbout"></p><a class="sf-more" href="#about" data-i18n="fMore">Read more about us</a></div><div class="sf-col" id="contact"><h3 data-i18n="contact">Contact</h3><a class="sf-mail" href="mailto:ethiogiftcards.et@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>ethiogiftcards.et@gmail.com</span></a><a class="sf-tg" href="https://t.me/ethiogiftcards_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.1 0 1.4l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.6 3.4c.6.4 1.3.1 1.5-.6L23 4.8c.2-.9-.6-1.5-1.5-1.3z"/></svg><span data-i18n="tgChanFull">Channel: @ethiogiftcards_official</span></a><a class="sf-tg" href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.1 0 1.4l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.6 3.4c.6.4 1.3.1 1.5-.6L23 4.8c.2-.9-.6-1.5-1.5-1.3z"/></svg><span data-i18n="tgSupFull">Support: @ethiogiftcards_support</span></a></div><div class="sf-col sf-explore"><h3 data-i18n="fExplore">Explore</h3><a href="#about" data-i18n="aboutEyebrow">About us</a><a href="#why" data-i18n="whyEyebrow">Why buy here</a><a href="#help" data-i18n="fqEye">FAQ</a><a href="#cards" data-i18n="giftCards">Gift cards</a><a href="#how" data-i18n="how">How it works</a></div><div class="sf-col"><h3 data-i18n="fLegal">Help and legal</h3><a href="#order-help" data-i18n="orderHelp">Order help</a><button type="button" class="track-open" data-i18n="trackOrder">My orders</button><button type="button" class="legal-open" data-legal="privacy" data-i18n="privacyLink">Privacy policy</button><button type="button" class="legal-open" data-legal="terms" data-i18n="termsLink">Terms &amp; conditions</button><a href="#refunds" data-i18n="refTitle">Refunds and replacements</a></div></div><div class="foot-pay"><span class="pay-label" data-i18n="weAccept">We accept</span><ul class="pay-logos"><li><img src="assets/pay-telebirr.webp" alt="Telebirr" loading="lazy" decoding="async"></li><li><img src="assets/pay-cbe.webp" alt="Commercial Bank of Ethiopia" loading="lazy" decoding="async"></li><li><img src="assets/pay-mpesa.webp" alt="M-Pesa" loading="lazy" decoding="async"></li><li><img src="assets/pay-binance.webp" alt="Binance Pay" loading="lazy" decoding="async"></li><li><img src="assets/pay-usdt.webp" alt="USDT" loading="lazy" decoding="async"></li><li><img src="assets/pay-eth.webp" alt="Ethereum" loading="lazy" decoding="async"></li></ul></div><div class="sf-games"><h3 data-i18n="fGames">Our gift cards</h3><div class="sf-game-links"><a href="#cards" data-i18n="fRoblox">Roblox</a><a href="#cards" data-i18n="fLol">League of Legends</a><a href="#cards" data-i18n="fSot">Sea of Thieves</a><a href="#cards" data-i18n="fOw">Overwatch 2</a></div></div><div class="sf-bottom"><p class="sitecopy" data-i18n="copyright">© 2026 Ethio Giftcards. All rights reserved.</p></div></footer>
 </main>
 <dialog class="gate" id="gate" aria-labelledby="gate-t" aria-describedby="gate-d"><div class="gate-head"><button type="button" class="control gate-lang" id="gate-lang" data-i18n="langSwitch">አማ</button><p class="gate-brand">Ethio Giftcards</p><h2 id="gate-t" data-i18n="gateTitle">Before you continue</h2><p id="gate-d" data-i18n="termsGateText">Please read our Terms &amp; conditions and Privacy policy, then tick the box to continue.</p></div><div class="gate-box" id="gate-box" tabindex="0"></div><div class="gate-foot"><label class="gate-check"><input type="checkbox" id="gate-check"><span data-i18n="gateCheck">I have read and agree to the Terms &amp; conditions and Privacy policy</span></label><button type="button" class="primary gate-ok" id="gate-ok" disabled data-i18n="gateOk">Continue</button><p class="gate-note" data-i18n="gateNote">We are an independent seller and are not affiliated with the game brands we sell.</p></div></dialog>
@@ -1992,6 +2047,49 @@ langBtn.addEventListener("click",switchLanguage);themeBtn.addEventListener("clic
 onScroll();
 const go=()=>requestAnimationFrame(()=>root.classList.add("ready"));
 (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]):Promise.resolve()).then(go);
+</script>
+<script>
+(function(){
+  const card=document.getElementById("tr-card");
+  if(!card)return;
+  const S=[
+    {t:"Roblox Robux",d:"Robux codes for games, avatar items and more. Global, redeem on Roblox.",tiers:[["100 Robux","290","1.49"],["500 Robux","1,330","6.86"],["1,000 Robux","2,030","10.46"],["2,000 Robux","4,190","21.60"]]},
+    {t:"Roblox Robux",d:"Smaller packs for quick top-ups. Global, redeem on Roblox.",tiers:[["50 Robux","180","0.93"],["300 Robux","725","3.74"],["800 Robux","1,830","9.43"],["1,500 Robux","3,330","17.16"]]},
+    {t:"Roblox Robux",d:"Mid-size bundles for regular players. Global, redeem on Roblox.",tiers:[["400 Robux","1,165","6.01"],["840 Robux","1,850","9.54"],["1,050 Robux","2,210","11.39"],["1,500 Robux","3,330","17.16"]]}
+  ];
+  const title=document.getElementById("tr-title"),desc=document.getElementById("tr-desc"),
+        grid=document.getElementById("tr-grid"),dotsWrap=document.getElementById("tr-dots"),
+        pause=document.getElementById("tr-pause");
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let cur=0,auto=!reduce,timer=null;
+  const dots=S.map((_,i)=>{const b=document.createElement("button");b.type="button";b.className="tr-dot";
+    b.setAttribute("aria-label","Show slide "+(i+1));
+    b.addEventListener("click",()=>{go(i);if(auto)start();});
+    dotsWrap.append(b);return b;});
+  function draw(i){
+    const s=S[i];title.textContent=s.t;desc.textContent=s.d;
+    grid.replaceChildren(...s.tiers.map(([pack,etb,usd])=>{
+      const li=document.createElement("li");li.className="tr-tile";
+      const sm=document.createElement("small");sm.textContent=pack+" \u00B7 \u2248 $"+usd;
+      const b=document.createElement("b");b.textContent="ETB "+etb;
+      li.append(sm,b);return li;}));
+  }
+  function go(i){
+    cur=(i+S.length)%S.length;draw(cur);
+    dots.forEach((d,k)=>d.classList.toggle("on",k===cur));
+    card.classList.remove("tr-in");void card.offsetWidth;card.classList.add("tr-in");
+  }
+  function stop(){clearInterval(timer);}
+  function start(){stop();if(auto)timer=setInterval(()=>go(cur+1),5000);}
+  pause.addEventListener("click",()=>{
+    auto=!auto;
+    pause.textContent=auto?"\u275A\u275A":"\u25B6";
+    pause.setAttribute("aria-label",auto?"Pause":"Play");
+    auto?start():stop();
+  });
+  go(0);
+  if(auto)start();else pause.textContent="\u25B6";
+})();
 </script>
 </body>
 </html>
