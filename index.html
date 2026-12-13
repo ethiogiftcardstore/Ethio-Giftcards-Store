@@ -1,3 +1,601 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+Citzenship
+Phy
+Chemistry
+All notebooks
+Website Development Roadmap
+Roblox Licensing Ethiopia
+Reebok ATR Chill
+AI Logo Check
+የሰገሌ ጦርነት ማብራሪያ
+Pricing 6-Month Invites
+Yohannes IV and Menelik II
+Hold Period Status
+Logo Redesign Prompt
+Ethiopian Athletics Study Notes
+Base File Update
+Compound Nouns Practice
+December Meeting Preparation
+Robux Pricing Calculator
+Payment Options Review
+Quadratic Function Properties
+Governance Gaps in Ethiopia
+Roblox Gift Cards
+Bybit P2P Ineligibility
+Ethio Telecom SIM Issue
+Rational Root Theorem
+Plant Biology Notes
+Elasticity and Plasticity
+Image Generation Limit
+Pricing Gemini Invites
+Gift Card Reselling Analysis
+Funny GIF Creation Request
+Your GIF Is Ready
+Poverty, Corruption, and Ethiopian Governance
+Domain Costs in Ethiopia
+Removing Google Accounts from iPhone
+Truth About TeraBox Free Storage
+Crop Logo for Profile Picture
+Dark Blue Video Background
+Geography and Climate Quiz Answers
+Chemistry Multiple Choice Answer Key
+Conversation with Gemini
+I thought displaying usdt price under the etb is to let the exact the price of etb by usdt for those who are paying via biance or usdt.
+
+You have the right intuition—showing the USDT amount right under the ETB price is meant to tell USDT/Binance Pay buyers the exact USDT price they will pay. The catch is just which USDT number is displayed there:
+
+If you put ≈ 6.21 USDT (which is 1,180 ÷ 190) under 1,180 ETB, it looks like a straight conversion of the ETB price, not the Option A USDT price (6.10 USDT).   
+image_b4c624.png
++ 1
+
+If you instead put ≈ 6.10 USDT (the Option A USDT price) under 1,180 ETB, then USDT/Binance Pay buyers immediately see the exact Option A USDT price on the card and it matches what appears in the checkout box (Amount to pay).   
+image_b4c624.png
++ 1
+
+Why That Matters
+For a buyer paying via Binance or USDT, the number under ETB is their actual USDT price—so displaying the Option A USDT amount (6.10 USDT on 500 Robux) under the ETB price prevents any surprise between what they see on the card and what they pay at checkout. (And if you want to show a rough USD reference too, ≈ $6.21 at 190 ETB/USD is separate from USDT.)   
+image_b4c624.png
++ 1
+
+So yes: if the line under ETB is meant to show what USDT/Binance buyers pay, putting the Option A USDT value there—and matching it in the checkout box—keeps everything completely clear and consistent.   
+image_b4c624.png
++ 1
+
+Ok then give the prompt again showing from 50 robux up to the last
+
+Here is a clear copy-paste prompt you can give your code editor or AI builder so every Global Roblox tier from 50 Robux up to 17,000 Robux displays the Option A USDT amount under the ETB price and uses that exact Option A USDT amount in the Binance Pay / USDT checkout box (rather than ETB ÷ 190).
+
+(Note: Since 500 Robux is the only tier where we have the exact $5.21 supplier cost and 6.10 USDT Option A figure verified here, fill in or confirm the exact Option A USDT numbers for the remaining tiers in your catalog config—and if any tier's Option A USDT isn't entered yet, fall back to your OPTION_A_USDT map rather than etbPrice / 190.)
+
+Update the Global Roblox catalog and USDT/Binance Pay checkout across all 10 tiers in order from 50 Robux to 17,000 Robux (1,000 Robux is removed):
+
+50 Robux — 190 ETB | Sub-label under ETB: ≈ [Option A USDT] USDT | Checkout (Amount to pay in USDT/Binance Pay): exact Option A USDT for 50 Robux.
+
+100 Robux — 310 ETB | Sub-label under ETB: ≈ [Option A USDT] USDT | Checkout (Amount to pay in USDT/Binance Pay): exact Option A USDT for 100 Robux.
+
+300 Robux — 770 ETB | Sub-label under ETB: ≈ [Option A USDT] USDT | Checkout (Amount to pay in USDT/Binance Pay): exact Option A USDT for 300 Robux.
+
+500 Robux — 1,180 ETB | Sub-label under ETB: ≈ 6.10 USDT | Checkout (Amount to pay in USDT/Binance Pay): 6.10 USDT (do NOT use 6.21 USDT / 1,180 ÷ 190).
+
+840 Robux — 1,800 ETB | Sub-label under ETB: ≈ 9.29 USDT | Checkout (Amount to pay in USDT/Binance Pay): 9.29 USDT (no strikethrough or discount badge).
+
+1,050 Robux — 2,250 ETB | Sub-label under ETB: ≈ 11.61 USDT | Checkout (Amount to pay in USDT/Binance Pay): 11.61 USDT.
+
+2,000 Robux — 4,300 ETB | Sub-label under ETB: ≈ [Option A USDT] USDT | Checkout (Amount to pay in USDT/Binance Pay): exact Option A USDT for 2,000 Robux.
+
+4,500 Robux — 10,250 ETB | Sub-label under ETB: ≈ [Option A USDT] USDT | Checkout (Amount to pay in USDT/Binance Pay): exact Option A USDT for 4,500 Robux.
+
+10,000 Robux — 21,180 ETB | Sub-label under ETB: ≈ [Option A USDT] USDT | Checkout (Amount to pay in USDT/Binance Pay): exact Option A USDT for 10,000 Robux.
+
+17,000 Robux — 32,700 ETB | Sub-label under ETB: ≈ [Option A USDT] USDT | Checkout (Amount to pay in USDT/Binance Pay): exact Option A USDT for 17,000 Robux.
+
+Important Rules:
+
+For every tier, the secondary line under the ETB price must show the Option A USDT amount (≈ X.XX USDT) so Binance/USDT buyers see their exact USDT price upfront, matching the Amount to pay shown in the checkout modal/box.
+
+Never compute USDT checkout or card USDT display using etbPrice / 190; always read from the optionAUsdt field on each tier object.
+
+If you paste your current tier prices/costs for 50, 100, 300, 2,000, 4,500, 10,000, and 17,000 Robux (or your pricing script), I can calculate every single Option A USDT number (194 sourcing rate, 190 cash-out rate) and fill them all in for you.
+
+don't u have it ?
+
+I don't have the full list of Option A USDT figures for all 10 Roblox tiers here—only 6.10 USDT (for 500 Robux), 9.29 USDT (for 840 Robux), and 11.61 USDT (for 1,050 Robux) are in our active thread context.
+
+To compute the exact Option A USDT value (Supplier USD + ((ETB Price - Supplier USD × 194) ÷ 190)) for the remaining tiers (50, 100, 300, 2,000, 4,500, 10,000, and 17,000 Robux), I need each tier's Supplier USD cost (or target ETB profit).
+
+Drop those remaining supplier USD costs (or paste your catalog pricing table/JSON), and I'll calculate every single Option A USDT amount and write out the complete 50-to-17,000 Robux prompt with all numbers filled in.
+
+These are the tiers u gave me earlier
+
+That table has the exact numbers for the 8 unedited tiers (50, 100, 300, 500, 2,000, 4,500, 10,000, and 17,000 Robux), while 840 Robux (9.29 USDT at 1,800 ETB), 1,050 Robux (11.61 USDT at 2,250 ETB), and removing 1,000 Robux are the newer updates.   
+image_b4be2f.png
++ 1
+
+Here is the complete copy-paste prompt covering all 10 Global Roblox tiers from 50 Robux to 17,000 Robux with every Option A USDT figure filled in:
+
+Update the Global Roblox catalog and USDT/Binance Pay checkout across all 10 tiers in order from 50 Robux to 17,000 Robux (1,000 Robux is removed):
+
+50 Robux — 190 ETB | Sub-label under ETB: ≈ 0.98 USDT | Checkout (Amount to pay in USDT/Binance Pay): 0.98 USDT
+
+100 Robux — 310 ETB | Sub-label under ETB: ≈ 1.60 USDT | Checkout (Amount to pay in USDT/Binance Pay): 1.60 USDT
+
+300 Robux — 770 ETB | Sub-label under ETB: ≈ 3.98 USDT | Checkout (Amount to pay in USDT/Binance Pay): 3.98 USDT
+
+500 Robux — 1,180 ETB | Sub-label under ETB: ≈ 6.10 USDT | Checkout (Amount to pay in USDT/Binance Pay): 6.10 USDT
+
+840 Robux — 1,800 ETB | Sub-label under ETB: ≈ 9.29 USDT | Checkout (Amount to pay in USDT/Binance Pay): 9.29 USDT (no strikethrough or discount badge)
+
+1,050 Robux — 2,250 ETB | Sub-label under ETB: ≈ 11.61 USDT | Checkout (Amount to pay in USDT/Binance Pay): 11.61 USDT
+
+2,000 Robux — 4,300 ETB | Sub-label under ETB: ≈ 22.21 USDT | Checkout (Amount to pay in USDT/Binance Pay): 22.21 USDT
+
+4,500 Robux — 10,250 ETB | Sub-label under ETB: ≈ 52.94 USDT | Checkout (Amount to pay in USDT/Binance Pay): 52.94 USDT
+
+10,000 Robux — 21,180 ETB | Sub-label under ETB: ≈ 109.42 USDT | Checkout (Amount to pay in USDT/Binance Pay): 109.42 USDT
+
+17,000 Robux — 32,700 ETB | Sub-label under ETB: ≈ 168.94 USDT | Checkout (Amount to pay in USDT/Binance Pay): 168.94 USDT
+
+Important Rules:
+
+For every tier, the secondary line under the ETB price must show ≈ [Option A USDT] USDT so USDT/Binance Pay buyers see their exact USDT price upfront, matching Amount to pay in the checkout box.
+
+Never compute USDT checkout or card USDT display using etbPrice / 190; always bind to each tier's exact Option A USDT value.
+
+Once you apply this, every tier card and Binance Pay checkout screen will stay in lockstep.
+
+what did he mean by that
+
+Look at the flow of the chat in the screenshot—he is reacting to seeing your storefront (ethiogiftcards.pro.et) and then pivoting to a casual/hypothetical (or serious) business question.   
+image_c2bb64.png
+
+What's Happening in the Thread
+"Are u him" -> "Never mind" + "ABSOLUTE SPECTACULAR" meme: After you sent ethiogiftcards.pro.et and mentioned it isn't fully finished yet, he briefly checked if you're really the one behind it, brushed off the question ("Never mind"), and dropped the Spider-Man "ABSOLUTE SPECTACULAR" meme to hype up how clean or impressive the site looks.
+
+"How much do you value 5% share 👌": Right after praising the site ("tnx"), he's asking what you think 5% equity/ownership in the store (ethiogiftcards.pro.et) is worth—with the 👌 emoji giving it a lighthearted, half-joking/testing-the-waters vibe.
+
+
+image_c2bb64.png
+How to Read It
+Usually, when someone drops a meme right before asking about a 5% share with an 👌 emoji, they're either playfully asking what your site/brand is "worth" now that it looks legit, or casually fishing to see if you're open to partners/investors/help.   
+image_c2bb64.png
+
+You don't have to take a 5% offer at face value—you can keep it light or treat it as a valuation check depending on whether you actually want anyone involved in the store.
+
+Quick Ways to Reply
+Keep it light / playful: "Haha appreciate it man! Still early days, haven't put a price tag on shares yet."
+
+Turn it into feedback: "Appreciate that! Still polishing a few checkout details—what did you like most on it?"
+
+If you're actually curious what he brings: "Appreciate it! Depends on what someone's bringing to the table—why, looking to get in on it?"
+
+I can jsut replly him we'll think about that in short
+
+That works cleanly—it's friendly, doesn't lock you into anything, and keeps the focus on finishing the store.
+
+Short Reply Options
+"Haha we'll think about that"
+
+"Appreciate it, we'll think about that"
+
+"We'll think about that lol"
+
+Any of those keeps it easygoing while leaving the door closed on making a snap deal at midnight. Are you good to jump back into finishing the checkout/catalog tweaks whenever you're ready?
+
+Do you think is it necessary to put gift emoji
+
+No, it’s not necessary—and dropping the 🎁 emoji actually makes the channel header look cleaner.
+
+Looking at the screenshot:
+
+You already have a bold, custom ETHIO GIFT CARDS gift-card graphic right above the title.
+
+Because the title Ethio Giftcards Store sits over a bright graphic and a light/white area near the bottom, adding a 🎁 emoji at the end adds a little extra visual clutter right where the text crosses the graphic.
+
+Keeping the title plain text (Ethio Giftcards Store) looks sharper, more official, and matches the clean aesthetic you’ve been going for on your storefront.
+
+
+11271.jpg
+Where Emojis Still Make Sense
+Save 🎁 or 🎮 for channel posts, promo announcements, or drop alerts rather than the main channel title itself—it keeps your brand name clean while still letting posts pop in people's feeds.
+
+Removing the 🎁 from the channel title is a quick win for a cleaner look.   
+11271.jpg
+
+I want the right ✅️ blue emoji but i can't fidn it
+
+Here is why you can't find a standard blue checkmark emoji—and what you can copy-paste or use on Telegram instead:
+
+Standard Unicode doesn't have a blue ✅: The standard checkmark button emoji (✅) is green on Samsung/Android, and ✔️ / ☑️ are gray/black or dark slate depending on the phone.
+
+Copy-paste options if you want a regular Unicode symbol:
+
+☑️ (Check Box with Check — renders bluish/gray on many devices)
+
+✔️ (Check Mark)
+
+🔹 or 💠 (Blue diamond accents)
+
+Why you see blue checkmarks on Telegram channels:
+
+Telegram Premium custom emojis: If you have Telegram Premium, search "verified" or "blue check" in Telegram's emoji picker to use a custom animated/static blue badge emoji in channel names or posts.
+
+Official Telegram verification: Telegram also grants an official blue checkmark badge next to channel names once a channel meets their verification requirements (usually requiring verified social accounts elsewhere).
+
+A quick tip for trust: Putting a fake "verified" blue checkmark emoji in a store channel's name can sometimes make new buyers skeptical (since Telegram reserves the real badge for verified accounts). Keeping the channel name clean as Ethio Giftcards Store—and using ✅ inside your posts for bullet points like ✅ Instant Delivery or ✅ Telebirr & CBE Accepted—looks much more trustworthy.
+
+My cousin sent me this after i sent him to checkout out my website. https://share.gemini.google/2uFNl0pwbKqk
+
+I can't open or view shared Gemini links (share.gemini.google/...) directly since they aren't accessible to me.
+
+If you want me to take a look at what he shared, just paste the text here or upload a screenshot of it and I'll break it down for you!
+
+Does selling Roblox cards points need a license in Ethiopia
+
+
+
+Yes. Operating any commercial activity in Ethiopia—including reselling digital gift cards, Roblox cards, or in-game points (Robux)—legally requires a Commercial Registration Certificate and a valid Business/Trade License.
+
+Depending on how you sell the cards, different licensing and compliance rules apply:
+
+1. Standard Trade & E-Commerce Licensing
+
+General Retail / E-Commerce License: Under Ethiopian commercial law, you must register a business entity (such as a Sole Proprietorship or PLC) with the Ministry of Trade and Regional Integration (or your local sub-city trade bureau) and obtain a Taxpayer Identification Number (TIN) from the Ministry of Revenues.
+
+Online Sales (E-Commerce): If you sell digital codes through a website, app, or online platform rather than a physical shop, you are required to register under Ethiopia's e-commerce activity codes—specifically Electronic Platform Operator (Code 85125) or Electronics Intra Platform Operator (Code 85126).
+
+Technical & Payment Integrations: To legally integrate local payment gateways (like Telebirr or bank transfers) into an automated online store, you must undergo a cybersecurity audit through the Information Network Security Administration (INSA) and obtain clearance from the Ministry of Innovation and Technology (MInT).
+
+2. Foreign Exchange & Financial Regulations (Crucial Hurdle)
+
+Beyond a basic trade license, selling international gaming cards in Ethiopia involves strict financial rules:
+
+Foreign Currency Controls: Because Roblox gift cards are priced and sourced in foreign currency (USD, EUR, etc.), purchasing bulk inventory from international suppliers using Ethiopian Birr (ETB) is heavily restricted. You must comply with National Bank of Ethiopia (NBE) foreign exchange directives—you cannot legally use informal or parallel-market currency channels to source inventory for a registered business.
+
+Virtual Asset Restrictions: The NBE enforces strict prohibitions on unauthorized "virtual assets" (digital representations of value that can be traded, transferred, or used for payment). While closed-loop retail gift cards (redeemable only on Roblox) are generally treated as prepaid retail goods rather than financial instruments, you cannot market or use Robux/codes as a transferable currency, investment, or payment mechanism.
+
+3. Steps to Get Started Legally
+
+1. Register Your Business Name & Structure: Apply at your local sub-city trade bureau or via the Ethiopian Business Portal.
+
+2. Obtain a TIN & Tax Registration: Register with the Ministry of Revenues (you will likely fall under Turnover Tax (TOT) or Value Added Tax (VAT) depending on your projected annual revenue).
+
+3. Secure the Trade License: Apply for a retail trade license (if selling physical cards in a shop) or add the e-commerce activity codes (85125 / 85126) to your license if selling digitally.
+
+4. Verify Sourcing Compliance: Consult a local commercial lawyer or your bank's foreign exchange department to ensure your method of paying international suppliers for the Roblox codes complies with current NBE forex rules.
+
+Disclaimer: Regulatory requirements and enforcement practices in Ethiopia's digital sector evolve frequently. Consulting a local Ethiopian business advisor or commercial lawyer before launching is recommended.
+
+Your cousin basically pasted your business idea into Gemini to check the legal side of running a digital gift card store in Ethiopia.
+
+What the AI gave him is the strict, full-scale formal corporate path (like registering a major company or e-commerce platform from day one), which sounds intimidating when you're starting small.
+
+Breaking Down What It Actually Means for You
+Why he sent it: He's likely looking out for you or trying to figure out how "official" your setup is after seeing the .pro.et domain and professional storefront design.
+
+The "Big Company" vs. Small Reseller Reality:
+
+E-Commerce Codes & INSA Audits: Those strict INSA cybersecurity clearances and MInT e-commerce platform licenses apply when you're building an automated payment gateway that plugs directly into Telebirr or bank APIs (which is why payment processors like Chapa ask for trade licenses). Right now, because you are taking manual transfers/Binance Pay and fulfilling orders manually via your bot/site, you aren't operating an automated financial gateway.
+
+NBE & Crypto/Forex: Ethiopia's National Bank (NBE) does heavily restrict parallel-market forex and crypto trading, which is the main reason big local payment gateways won't onboard digital voucher/crypto-adjacent businesses easily.
+
+General Trade License: Technically, under Ethiopian commercial law, any ongoing business selling goods for profit requires a TIN and a basic retail trade license—though in practice, almost every small online seller, Instagram shop, or Telegram vendor in Addis starts out informally to test demand before registering a sole proprietorship.
+
+How to Respond to Your Cousin
+You don't need to stress or get into a legal debate with him. Keep it casual and grounded:
+
+"Yeah, that's the rulebook for big automated platforms like Chapa or Telebirr APIs. Right now I'm just starting small with manual orders to test the market before dealing with formal registration."
+
+Are you feeling good about how things are set up right now, or do you want to jump back into finishing the Option A USDT checkout updates on the site?
+
+what do you recommed me to add other games beyond roblox, league ofl egends....
+
+Here are the highest-demand digital gaming vouchers and top-ups to add next to Ethio Giftcards Store, tailored to what gamers in Ethiopia actually play, what sources cleanly via global gift card wholesalers (like LootBar/Driffle), and what avoids messy regional locks:
+
+1. Top Mobile Games (Highest Daily Demand in Ethiopia)
+Mobile gaming is massive in Addis Ababa because players don't need an expensive console or PC, and they can't pay directly on the Play Store or App Store without an international Visa/Mastercard:
+
+PUBG Mobile (UC Global Redeem Codes): Easily one of the biggest mobile games in Ethiopia. Make sure you source Global UC Redeem Codes (redeemed via Midasbuy) so players don't run into region restrictions.
+
+Free Fire (Diamonds Global PINs): Huge player base among teens and students on mid-range Android phones, with low entry prices ($1–$5 tiers) that sell frequently.
+
+Call of Duty: Mobile (CP / Garena or Global Vouchers): Strong competitive player base in Ethiopia, especially around Battle Pass drops and Mythic/Legendary draws.
+
+Mobile Legends: Bang Bang (MLBB Diamonds): Very active community with steady recurring Battle Pass / Starlight top-up demand.
+
+2. Platform & Store Gift Cards (Universal Sellers)
+Instead of adding dozens of individual PC/console titles one by one, adding universal platform cards covers hundreds of games at once:
+
+Steam Gift Cards (Global / USD): Covers CS2, Dota 2, GTA V, FC 26/27, and indie hits. Important warning: Stick strictly to Global or US-region codes and clearly label the account region on your card—Steam is very strict about currency/region locks.
+
+PlayStation Network (PSN US / UAE Gift Cards): Huge demand from console owners and gaming cafes in Addis Ababa for EA Sports FC, Call of Duty, and PS Plus subscriptions. (US and UAE are the two most common PSN account regions used in Ethiopia.)
+
+Xbox / Microsoft Gift Cards (Global / US): Pairs directly with your existing Overwatch 2 Xbox tier and works for Game Pass or PC/console store credit.
+
+3. High-Margin PC & Cross-Platform Titles
+Valorant (Riot Points / VP): Since you already carry League of Legends, adding Valorant is an easy expansion using the same Riot ecosystem. Just note that Valorant codes are region-locked (EU/MENA vs. NA)—most players in Ethiopia play on EU/MENA servers, so verify which server your customers use before stocking.
+
+Fortnite (V-Bucks Global Cards): Consistent demand around new seasons and Battle Passes, and global V-Bucks codes redeem easily on Epic Games accounts regardless of location.
+
+Minecraft (Java & Bedrock Edition Global Keys): Steady evergreen seller for PC players, especially at a single fixed price tier.
+
+Best Order to Roll Them Out
+Wave 1 (Fastest Movers): PUBG Mobile UC (Global) + Free Fire Diamonds (Global) — low price points ($1–$10) mean faster impulse orders and easy word-of-mouth among students.
+
+Wave 2 (High-Ticket Console/PC): Steam Wallet (Global/US) + PSN (US & UAE) — higher order values ($10–$50), which means bigger ETB profit per transaction under your Option A model.
+
+Wave 3 (Niche/Competitive): Valorant (EU) + Fortnite V-Bucks + Call of Duty: Mobile.
+
+One Golden Rule Before Adding Any New Game
+Always check whether the code is Global or Region-Locked (like Steam, PSN, or Valorant) before listing it, and put the exact region right under the title—just like you did with Global on your Roblox cards—so you never get stuck with a refund request on an already-revealed code.
+
+Which 1 or 2 of these do you want to price out first using your 194 sourcing / 190 cash-out Option A calculator?
+
+This is the update version with quantity add button do i need to change anuthing on cloudfare or uplaod smth?
+
+Based on the index (32).html file you shared, you do not need to change anything on Cloudflare for the quantity button itself or for standard order submissions—the frontend already multiplies etb and usd by qty and sends quantity (fd.append("quantity", String(o.quantity))) in the FormData payload to [https://ethio-giftcards-api.ethiogiftcards-et.workers.dev](https://ethio-giftcards-api.ethiogiftcards-et.workers.dev).   
+index (32).html
+
+However, you do need to re-upload the updated index.html to your web host (such as GitHub Pages) so visitors get the new code, and check your Cloudflare Worker if your Worker validates exact prices or stores quantity in its response/database.
+
+What You Need to Do
+1
+Upload the updated HTML file to your site host
+Frontend update
+Replace your live index.html with this updated file (renamed from index (32).html to index.html if your host requires that filename).
+Verification: Open your live site in an incognito/private window, select a gift card pack, and confirm the - and + quantity controls appear above the payment options.
+
+2
+Check price calculation in the UI
+Optional code check
+In index (32).html, setQty(n) and amt(u) update the displayed amount (tE and tU) when clicking - or +, and the order payload sends amount_etb multiplied by qty. Note that the individual <small class="usd">≈ ...</small> lines inside the tier list items are static HTML text per unit rather than multiplied live, though the Amount to pay row and submitted amount_etb do reflect qty.
+Verification: Set quantity to 2 on a pack and check that the Amount to pay row and the Telegram prefilled message ("Send details on Telegram") show double the single-item ETB/USDT total.
+
+3
+Verify your Cloudflare Worker handles quantity
+Backend check (if needed)
+If your Cloudflare Worker (ethio-giftcards-api) only forwards FormData fields to Telegram or saves them directly, no Worker changes are needed—quantity is already included in the request. Only update the Worker if it checks amount_etb against a hardcoded single-pack price table or expects a specific field name for multi-quantity orders.
+Verification: Place a test order with quantity 2 and verify that the quantity and amount_etb values arriving at your Worker/Telegram match what you selected.
+
+Two Quick Things to Watch For in This File
+Duplicate id="contact": There is an element with id="contact" in the footer (<div class="sf-col" id="contact">). That does not break the quantity button, but keeping IDs unique is good practice if you add scripts targeting #contact.
+
+Local order tracking (okOrder): In the frontend okOrder check, orders require a valid id, game, pack, contact.value, and numeric etb; quantity is optional on read, so older saved orders in localStorage will continue to load without errors.
+
+
+index (32).html
+ok then give me the code
+
+I don't have the raw text of index (32).html in this chat or in your retrieved files—only the summary notes from your conversation.
+
+If you paste the section of your HTML/JavaScript around your order modal, setQty, or the FormData submission to ethio-giftcards-api, I can put together or update the exact code block for you.
+
+I've reviewed index (32)_2.html. While the core storefront, payment methods, order tracking, and bilingual English/Amharic support are all wired up, there are several bugs, mismatches, and UX issues worth fixing before or right after launch.   
+index (32).html
+
+1. Bugs & Code Mismatches
+Duplicate .steps CSS rules causing layout/animation conflicts: Two .steps definitions exist in the stylesheet—one flex row with .step-sep lines and a later 4-column grid (grid-template-columns:repeat(4,1fr)) with .step-n badges. Because the markup uses .step-n, the grid wins, but the earlier .js .steps:not(.in) b and .step-sep rules are leftover dead selectors from an older layout.
+
+Overwatch 2 price & currency mismatch: On the catalog card, 200 Coins lists data-etb="1280" data-usd="6.62" while showing ≈ $6.74 underneath, and all four tiers use $ signs in <small class="usd"> even though the amt() payment helper formats crypto/global amounts as USDT.
+
+Sea of Thieves & League of Legends group switcher gap: The catalog cards for Sea of Thieves and League of Legends render static <ul class="prices"> lists, whereas setupOptions() swaps in interactive Ethiopia / Global toggle buttons inside the detail view. Make sure the data-etb and data-usd values on the cards and group templates stay in sync so "From X ETB" on the main card always reflects the lowest available option.
+
+Amharic translation gaps on newer sections: Several newer strings—such as the Trending Now carousel slides (S), the #about "Who runs it" card, #why "Codes from trusted sellers / Your password stays yours / Codes delivered within 48 hours" cards, and the Roblox redeem video guide button—are hardcoded in English rather than pulled from copy.am.
+
+Receipt accept attribute vs. validation: <input type="file" id="receipt" accept="image/*,application/pdf"> allows any image/* MIME type in the file picker, while takeReceipt() checks file.type.startsWith("image/") || file.type === "application/pdf". On some Android/iOS browsers or HEIC/WEBP files, checking extensions as a fallback helps avoid false rejections.
+
+
+index (32).html
+2. UX, Mobile & Checkout Improvements
+Order confirmation & transaction ID clarity: Currently, #field-tx only shows for Telebirr, CBE, and M-Pesa, while Binance Pay and USDT rely on receipt upload. Adding a brief helper note for Binance Pay / USDT (e.g., reminding buyers to include their TxID or sender reference on the receipt/note) reduces back-and-forth during manual verification.
+
+48-hour delivery window visibility: Delivery is stated as "within 48 hours or less" in multiple places. Highlighting what happens if a buyer needs urgent help (linking directly to @ethiogiftcards_support with their pre-filled ETH-... order ID) makes support faster.
+
+Mobile header density: On screens <= 760px, the header stacks the brand/icon row, full-width Telegram buttons, nav links, and rating/status elements. Test on narrow viewports (360px–390px) to confirm no button text truncates awkwardly or causes horizontal overflow.
+
+Live order polling & local fallback: syncMyOrders() merges server orders from /orders with localStorage (ethio-store-orders-v2) and polls every 15 seconds while on #track. If the backend endpoint is temporarily unreachable, local orders still display cleanly, though showing a subtle "Showing cached orders" indicator when a refresh fails improves transparency.
+
+
+index (32).html
+3. Security & Privacy Hygiene
+Client-side tokens & local storage: The Google ID token (credential) is stored in localStorage and sent in the Authorization: Bearer ... header to /orders and id_token in FormData on order submission. Ensure your Cloudflare Worker verifies the Google JWT signature, audience (GOOGLE_CLIENT_ID), and expiration server-side, and never trusts client-submitted etb/usd totals without checking against your catalog prices.
+
+Terms gate bypass via DevTools: The .gate modal is enforced client-side with localStorage (ethio-gate-v3) and .is-locked on #confirm-btn. That is standard for a static frontend, just make sure your backend also validates required fields (receipt file, contact method, phone, and valid pack/quantity) so malformed requests cannot slip through.
+
+
+index (32).html
+Would you like me to generate an updated version of index.html with specific fixes applied (such as syncing all translations to Amharic, cleaning up duplicate CSS, or fixing price/currency formatting), or focus on a particular section first?
+
+yes
+
+Automated file generation encountered a technical issue on this attempt because the file is large (~240 KB / 2,106 lines) and reached the execution step limit. Below are the exact, ready-to-paste patches for index (32).html covering all the fixes discussed.
+
+1. Remove Duplicate Dead .steps CSS (Lines 110–115)
+Remove the unused flex .steps block so only the 4-column grid .steps rules (lines 290–295) remain:
+
+CSS
+/* DELETE lines 110–115:
+/* steps */
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:0 0 42px;color:var(--muted);font-size:12px;font-weight:700}
+.step{display:inline-flex;align-items:center;gap:8px}
+.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-size:11px;transition:transform .5s var(--ease) calc(var(--i)*.35s),opacity .4s calc(var(--i)*.35s)}
+.step-sep{width:26px;height:1px;background:linear-gradient(90deg,var(--gold),rgb(var(--glow)));transform-origin:left;transition:transform .6s var(--ease) calc(var(--i)*.35s + .25s)}
+.js .steps:not(.in) b{transform:scale(.5);opacity:0}.js .steps:not(.in) .step-sep{transform:scaleX(0)}
+*/
+2. Fix Overwatch 2 Price & Currency Consistency (Line 1257)
+Update the Overwatch 2 catalog card so data-usd matches the displayed USDT amounts (6.74, 8.74, 9.95, 23.58) and uses USDT consistently instead of $:   
+index (32).html
+
+HTML
+<article class="product reveal" style="--g:#f99e1a" data-name="overwatch 2" data-tag="global">
+  <div class="art overwatch"><img src="assets/card-ow2.jpg" loading="lazy" decoding="async" alt="Overwatch 2"></div>
+  <div class="product-info">
+    <div class="category" data-i18n="productType">Game card</div>
+    <h3 class="product-title">Overwatch 2</h3>
+    <ul class="prices">
+      <li data-etb="1280" data-usd="6.74"><span class="opt"><b>200 Coins</b><small>Global · manual delivery</small></span><span class="pw"><span class="price">1,280 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 6.74 USDT</small></span></li>
+      <li data-etb="1660" data-usd="8.74"><span class="opt"><b>500 Coins</b><small>Global</small></span><span class="pw"><span class="price">1,660 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 8.74 USDT</small></span></li>
+      <li data-etb="1890" data-usd="9.95"><span class="opt"><b>1,000 Coins</b><small>Global</small></span><span class="pw"><span class="price">1,890 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 9.95 USDT</small></span></li>
+      <li data-etb="4480" data-usd="23.58"><span class="opt"><b>2,000 Coins</b><small>Xbox · Global</small></span><span class="pw"><span class="price">4,480 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 23.58 USDT</small></span></li>
+    </ul>
+    <p class="ow-note" data-i18n="owNote">Note: 200 Coins is delivered manually. 2,000 Coins is for Xbox.</p>
+    <button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button>
+  </div>
+</article>
+(Also update ≈ $4.22 / ≈ $5.74 / ≈ $1.58 in LOL_TIER_GROUPS and SOT_TIER_GROUPS around lines 1545–1552 to ≈ 4.22 USDT, ≈ 5.74 USDT, etc., so every card and modal uses USDT uniformly.)
+
+3. Add Missing Amharic Translations for #about, #why, #trending, and Crypto Helper Notes
+A. Update HTML data-i18n attributes (Lines 1225–1268)
+Replace the hardcoded English headings/paragraphs in #trending, #about, and #why:
+
+HTML
+<!-- In #trending (lines 1226, 1233, 1241) -->
+<h2 id="trend-title" class="tr-label" data-i18n="trendingNow">Trending now</h2>
+...
+<div class="tr-kicker" data-i18n="trendingNow">Trending now</div>
+...
+<a class="primary tr-buy" href="#cards"><span data-i18n="buyNow">Buy now</span> <span class="arr">&rarr;</span></a>
+
+<!-- In #about (line 1264) -->
+<div class="info-card reveal" style="margin:0 0 18px">
+  <h3 data-i18n="whoRunsTitle">Who runs it</h3>
+  <p data-i18n="whoRunsText">This store is run by Zablon-Mamushet. Payments are received through accounts held by people connected to the store, and the store is responsible for every order.</p>
+</div>
+
+<!-- In #why (lines 1265–1267) -->
+<div class="info-card"><h3 data-i18n="w5t">Codes from trusted sellers</h3><p data-i18n="w5d">We buy our codes from Amazon and other third-party sellers, and every card on the site is shown with its price before you pay.</p></div>
+<div class="info-card"><h3 data-i18n="w6t">Your password stays yours</h3><p data-i18n="w6d">We never ask for your game password. We only need your name, phone number, receipt, Telegram username and email to deliver your code.</p></div>
+<div class="info-card"><h3 data-i18n="w7t">Codes delivered within 48 hours</h3><p data-i18n="w7d">After we check your payment and receipt, we send your code by Telegram or email, usually within 48 hours or less.</p></div>
+B. Add the matching keys to copy.en and copy.am (Lines 1280–1281)
+Add these keys inside copy.en:
+
+JavaScript
+trendingNow:"Trending now",
+buyNow:"Buy now",
+owNote:"Note: 200 Coins is delivered manually. 2,000 Coins is for Xbox.",
+whoRunsTitle:"Who runs it",
+whoRunsText:"This store is run by Zablon-Mamushet. Payments are received through accounts held by people connected to the store, and the store is responsible for every order.",
+w5t:"Codes from trusted sellers",
+w5d:"We buy our codes from Amazon and other third-party sellers, and every card on the site is shown with its price before you pay.",
+w6t:"Your password stays yours",
+w6d:"We never ask for your game password. We only need your name, phone number, receipt, Telegram username and email to deliver your code.",
+w7t:"Codes delivered within 48 hours",
+w7d:"After we check your payment and receipt, we send your code by Telegram or email, usually within 48 hours or less.",
+cachedOrders:"Showing saved orders on this device.",
+And add the Amharic equivalents inside copy.am:
+
+JavaScript
+trendingNow:"አሁን ተወዳጅ",
+buyNow:"አሁን ይግዙ",
+owNote:"ማሳሰቢያ፦ 200 Coins በእጅ ይላካል። 2,000 Coins ለXbox ነው።",
+whoRunsTitle:"ሱቁን ማን ያስተዳድራል",
+whoRunsText:"ይህ ሱቅ በZablon-Mamushet ይተዳደራል። ክፍያዎች ከሱቁ ጋር ግንኙነት ባላቸው ሰዎች አካውንቶች ይቀበላሉ፤ ለእያንዳንዱ ትዕዛዝ ሱቁ ኃላፊነት ይወስዳል።",
+w5t:"ከታመኑ ሻጮች የሚገኙ ኮዶች",
+w5d:"ኮዶቻችንን ከAmazon እና ከሌሎች ታማኝ ሻጮች እንገዛለን፤ በድረ-ገጹ ላይ ያለ እያንዳንዱ ካርድ ከመክፈልዎ በፊት ከዋጋው ጋር ይታያል።",
+w6t:"የይለፍ ቃልዎ የእርስዎ ብቻ ነው",
+w6d:"የጨዋታ የይለፍ ቃልዎን ፈጽሞ አንጠይቅም። ኮድዎን ለመላክ ስምዎን፣ ስልክ ቁጥርዎን፣ ደረሰኝዎን፣ የቴሌግራም ስምዎን እና ኢሜይልዎን ብቻ እንፈልጋለን።",
+w7t:"ኮዶች በ48 ሰዓታት ውስጥ ይደርሳሉ",
+w7d:"ክፍያዎን እና ደረሰኝዎን ካረጋገጥን በኋላ ኮድዎን በቴሌግራም ወይም በኢሜይል፣ ብዙውን ጊዜ በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ እንልካለን።",
+cachedOrders:"በዚህ መሣሪያ ላይ የተቀመጡ ትዕዛዞች እየታዩ ነው።",
+C. Make the Trending Now carousel bilingual (Lines 2066–2102)
+Update draw(i) in the carousel script to switch descriptions based on document.documentElement.lang === "am" and re-draw when language toggles:
+
+JavaScript
+const S = [
+  {
+    t: "Roblox Robux",
+    d: { en: "Starter packs for quick top-ups. Global, redeem on Roblox.", am: "ለፈጣን ቶፕ-አፕ መጀመሪያ ጥቅሎች። ግሎባል፣ በRoblox ላይ ይጠቀሙ።" },
+    tiers: [["50 Robux","190","0.98"],["100 Robux","310","1.60"],["300 Robux","770","3.98"],["500 Robux","1,180","6.10"]]
+  },
+  {
+    t: "Roblox Robux",
+    d: { en: "Most popular bundles. Global, redeem on Roblox.", am: "በብዛት የሚፈለጉ ጥቅሎች። ግሎባል፣ በRoblox ላይ ይጠቀሙ።" },
+    tiers: [["840 Robux","1,800","9.29"],["1,050 Robux","2,250","11.61"],["2,000 Robux","4,300","22.21"]]
+  },
+  {
+    t: "Roblox Robux",
+    d: { en: "Large bundles for big spenders. Global, redeem on Roblox.", am: "ለትልቅ ተጫዋቾች ትላልቅ ጥቅሎች። ግሎባል፣ በRoblox ላይ ይጠቀሙ።" },
+    tiers: [["4,500 Robux","10,250","52.94"],["10,000 Robux","21,180","109.42"],["17,000 Robux","32,700","168.94"]]
+  }
+];
+// Inside draw(i):
+const isAm = document.documentElement.lang === "am";
+title.textContent = s.t;
+desc.textContent = s.d[isAm ? "am" : "en"];
+// Update tile subtitle from $ to USDT:
+sm.textContent = pack + " \u00B7 \u2248 " + usd + " USDT";
+And inside setLanguage() (line 1288), call window.refreshTrending && window.refreshTrending(); (exposing window.refreshTrending = () => draw(cur); inside the carousel IIFE).
+
+4. Receipt Upload Extension Fallback (Lines 1639–1645)
+Update takeReceipt(file) so mobile browsers that return an empty file.type for .heic, .webp, .jpg, or .pdf don't get falsely rejected:   
+index (32).html
+
+JavaScript
+function takeReceipt(file){
+  if(!file)return;
+  const isImg = file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name);
+  const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+  if(!(isImg || isPdf)){rIn.value="";setErr(rIn,"receiptType");return}
+  if(file.size > MAXMB*1048576){rIn.value="";setErr(rIn,"receiptSize");return}
+  if(rUrl){URL.revokeObjectURL(rUrl);rUrl=null}
+  setErr(rIn,"");
+  fName.textContent=file.name;
+  fSize.textContent=fmtSize(file.size);
+  fThumb.replaceChildren();
+  if(isImg && file.type.startsWith("image/")){
+    rUrl=URL.createObjectURL(file);
+    const im=document.createElement("img");im.alt="";im.src=rUrl;
+    fThumb.append(im);
+  }else{
+    fThumb.textContent = isPdf ? "PDF" : "IMG";
+  }
+  chip.hidden=false;upBtn.hidden=true;$("#file-x").focus();
+}
+5. Offline/Cached Fallback Indicator in syncMyOrders (Lines 1760–1798)
+Track let ordersSyncFailed = false; in syncMyOrders:
+
+Set ordersSyncFailed = false; on a successful response (if (j && Array.isArray(j.orders))).
+
+Set ordersSyncFailed = true; inside .catch(() => { ordersSyncFailed = true; }).
+
+In renderTrack(), if ordersSyncFailed && orders.length > 0, append a subtle note (mk("p", "tr-hint", c.cachedOrders)) right above the orders list so users know they are viewing cached orders when offline.
+
+Give me the whole update in one html file
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+Here is a summary of everything included in the updated index.html:
+
+Removed duplicate .steps CSS: Cleaned up the unused flex .steps block so only the 4-column grid .steps rules apply.
+
+Overwatch 2 & currency consistency: Aligned Overwatch 2 data-usd attributes (6.74, 8.74, 9.95, 23.58) with the displayed amounts and standardized $ labels across Overwatch 2, League of Legends, Sea of Thieves, and the Trending Now carousel to USDT.
+
+Full Amharic (am) localization: Added Amharic translations and data-i18n bindings for the #trending section, Overwatch 2 delivery note, the "Who runs it" card in #about, the three trust cards in #why, and the Trending Now carousel slide descriptions and currency labels.
+
+Receipt upload fallback: Added file extension checks (.jpg, .jpeg, .png, .webp, .gif, .heic, .heif, .pdf) alongside MIME-type checks so mobile browsers with empty file.type values are accepted properly.
+
+Offline/cached order notice: Added ordersSyncFailed tracking in syncMyOrders to display a subtle notice in My orders when showing locally cached orders offline.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -107,12 +705,6 @@ html[lang=am] h1{font-family:Nyala,"Noto Sans Ethiopic",sans-serif;letter-spacin
 .ticker.static .tick-track{animation:none;width:auto;justify-content:center;flex-wrap:wrap;gap:12px 0;padding:0 16px}
 @media(max-width:760px){.trust{margin-bottom:30px}.deliver{font-size:14px}.tick{margin-right:44px;font-size:16px}.tick-ico{width:34px;height:34px}.tick-logo{height:40px;padding:5px 12px}}
 [data-theme=dark] .bg-light,[data-theme=light] .bg-dark{display:none}
-/* steps */
-.steps{display:flex;flex-wrap:wrap;align-items:center;gap:11px;padding:0 0 42px;color:var(--muted);font-size:12px;font-weight:700}
-.step{display:inline-flex;align-items:center;gap:8px}
-.step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-size:11px;transition:transform .5s var(--ease) calc(var(--i)*.35s),opacity .4s calc(var(--i)*.35s)}
-.step-sep{width:26px;height:1px;background:linear-gradient(90deg,var(--gold),rgb(var(--glow)));transform-origin:left;transition:transform .6s var(--ease) calc(var(--i)*.35s + .25s)}
-.js .steps:not(.in) b{transform:scale(.5);opacity:0}.js .steps:not(.in) .step-sep{transform:scaleX(0)}
 /* catalog */
 .catalog{padding:30px 0 48px;border-top:1px solid var(--line)}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
@@ -1223,14 +1815,14 @@ dialog.detail .dc-back{display:flex;width:fit-content;margin:10px 10px -50px 10p
     <div class="ticker" role="img" data-i18n-aria="payAria" aria-label="Telebirr, Commercial Bank of Ethiopia, M-Pesa, Binance Pay, USDT and Ethereum"><div class="tick-track"><span class="tick"><span class="tick-ico"><img src="assets/pay-telebirr.webp" loading="lazy" decoding="async" alt="" width="112" height="112"></span><b>Telebirr</b></span><span class="tick"><span class="tick-ico"><img src="assets/pay-cbe.webp" loading="lazy" decoding="async" alt="" width="176" height="176"></span><b>CBE</b></span><span class="tick"><span class="tick-logo"><img src="assets/pay-mpesa.webp" loading="lazy" decoding="async" alt="M-Pesa" width="640" height="249"></span></span><span class="tick"><span class="tick-logo dark"><img src="assets/pay-binance.webp" loading="lazy" decoding="async" alt="Binance Pay" width="720" height="128"></span></span><span class="tick"><span class="tick-ico pad"><img src="assets/pay-usdt.webp" loading="lazy" decoding="async" alt="" width="176" height="176"></span><b>USDT</b></span><span class="tick"><span class="tick-ico"><img src="assets/pay-eth.webp" loading="lazy" decoding="async" alt="" width="176" height="176"></span><b>Ethereum</b></span></div></div>
   </section>
   <section class="trending" id="trending" aria-labelledby="trend-title">
-  <h2 id="trend-title" class="tr-label">Trending now</h2>
+  <h2 id="trend-title" class="tr-label" data-i18n="trendingNow">Trending now</h2>
   <div class="tr-stack">
     <div class="tr-layer l3"></div><div class="tr-layer l2"></div><div class="tr-layer l1"></div>
     <article class="tr-card" id="tr-card">
       <div class="tr-head">
         <img class="tr-icon" src="assets/card-roblox.png" alt="Roblox" decoding="async">
         <div>
-          <div class="tr-kicker">Trending now</div>
+          <div class="tr-kicker" data-i18n="trendingNow">Trending now</div>
           <h3 class="tr-title" id="tr-title">Roblox Robux</h3>
           <p class="tr-desc" id="tr-desc"></p>
         </div>
@@ -1238,7 +1830,7 @@ dialog.detail .dc-back{display:flex;width:fit-content;margin:10px 10px -50px 10p
       <ul class="tr-grid" id="tr-grid"></ul>
       <div class="tr-foot">
         <div class="tr-pays"><span class="tr-pay"><img src="assets/pay-telebirr.webp" alt="Telebirr" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-cbe.webp" alt="Commercial Bank of Ethiopia" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-mpesa.webp" alt="M-Pesa" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-binance.webp" alt="Binance Pay" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-usdt.webp" alt="USDT" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-eth.webp" alt="Ethereum" loading="lazy" decoding="async"></span></div>
-        <a class="primary tr-buy" href="#cards">Buy now <span class="arr">&rarr;</span></a>
+        <a class="primary tr-buy" href="#cards"><span data-i18n="buyNow">Buy now</span> <span class="arr">&rarr;</span></a>
       </div>
     </article>
   </div>
@@ -1252,19 +1844,19 @@ dialog.detail .dc-back{display:flex;width:fit-content;margin:10px 10px -50px 10p
     </div>
     <div class="grid" aria-live="polite">
       <article class="product reveal" style="--g:#3155f6" data-name="roblox" data-tag="global"><div class="art roblox"><img src="assets/card-roblox.png" loading="lazy" decoding="async" alt="Roblox"></div><div class="product-info"><div class="category" data-i18n="productType">Game card</div><h3 class="product-title">Roblox</h3><ul class="prices rbx-grid rbx-card"><li data-etb="190" data-usd="0.98"><span class="opt"><b>50 Robux</b><small>Global</small></span><span class="pw"><span class="price">190 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 0.98 USDT</small></span></li><li data-etb="310" data-usd="1.60"><span class="opt"><b>100 Robux</b><small>Global</small></span><span class="pw"><span class="price">310 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 1.60 USDT</small></span></li><li data-etb="770" data-usd="3.98"><span class="opt"><b>300 Robux</b><small>Global</small></span><span class="pw"><span class="price">770 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 3.98 USDT</small></span></li><li data-etb="1180" data-usd="6.10"><span class="opt"><b>500 Robux</b><small>Global</small></span><span class="pw"><span class="price">1,180 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 6.10 USDT</small></span></li><li data-etb="1800" data-usd="9.29"><span class="opt"><b>840 Robux</b><small>Global</small></span><span class="pw"><span class="price">1,800 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 9.29 USDT</small></span></li><li data-etb="2250" data-usd="11.61"><span class="opt"><b>1,050 Robux</b><small>Global</small></span><span class="pw"><span class="price">2,250 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 11.61 USDT</small></span></li><li data-etb="4300" data-usd="22.21"><span class="opt"><b>2,000 Robux</b><small>Global</small></span><span class="pw"><span class="price">4,300 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 22.21 USDT</small></span></li><li data-etb="10250" data-usd="52.94"><span class="opt"><b>4,500 Robux</b><small>Global</small></span><span class="pw"><span class="price">10,250 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 52.94 USDT</small></span></li><li data-etb="21180" data-usd="109.42"><span class="opt"><b>10,000 Robux</b><small>Global</small></span><span class="pw"><span class="price">21,180 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 109.42 USDT</small></span></li><li data-etb="32700" data-usd="168.94"><span class="opt"><b>17,000 Robux</b><small>Global</small></span><span class="pw"><span class="price">32,700 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 168.94 USDT</small></span></li></ul><button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button></div></article>
-      <article class="product reveal" style="--g:#c8aa6e" data-name="league of legends" data-tag=""><div class="art league"><img src="assets/card-lol.jpg" loading="lazy" decoding="async" alt="League of Legends"></div><div class="product-info"><div class="category" data-i18n="productType">Game card</div><h3 class="product-title">League of Legends</h3><ul class="prices"><li data-etb="800" data-usd="4.22"><span class="opt"><b>575 RP</b></span><span class="pw"><span class="price">800 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $4.22</small></span></li></ul><button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button></div></article>
-      <article class="product reveal" style="--g:#1ff2b0" data-name="sea of thieves" data-tag="local"><div class="art sea"><img src="assets/card-sot.jpg" loading="lazy" decoding="async" alt="Sea of Thieves"></div><div class="product-info"><div class="category" data-i18n="productType">Game card</div><h3 class="product-title">Sea of Thieves</h3><ul class="prices"><li data-etb="300" data-usd="1.58"><span class="opt"><b>150 coins</b><small>Outsetter’s Secret Stash Pack</small></span><span class="pw"><span class="price">300 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $1.58</small></span></li><li data-etb="900" data-usd="4.74"><span class="opt"><b>550 coins</b><small>Outsetter’s Lost Chest Pack</small></span><span class="pw"><span class="price">900 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $4.74</small></span></li><li data-etb="1500" data-usd="7.89"><span class="opt"><b>1000 coins</b><small>Outsetter’s Hidden Trove Pack</small></span><span class="pw"><span class="price">1,500 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $7.89</small></span></li></ul><button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button></div></article>
-      <article class="product reveal" style="--g:#f99e1a" data-name="overwatch 2" data-tag="global"><div class="art overwatch"><img src="assets/card-ow2.jpg" loading="lazy" decoding="async" alt="Overwatch 2"></div><div class="product-info"><div class="category" data-i18n="productType">Game card</div><h3 class="product-title">Overwatch 2</h3><ul class="prices"><li data-etb="1280" data-usd="6.62"><span class="opt"><b>200 Coins</b><small>Global · manual delivery</small></span><span class="pw"><span class="price">1,280 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $6.74</small></span></li><li data-etb="1660" data-usd="8.59"><span class="opt"><b>500 Coins</b><small>Global</small></span><span class="pw"><span class="price">1,660 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $8.74</small></span></li><li data-etb="1890" data-usd="9.83"><span class="opt"><b>1,000 Coins</b><small>Global</small></span><span class="pw"><span class="price">1,890 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $9.95</small></span></li><li data-etb="4480" data-usd="23.17"><span class="opt"><b>2,000 Coins</b><small>Xbox · Global</small></span><span class="pw"><span class="price">4,480 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $23.58</small></span></li></ul><p class="ow-note">Note: 200 Coins is delivered manually. 2,000 Coins is for Xbox.</p><button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button></div></article>
+      <article class="product reveal" style="--g:#c8aa6e" data-name="league of legends" data-tag=""><div class="art league"><img src="assets/card-lol.jpg" loading="lazy" decoding="async" alt="League of Legends"></div><div class="product-info"><div class="category" data-i18n="productType">Game card</div><h3 class="product-title">League of Legends</h3><ul class="prices"><li data-etb="800" data-usd="4.22"><span class="opt"><b>575 RP</b></span><span class="pw"><span class="price">800 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 4.22 USDT</small></span></li></ul><button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button></div></article>
+      <article class="product reveal" style="--g:#1ff2b0" data-name="sea of thieves" data-tag="local"><div class="art sea"><img src="assets/card-sot.jpg" loading="lazy" decoding="async" alt="Sea of Thieves"></div><div class="product-info"><div class="category" data-i18n="productType">Game card</div><h3 class="product-title">Sea of Thieves</h3><ul class="prices"><li data-etb="300" data-usd="1.58"><span class="opt"><b>150 coins</b><small>Outsetter’s Secret Stash Pack</small></span><span class="pw"><span class="price">300 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 1.58 USDT</small></span></li><li data-etb="900" data-usd="4.74"><span class="opt"><b>550 coins</b><small>Outsetter’s Lost Chest Pack</small></span><span class="pw"><span class="price">900 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 4.74 USDT</small></span></li><li data-etb="1500" data-usd="7.89"><span class="opt"><b>1000 coins</b><small>Outsetter’s Hidden Trove Pack</small></span><span class="pw"><span class="price">1,500 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 7.89 USDT</small></span></li></ul><button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button></div></article>
+      <article class="product reveal" style="--g:#f99e1a" data-name="overwatch 2" data-tag="global"><div class="art overwatch"><img src="assets/card-ow2.jpg" loading="lazy" decoding="async" alt="Overwatch 2"></div><div class="product-info"><div class="category" data-i18n="productType">Game card</div><h3 class="product-title">Overwatch 2</h3><ul class="prices"><li data-etb="1280" data-usd="6.74"><span class="opt"><b>200 Coins</b><small>Global · manual delivery</small></span><span class="pw"><span class="price">1,280 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 6.74 USDT</small></span></li><li data-etb="1660" data-usd="8.74"><span class="opt"><b>500 Coins</b><small>Global</small></span><span class="pw"><span class="price">1,660 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 8.74 USDT</small></span></li><li data-etb="1890" data-usd="9.95"><span class="opt"><b>1,000 Coins</b><small>Global</small></span><span class="pw"><span class="price">1,890 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 9.95 USDT</small></span></li><li data-etb="4480" data-usd="23.58"><span class="opt"><b>2,000 Coins</b><small>Xbox · Global</small></span><span class="pw"><span class="price">4,480 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 23.58 USDT</small></span></li></ul><p class="ow-note" data-i18n="owNote">Note: 200 Coins is delivered manually. 2,000 Coins is for Xbox.</p><button class="product-link" type="button"><span data-i18n="explore">Explore card</span> <span class="arr">↗</span></button></div></article>
     </div>
     <p class="empty" aria-live="polite">No matching cards. Try another search.</p>
   </section>
   <section class="how" id="how" aria-labelledby="how-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="how">How it works</span><h2 id="how-title" data-i18n="howTitle">Your code in four simple steps</h2></div></div><ol class="steps reveal"><li><span class="step-n" aria-hidden="true">1</span><b data-i18n="s1t">Pick and pay</b><p data-i18n="s1d">Choose your game and pack, then send the exact amount with Telebirr, CBE, M-Pesa, Binance Pay or USDT.</p></li><li><span class="step-n" aria-hidden="true">2</span><b data-i18n="s2t">Send your receipt</b><p data-i18n="s2d">Upload your payment receipt and tell us where to deliver: Telegram or email.</p></li><li><span class="step-n" aria-hidden="true">3</span><b data-i18n="s3t">We send your code</b><p data-i18n="s3d">Once we confirm your payment, your code arrives within 48 hours or less.</p></li><li><span class="step-n" aria-hidden="true">4</span><b data-i18n="s4t">Redeem it yourself</b><p data-i18n="s4d">Enter the code on the game’s official site or app. We never need your password.</p></li></ol><div class="refunds-head reveal" id="refunds"><span class="eyebrow" data-i18n="refTitle">Refunds and replacements</span></div><div class="policy reveal"><p data-i18n="refIntro">Check the pack, the amount and your Telegram or email before you pay. Once a code has been sent we can’t take it back, because a code that has been seen may already be used.</p><div class="pol-cols"><div class="pol-col yes"><h4 data-i18n="helpTitle">When we refund or replace</h4><ul><li><span data-i18n="h1">You paid but we didn’t deliver your code. We refund you in full.</span></li><li><span data-i18n="h2">You accidentally paid twice for one order. We send the extra payment back.</span></li><li><span data-i18n="h3">The code we sent doesn’t work, or it’s the wrong card. Our codes come from authorized distributors, so this shouldn’t happen, but if it does we look into it and, where the fault is ours, replace it or refund you.</span></li><li><span data-i18n="h4">You chose the wrong pack but tell us before we’ve sent the code. We switch it or refund you.</span></li></ul></div><div class="pol-col no"><h4 data-i18n="noTitle">When we can’t</h4><ul><li><span data-i18n="n1">Someone else used your code, for example you passed it on or a stranger persuaded you to send it. We can’t recover a code once it’s in other hands.</span></li><li><span data-i18n="n2">You expected something different from what the game gives for that code. What happens inside the game is outside our control.</span></li><li><span data-i18n="n3">The details you gave us were wrong and we delivered exactly what you asked for.</span></li><li><span data-i18n="n4">You changed your mind after the code was delivered.</span></li></ul></div></div><p class="pol-note" data-i18n="refNote">If something looks wrong, message us before you do anything else. The sooner we hear, the more we can do.</p></div></section>
   <section class="info" id="help"><div class="faq reveal"><div class="faq-head"><span class="eyebrow" data-i18n="fqEye">FAQ</span><h3 class="faq-h" data-i18n="fqTitle">Questions, answered.</h3><p class="faq-sub"><span data-i18n="fqSub">Still unsure? Message</span> <a href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener">@ethiogiftcards_support</a></p></div><details><summary><span data-i18n="q1">How long does delivery take?</span></summary><p data-i18n="a1">Within 48 hours or less after we confirm your payment.</p></details><details><summary><span data-i18n="q7">Is the code genuine?</span></summary><p data-i18n="a7">Yes. Our codes come from authorized distributors.</p></details><details><summary><span data-i18n="q8">Do your gift cards work worldwide?</span></summary><p data-i18n="a8">Yes. Roblox, League of Legends and Overwatch 2 work globally, including Ethiopia. For Roblox, redeem yours at roblox.com/redeem on the account you want to top up.</p></details><details><summary><span data-i18n="q2">Which payment methods can I use?</span></summary><p data-i18n="a2">Telebirr, CBE and M-Pesa in Ethiopian birr, or Binance Pay in USDT, or a USDT transfer on the BEP20 (BSC) or ERC20 (Ethereum) network.</p></details><details><summary><span data-i18n="q3">How do I pay with USDT?</span></summary><p data-i18n="a3">Open the USDT tab, pick a network, then scan the QR code or copy the address. Send exactly the amount shown, and only USDT on the network you chose, because funds sent on another network can be lost.</p></details><details><summary><span data-i18n="q4">Should I choose Telegram or email?</span></summary><p data-i18n="a4">Telegram is the fastest. Choose email if you’re outside Ethiopia or don’t use Telegram.</p></details><details><summary><span data-i18n="q5">How do I redeem my code?</span></summary><p data-i18n="a5">Open the game’s official website or app, find the redeem or gift card option and enter your code. Your account stays fully in your hands, and we never ask for your password.</p></details><details><summary><span data-i18n="q6">What do you do with my receipt and contact details?</span></summary><p data-i18n="a6">We use your receipt only to check your payment, and your Telegram or email only to send your code.</p></details></div></section>
 <section class="info" id="order-help" aria-labelledby="oh-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="ohEyebrow">Order help</span><h2 id="oh-title" data-i18n="ohTitle">Get help with your order</h2><p class="info-note" data-i18n="ohIntro">Tell us your order ID and what happened. The sooner you message us, the faster we can check it.</p></div></div><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="ohS1t">1. Find your order ID</h3><p data-i18n="ohS1d">It appears after you confirm your order, and under My orders on this device.</p></div><div class="info-card"><h3 data-i18n="ohS2t">2. Message us</h3><p data-i18n="ohS2d">Send your order ID, the game and pack, and a screenshot of the problem on Telegram or email.</p></div><div class="info-card"><h3 data-i18n="ohS3t">3. We check and reply</h3><p data-i18n="ohS3d">We check your payment and order, then tell you the next step.</p></div></div><h3 class="oh-sub" data-i18n="ohIssuesTitle">Common problems</h3><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="i1t">I have not received my code</h3><p data-i18n="i1d">Codes are sent within 48 hours or less after we confirm your payment. If that time has passed, message us with your order ID.</p></div><div class="info-card"><h3 data-i18n="i2t">My code does not work</h3><p data-i18n="i2d">Check that you redeemed it on the official site or app, with the right region and platform. Then send us a screenshot of the error and your order ID.</p></div><div class="info-card"><h3 data-i18n="i3t">I paid but my order is not confirmed</h3><p data-i18n="i3d">Send your receipt, the time you paid and your order ID. We will check the payment against our records.</p></div><div class="info-card"><h3 data-i18n="i4t">I entered the wrong Telegram or email</h3><p data-i18n="i4d">Tell us straight away with your order ID. We can fix it if the code has not been sent yet, but we cannot always change details after it has been sent.</p></div></div><div class="info-btns reveal"><a class="primary mail-btn" href="mailto:ethiogiftcards.et@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-i18n="emailBtn">Send an email</span><span class="mail-addr">ethiogiftcards.et@gmail.com</span></a><a class="ghost" href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener" data-i18n="tgBtn">Message on Telegram</a><button type="button" class="ghost legal-open" data-legal="terms" data-i18n="ohTermsBtn">Read the refund rules</button></div><p class="info-note" data-i18n="ohNote">We will never ask for your game password.</p></section>
-<section class="info" id="about" aria-labelledby="about-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="aboutEyebrow">About us</span><h2 id="about-title" data-i18n="aboutTitle">Who we are</h2></div></div><p class="about-lead reveal" data-i18n="aboutText"></p><div class="info-card reveal" style="margin:0 0 18px"><h3>Who runs it</h3><p>This store is run by Zablon-Mamushet. Payments are received through accounts held by people connected to the store, and the store is responsible for every order.</p></div><div class="info-grid reveal"><div class="info-card reveal"><h3 data-i18n="ab1t"></h3><p data-i18n="ab1d"></p></div><div class="info-card reveal"><h3 data-i18n="ab2t"></h3><p data-i18n="ab2d"></p></div><div class="info-card reveal"><h3 data-i18n="ab3t"></h3><p data-i18n="ab3d"></p></div><div class="info-card reveal"><h3 data-i18n="ab4t"></h3><p data-i18n="ab4d"></p></div><div class="info-card reveal"><h3 data-i18n="ab5t"></h3><p data-i18n="ab5d"></p></div></div></section>
-<section class="info" id="why" aria-labelledby="why-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="whyEyebrow">Why buy here</span><h2 id="why-title" data-i18n="whyTitle">Why buy from us</h2></div></div><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="w1t">Pay your way</h3><p data-i18n="w1d">Pay with Telebirr, CBE, M-Pesa, Binance Pay, USDT or Ethereum.</p></div><div class="info-card"><h3 data-i18n="w3t">Live order tracking</h3><p data-i18n="w3d">Sign in with Google to view all your orders and track live payment and delivery updates in My orders.</p></div><div class="info-card"><h3 data-i18n="w4t">Help when you need it</h3><p data-i18n="w4d">Message us on Telegram or email if anything goes wrong with your order.</p></div><div class="info-card"><h3>Codes from trusted sellers</h3><p>We buy our codes from Amazon and other third-party sellers, and every card on the site is shown with its price before you pay.</p></div>
-<div class="info-card"><h3>Your password stays yours</h3><p>We never ask for your game password. We only need your name, phone number, receipt, Telegram username and email to deliver your code.</p></div>
-<div class="info-card"><h3>Codes delivered within 48 hours</h3><p>After we check your payment and receipt, we send your code by Telegram or email, usually within 48 hours or less.</p></div>
+<section class="info" id="about" aria-labelledby="about-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="aboutEyebrow">About us</span><h2 id="about-title" data-i18n="aboutTitle">Who we are</h2></div></div><p class="about-lead reveal" data-i18n="aboutText"></p><div class="info-card reveal" style="margin:0 0 18px"><h3 data-i18n="whoRunsTitle">Who runs it</h3><p data-i18n="whoRunsText">This store is run by Zablon-Mamushet. Payments are received through accounts held by people connected to the store, and the store is responsible for every order.</p></div><div class="info-grid reveal"><div class="info-card reveal"><h3 data-i18n="ab1t"></h3><p data-i18n="ab1d"></p></div><div class="info-card reveal"><h3 data-i18n="ab2t"></h3><p data-i18n="ab2d"></p></div><div class="info-card reveal"><h3 data-i18n="ab3t"></h3><p data-i18n="ab3d"></p></div><div class="info-card reveal"><h3 data-i18n="ab4t"></h3><p data-i18n="ab4d"></p></div><div class="info-card reveal"><h3 data-i18n="ab5t"></h3><p data-i18n="ab5d"></p></div></div></section>
+<section class="info" id="why" aria-labelledby="why-title"><div class="section-head reveal"><div><span class="eyebrow" data-i18n="whyEyebrow">Why buy here</span><h2 id="why-title" data-i18n="whyTitle">Why buy from us</h2></div></div><div class="info-grid reveal"><div class="info-card"><h3 data-i18n="w1t">Pay your way</h3><p data-i18n="w1d">Pay with Telebirr, CBE, M-Pesa, Binance Pay, USDT or Ethereum.</p></div><div class="info-card"><h3 data-i18n="w3t">Live order tracking</h3><p data-i18n="w3d">Sign in with Google to view all your orders and track live payment and delivery updates in My orders.</p></div><div class="info-card"><h3 data-i18n="w4t">Help when you need it</h3><p data-i18n="w4d">Message us on Telegram or email if anything goes wrong with your order.</p></div><div class="info-card"><h3 data-i18n="w5t">Codes from trusted sellers</h3><p data-i18n="w5d">We buy our codes from Amazon and other third-party sellers, and every card on the site is shown with its price before you pay.</p></div>
+<div class="info-card"><h3 data-i18n="w6t">Your password stays yours</h3><p data-i18n="w6d">We never ask for your game password. We only need your name, phone number, receipt, Telegram username and email to deliver your code.</p></div>
+<div class="info-card"><h3 data-i18n="w7t">Codes delivered within 48 hours</h3><p data-i18n="w7d">After we check your payment and receipt, we send your code by Telegram or email, usually within 48 hours or less.</p></div>
 </div></section>
 <footer class="site-foot" aria-label="Site information"><div class="sf-grid"><div class="sf-brand"><div class="fc-brandrow"><img class="fc-logo-img" src="assets/logo.svg" alt="Ethio Giftcards" decoding="async"><span class="fc-logo">ETHIO <b>GIFT CARDS</b></span></div><p data-i18n="fAbout"></p><a class="sf-more" href="#about" data-i18n="fMore">Read more about us</a></div><div class="sf-col" id="contact"><h3 data-i18n="contact">Contact</h3><a class="sf-mail" href="mailto:ethiogiftcards.et@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>ethiogiftcards.et@gmail.com</span></a><a class="sf-tg" href="https://t.me/ethiogiftcards_official" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.1 0 1.4l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.6 3.4c.6.4 1.3.1 1.5-.6L23 4.8c.2-.9-.6-1.5-1.5-1.3z"/></svg><span data-i18n="tgChanFull">Channel: @ethiogiftcards_official</span></a><a class="sf-tg" href="https://t.me/ethiogiftcards_support" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.1 0 1.4l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.6 3.4c.6.4 1.3.1 1.5-.6L23 4.8c.2-.9-.6-1.5-1.5-1.3z"/></svg><span data-i18n="tgSupFull">Support: @ethiogiftcards_support</span></a></div><div class="sf-col sf-explore"><h3 data-i18n="fExplore">Explore</h3><a href="#about" data-i18n="aboutEyebrow">About us</a><a href="#why" data-i18n="whyEyebrow">Why buy here</a><a href="#help" data-i18n="fqEye">FAQ</a><a href="#cards" data-i18n="giftCards">Gift cards</a><a href="#how" data-i18n="how">How it works</a></div><div class="sf-col"><h3 data-i18n="fLegal">Help and legal</h3><a href="#order-help" data-i18n="orderHelp">Order help</a><button type="button" class="track-open" data-i18n="trackOrder">My orders</button><button type="button" class="legal-open" data-legal="privacy" data-i18n="privacyLink">Privacy policy</button><button type="button" class="legal-open" data-legal="terms" data-i18n="termsLink">Terms &amp; conditions</button><a href="#refunds" data-i18n="refTitle">Refunds and replacements</a></div></div><div class="foot-pay"><span class="pay-label" data-i18n="weAccept">We accept</span><ul class="pay-logos"><li><img src="assets/pay-telebirr.webp" alt="Telebirr" loading="lazy" decoding="async"></li><li><img src="assets/pay-cbe.webp" alt="Commercial Bank of Ethiopia" loading="lazy" decoding="async"></li><li><img src="assets/pay-mpesa.webp" alt="M-Pesa" loading="lazy" decoding="async"></li><li><img src="assets/pay-binance.webp" alt="Binance Pay" loading="lazy" decoding="async"></li><li><img src="assets/pay-usdt.webp" alt="USDT" loading="lazy" decoding="async"></li><li><img src="assets/pay-eth.webp" alt="Ethereum" loading="lazy" decoding="async"></li></ul></div><div class="sf-games"><h3 data-i18n="fGames">Our gift cards</h3><div class="sf-game-links"><a href="#cards" data-i18n="fRoblox">Roblox</a><a href="#cards" data-i18n="fLol">League of Legends</a><a href="#cards" data-i18n="fSot">Sea of Thieves</a><a href="#cards" data-i18n="fOw">Overwatch 2</a></div></div><div class="sf-bottom"><p class="sitecopy" data-i18n="copyright">© 2026 Ethio Giftcards. All rights reserved.</p></div></footer>
 </main>
@@ -1277,15 +1869,15 @@ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMed
 const langBtn=$(".language"),themeBtn=$(".theme"),themeLabel=$(".theme-label"),input=$(".search input"),empty=$(".empty"),h1=$("h1"),ink=$(".nav-ink");
 const products=$$(".product"),header=$(".site-header"),bar=$(".progress i"),links=$$("nav.main a");
 const copy={
-en:{quantity:"Quantity",privacyLink:"Privacy policy",myAccount:"My account",hiPrefix:"Hi, ",logOut:"Log out",refreshOrders:"Refresh",kpiOrders:"Orders",kpiProgress:"In progress",kpiSpend:"Completed spend",favTitle:"Favourites",favEmpty:"No favourites yet. Tap the heart on any gift card to save it here.",favAdd:"Save to favourites",favRemove:"Remove from favourites",orderNow:"Order now",liveBadge:"Live",browseCatalog:"Browse the catalog",noOrdersDesc:"Orders you place while logged in will appear here with live status.",filterAll:"All",filterActive:"In progress",filterDelivered:"Delivered",filterIssues:"Issues",needHelpOrder:"Need help with this order?",termsLink:"Terms & conditions",andWord:"and",consentText:"We use your Google name and email to take orders and your receipt to check payments. By continuing you agree to our",consentEnd:"and",consentOk:"I agree",legalBack:"Back",langSwitch:"አማ",langSwitchAria:"Switch language to Amharic",joinChannel:"Join Channel",directSupport:"Direct Support",fcTag:"Digital gift cards, delivered by Telegram or email.",weAccept:"We accept",fcTelegram:"Telegram",fcChannel:"Channel",fcSupport:"Support",ohEyebrow:"Order help",ohTitle:"Get help with your order",ohIntro:"Tell us your order ID and what happened. The sooner you message us, the faster we can check it.",ohS1t:"1. Find your order ID",ohS1d:"It appears after you confirm your order, and under My orders on this device.",ohS2t:"2. Message us",ohS2d:"Send your order ID, the game and pack, and a screenshot of the problem on Telegram or email.",ohS3t:"3. We check and reply",ohS3d:"We check your payment and order, then tell you the next step.",ohIssuesTitle:"Common problems",i1t:"I have not received my code",i1d:"Codes are sent within 48 hours or less after we confirm your payment. If that time has passed, message us with your order ID.",i2t:"My code does not work",i2d:"Check that you redeemed it on the official site or app, with the right region and platform. Then send us a screenshot of the error and your order ID.",i3t:"I paid but my order is not confirmed",i3d:"Send your receipt, the time you paid and your order ID. We will check the payment against our records.",i4t:"I entered the wrong Telegram or email",i4d:"Tell us straight away with your order ID. We can fix it if the code has not been sent yet, but we cannot always change details after it has been sent.",ohTermsBtn:"Terms and conditions",ohNote:"We will never ask for your game password.",aboutEyebrow:"About us",aboutTitle:"Who we are",aboutText:"Ethio Giftcards is an independent seller based in Ethiopia. We sell digital gift cards for Roblox, League of Legends, Sea of Thieves and Overwatch 2, and send your code by Telegram or email. We are not affiliated with the game companies whose cards we sell.",tgChanFull:"Channel: @ethiogiftcards_official",tgSupFull:"Support: @ethiogiftcards_support",fqEye:"FAQ",fqTitle:"Questions, answered.",fqSub:"Still unsure? Message",fq1q:"How do I purchase products?",fq2q:"What payment methods do you accept?",fq3q:"Do you offer refunds?",fq4q:"How long does it take to receive my code?",fq5q:"Are your digital products legitimate?",fq6q:"How do I contact customer support?",fq7q:"What if I encounter issues with my account?",fq8q:"Do you deliver to Addis Ababa and other cities?",fq1a:"Choose your game and pack, pay with Telebirr, CBE, M-Pesa, Binance Pay or USDT, upload your receipt, tell us where to send your code (Telegram or email), then tap Confirm order.",fq2a:"Telebirr, CBE and M-Pesa in Ethiopian birr, Binance Pay, and USDT on the BEP20 (BSC) or ERC20 (Ethereum) network.",fq3a:"Yes, in the cases listed in our refund rules. If you paid and we did not deliver, you get a full refund. A code that has already been sent can only be refunded if it is faulty.",fq4a:"Within 48 hours or less after we confirm your payment.",fq5a:"Our codes come from authorized distributors, and we check every order before we send it. We are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",fq6a:"Message @ethiogiftcards_support on Telegram, or email ethiogiftcards.et@gmail.com. Include your order ID.",fq7a:"Message us with your order ID and a screenshot of the problem. We check your order and reply with the next step. We never ask for your game password.",fq8a:"Our products are digital, so nothing is shipped. Your code is sent to your Telegram or email wherever you are. Roblox, League of Legends and Overwatch 2 cards work globally, including Ethiopia.",refRules:"Refund rules",ab1t:"What we sell",ab1d:"Gift cards for Roblox, League of Legends, Sea of Thieves and Overwatch 2, in packs from small to large. Roblox, League of Legends and Overwatch 2 cards work worldwide, including Ethiopia.",ab2t:"How we deliver",ab2d:"After we check your payment and receipt, we send your code by Telegram or email within 48 hours or less. Tell us where to send it when you order.",ab3t:"How you pay",ab3d:"Telebirr, CBE and M-Pesa in birr, or Binance Pay and USDT. Every payment is checked against our records before we send anything.",ab4t:"Our promise",ab4d:"We never ask for your game password. Refunds and replacements follow our refund rules, and we answer questions on Telegram and email.",ab5t:"Who we are",ab5d:"An independent seller based in Ethiopia. We are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",fAbout:"Digital gift cards for gamers in Ethiopia and worldwide. Pay in birr or USDT, and get your code on Telegram or email.",fMore:"Read more about us",fGames:"Our gift cards",fExplore:"Explore",fLegal:"Help and legal",fRights:"Brand names belong to their respective owners. Ethio Giftcards is an independent reseller.",fRoblox:"Roblox",fLol:"League of Legends",fSot:"Sea of Thieves",fOw:"Overwatch 2",whyEyebrow:"Why buy here",whyTitle:"Why buy from us",w1t:"Pay your way",w1d:"Pay with Telebirr, CBE, M-Pesa, Binance Pay, USDT or Ethereum.",w3t:"Live order tracking",w3d:"Sign in with Google to view all your orders and track live payment and delivery updates in My orders.",w4t:"Help when you need it",w4d:"Message us on Telegram or email if anything goes wrong with your order.",contactEyebrow:"Contact",contactTitle:"We are here to help",contactEmailLbl:"Email",contactTgLbl:"Telegram",emailBtn:"Send an email",tgBtn:"Message on Telegram",contactText:"Questions about an order or a card? Message us and we will reply as soon as we can.",gateTitle:"Before you continue",termsGateText:"Please read our Terms & conditions and Privacy policy, then tick the box to continue.",gateCheck:"I have read and agree to the Terms & conditions and Privacy policy",gateOk:"Continue",gateNote:"We are an independent seller and are not affiliated with the game brands we sell.",unlockHint:"Tick the agreement box at the top of the page to unlock this button.",copyright:"© 2026 Ethio Giftcards. All rights reserved. We are an independent seller and are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",privacyTitle:"Privacy policy",termsTitle:"Terms & conditions",legalUpdated:"Last updated: December 2026",signIn:"Sign in",signOut:"Sign out",authTitle:"Sign in with Google",authText:"Sign in or create your account with Google. One tap, and we never see your password.",gateText:"Sign in with Google to place an order.",inappNote:"If the Google button doesn’t appear, open this page in Chrome or Safari.",needSignIn:"Please sign in with Google first.",noOrders:"You haven’t placed any orders yet.",gSetup:"Google sign-in isn’t set up yet.",globalAll:"Global gift cards — works worldwide",q7:"Is the code genuine?",a7:"Yes. Our codes come from authorized distributors.",q8:"Do your gift cards work worldwide?",a8:"Yes. Roblox, League of Legends and Overwatch 2 work globally, including Ethiopia. For Roblox, redeem yours at roblox.com/redeem on the account you want to top up.",tagGlobal:"Global card",tagLocal:"Ethiopia & worldwide",backAll:"All gift cards",fromLbl:"From",inclTitle:"What’s included",gameFaqTitle:"Common questions",howTitle:"Your code in four simple steps",s1t:"Pick and pay",s1d:"Choose your game and pack, then send the exact amount with Telebirr, CBE, M-Pesa, Binance Pay or USDT.",s2t:"Send your receipt",s2d:"Upload your payment receipt and tell us where to deliver: Telegram or email.",s3t:"We send your code",s3d:"Once we confirm your payment, your code arrives within 48 hours or less.",s4t:"Redeem it yourself",s4d:"Enter the code on the game’s official site or app. We never need your password.",refTitle:"Refunds and replacements",refIntro:"Check the pack, the amount and your Telegram or email before you pay. Once a code has been sent we can’t take it back, because a code that has been seen may already be used.",helpTitle:"When we refund or replace",h1:"You paid but we didn’t deliver your code. We refund you in full.",h2:"You accidentally paid twice for one order. We send the extra payment back.",h3:"The code we sent doesn’t work, or it’s the wrong card. Our codes come from authorized distributors, so this shouldn’t happen, but if it does we look into it and, where the fault is ours, replace it or refund you.",h4:"You chose the wrong pack but tell us before we’ve sent the code. We switch it or refund you.",noTitle:"When we can’t",n1:"Someone else used your code, for example you passed it on or a stranger persuaded you to send it. We can’t recover a code once it’s in other hands.",n2:"You expected something different from what the game gives for that code. What happens inside the game is outside our control.",n3:"The details you gave us were wrong and we delivered exactly what you asked for.",n4:"You changed your mind after the code was delivered.",refNote:"If something looks wrong, message us before you do anything else. The sooner we hear, the more we can do.",faqTitle:"FAQ",q1:"How long does delivery take?",a1:"Within 48 hours or less after we confirm your payment.",q2:"Which payment methods can I use?",a2:"Telebirr, CBE and M-Pesa in Ethiopian birr, or Binance Pay in USDT, or a USDT transfer on the BEP20 (BSC) or ERC20 (Ethereum) network.",q3:"How do I pay with USDT?",a3:"Open the USDT tab, pick a network, then scan the QR code or copy the address. Send exactly the amount shown, and only USDT on the network you chose, because funds sent on another network can be lost.",q4:"Should I choose Telegram or email?",a4:"Telegram is the fastest. Choose email if you’re outside Ethiopia or don’t use Telegram.",q5:"How do I redeem my code?",a5:"Open the game’s official website or app, find the redeem or gift card option and enter your code. Your account stays fully in your hands, and we never ask for your password.",q6:"What do you do with my receipt and contact details?",a6:"We use your receipt only to check your payment, and your Telegram or email only to send your code.",receiptTitle:"Add your payment receipt",uploadReceipt:"Upload receipt file",uploadHint:"Photo or PDF · max 10MB",receiptType:"Please choose a photo or a PDF.",receiptSize:"That file is over 10MB. Please choose a smaller one.",removeFile:"Remove file",deliverTo:"Send my code to",deliverHint:"Choose how you want to receive your code. Telegram is fastest; email works anywhere in the world.",viaTg:"Telegram",viaEmail:"Email",tgLabel:"Telegram username",emailLabel:"Email",tgErr:"Enter a valid Telegram username (5–32 letters, numbers or _).",emailErr:"Enter a valid email address.",txTelebirr:"Telebirr transaction number",txCbe:"CBE transaction reference",txMpesa:"M-Pesa transaction number",txReq:"Enter your payment transaction number.",txErr:"Enter a valid transaction number (5–40 letters or numbers).",trTx:"Transaction ID",amount:"Amount to pay",trackChecking:"Checking your order…",network:"Network",usdtAddr:"USDT address",binanceId:"Binance ID",binanceNote:"In the Binance app, scan the QR code or open Pay, then Send, and enter the Binance ID. Send exactly the USDT amount shown.",usdtNote:"Send only USDT, and only on the selected network. Funds sent on another network may be lost.",copy:"Copy",copied:"Copied",accountName:"Account name",telebirrNo:"Telebirr number",mpesaNo:"M-Pesa number",cbeNo:"CBE account number",prices:"Prices",close:"Close",etb:"ETB",home:"Home",giftCards:"Gift cards",how:"How it works",help:"FAQ",darkMode:"Dark mode",lightMode:"Light mode",eyebrow:"Gifts for game time",heroTitle:"Welcome to ETHIO Giftcards Store.",heroCopy:"Shop gift cards for Roblox, League of Legends, Sea of Thieves, and Overwatch 2.",browse:"Browse gift cards",showcaseTitle:"A little something for their next level.",showcaseCopy:"Pick a game. Find the right card.",ticket:"Game card",payWith:"Pay with",delivery:"Delivery within 48 hours or less",payAria:"Telebirr, Commercial Bank of Ethiopia, M-Pesa, Binance Pay, USDT and Ethereum",catalog:"Browse the catalog",catalogTitle:"Find a card by game",search:"Search gift cards",productType:"Game card",explore:"Explore card",empty:"No matching cards. Try another search.",footer:"Ethio Giftcards · Digital gift cards",contact:"Contact",orderHelp:"Order help",brandHome:"Ethio Giftcards home",mainNav:"Main navigation",footerNav:"Footer navigation",accountHelp:"Account and help",trackOrder:"My orders",confirmOrder:"Confirm order",confirmHint:"Confirm after you have paid and added your receipt.",receiptMissing:"Please add your payment receipt first.",tgReq:"Enter your Telegram username.",emReq:"Enter your email.",orderFail:"We couldn’t send your order. Check your connection and try again.",orderOkTitle:"Order received",orderOkText:"We’ll check your payment and send your code within 48 hours or less.",orderIdLbl:"Order ID",saveId:"You can follow this order any time in My orders.",sendTg:"Send details on Telegram",trackTitle:"My orders",trackHint:"Sign in with Google to see your orders and their status.",trackBtn:"Track",trackNone:"No order found with this ID. Check it and try again.",trackMine:"Your orders",st1:"Order received",st2:"Payment confirmed",st3:"Code delivered",nRec:"We have your order and receipt. We’re checking your payment.",nConf:"Your payment is confirmed. Your code is being prepared.",nDeliv:"Your code has been delivered. Check your Telegram or email.",stIssue:"There’s a problem with this order. Please contact us.",trGame:"Gift card",trAmount:"Amount",trPaid:"Paid with",trSent:"Code sent to",trPlaced:"Placed",phoneLabel:"Phone number",phoneNote:"Only used to reach you if there is a problem with your order.",phoneErr:"Enter a valid phone number, e.g. +251 912 345 678.",phoneReq:"Enter your phone number.",trPhone:"Phone"},
-am:{quantity:"ብዛት",privacyLink:"የግላዊነት ፖሊሲ",myAccount:"የእኔ መለያ",hiPrefix:"ሰላም፣ ",logOut:"ውጣ",refreshOrders:"አድስ",kpiOrders:"ትዕዛዞች",kpiProgress:"በሂደት ላይ",kpiSpend:"የተጠናቀቀ ወጪ",favTitle:"ተወዳጆች",favEmpty:"እስካሁን ምንም ተወዳጅ የለም። እዚህ ለማስቀመጥ በማንኛውም ካርድ ላይ ያለውን ልብ ይንኩ።",favAdd:"ወደ ተወዳጆች አስቀምጥ",favRemove:"ከተወዳጆች አስወግድ",orderNow:"አሁን እዘዝ",liveBadge:"ቀጥታ",browseCatalog:"ካታሎጉን ይመልከቱ",noOrdersDesc:"ገብተው የሚያስገቧቸው ትዕዛዞች እዚህ በቀጥታ ሁኔታ ይታያሉ።",filterAll:"ሁሉም",filterActive:"በሂደት ላይ",filterDelivered:"የደረሱ",filterIssues:"ችግር ያለባቸው",needHelpOrder:"ስለዚህ ትዕዛዝ እገዛ ይፈልጋሉ?",termsLink:"ውሎች እና ሁኔታዎች",andWord:"እና",consentText:"ትዕዛዞችን ለመቀበል የGoogle ስምዎን እና ኢሜይልዎን፣ ክፍያን ለማረጋገጥ ደረሰኝዎን እንጠቀማለን። በመቀጠልዎ የሚከተሉትን ተስማምተዋል፦",consentEnd:"እና",consentOk:"እስማማለሁ",legalBack:"ተመለስ",langSwitch:"EN",langSwitchAria:"ቋንቋን ወደ እንግሊዝኛ ይቀይሩ",joinChannel:"ቻናላችንን ይቀላቀሉ",directSupport:"በቀጥታ ያነጋግሩን",fcTag:"ዲጂታል የስጦታ ካርዶች፣ በቴሌግራም ወይም በኢሜይል ይደርሳሉ።",weAccept:"የምንቀበለው",fcTelegram:"ቴሌግራም",fcChannel:"ቻናል",fcSupport:"ድጋፍ",ohEyebrow:"የትዕዛዝ እገዛ",ohTitle:"ስለ ትዕዛዝዎ እገዛ ያግኙ",ohIntro:"የትዕዛዝ ቁጥርዎን እና ምን እንደተፈጠረ ይንገሩን። ቶሎ ባነጋገሩን ቁጥር በፍጥነት እንመረምራለን።",ohS1t:"1. የትዕዛዝ ቁጥርዎን ያግኙ",ohS1d:"ትዕዛዙን ካረጋገጡ በኋላ ይታያል፤ በዚህ መሣሪያ ላይ ባሉ «ትዕዛዞቼ» ውስጥም ይገኛል።",ohS2t:"2. ያነጋግሩን",ohS2d:"የትዕዛዝ ቁጥርዎን፣ የጨዋታውን እና የፓኬጁን ስም እና የችግሩን ስክሪንሾት በቴሌግራም ወይም በኢሜይል ይላኩ።",ohS3t:"3. እናረጋግጥና እንመልሳለን",ohS3d:"ክፍያዎን እና ትዕዛዝዎን እናረጋግጣለን፤ ከዚያም የሚቀጥለውን እርምጃ እንነግርዎታለን።",ohIssuesTitle:"የተለመዱ ችግሮች",i1t:"ኮዱ አልደረሰኝም",i1d:"ክፍያዎን ካረጋገጥን በኋላ ኮዶች በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ይላካሉ። ጊዜው ካለፈ የትዕዛዝ ቁጥርዎን ይዘው ያነጋግሩን።",i2t:"ኮዴ አይሰራም",i2d:"ኮዱን በጨዋታው ይፋዊ ድረ-ገጽ ወይም መተግበሪያ ላይ፣ ትክክለኛ ክልል እና ፕላትፎርም ላይ መጠቀምዎን ያረጋግጡ። ከዚያ የስህተቱን ስክሪንሾት እና የትዕዛዝ ቁጥርዎን ይላኩ።",i3t:"ከፍዬ ትዕዛዙ አልተረጋገጠም",i3d:"ደረሰኝዎን፣ የከፈሉበትን ጊዜ እና የትዕዛዝ ቁጥርዎን ይላኩ። ክፍያውን ከመዝገባችን ጋር እናረጋግጣለን።",i4t:"የተሳሳተ ቴሌግራም ወይም ኢሜይል አስገብቻለሁ",i4d:"በትዕዛዝ ቁጥርዎ ወዲያውኑ ይንገሩን። ኮዱ ከመላኩ በፊት ከሆነ ለማስተካከል እንሞክራለን፤ ኮዱ ከተላከ በኋላ ሁልጊዜ ማስተካከል አንችልም።",ohTermsBtn:"ውሎች እና ሁኔታዎች",ohNote:"ለጨዋታ የይለፍ ቃልዎ ፈጽሞ አንጠይቅም።",aboutEyebrow:"ስለ እኛ",aboutTitle:"እኛ ማን ነን",aboutText:"Ethio Giftcards በኢትዮጵያ የሚገኝ ገለልተኛ ሻጭ ነው። ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 ዲጂታል የስጦታ ካርዶችን እንሸጣለን፤ ኮዱን በቴሌግራም ወይም በኢሜይል እንልካለን። ካርዶቹን ከምንሸጣቸው የጨዋታ ኩባንያዎች ጋር ግንኙነት የለንም።",tgChanFull:"ቻናል፦ @ethiogiftcards_official",tgSupFull:"ድጋፍ፦ @ethiogiftcards_support",fqEye:"ተደጋጋሚ ጥያቄዎች",fqTitle:"ጥያቄዎች፣ መልስ አግኝተዋል።",fqSub:"አሁንም እርግጠኛ ካልሆኑ ይላኩ",fq1q:"ምርቶችን እንዴት እገዛለሁ?",fq2q:"የትኞቹን የክፍያ መንገዶች ትቀበላላችሁ?",fq3q:"ተመላሽ ገንዘብ ትሰጣላችሁ?",fq4q:"ኮዴን ለመቀበል ስንት ጊዜ ይወስዳል?",fq5q:"ዲጂታል ምርቶቻችሁ ህጋዊ ናቸው?",fq6q:"የደንበኞች ድጋፍን እንዴት አገኛለሁ?",fq7q:"በአካውንቴ ላይ ችግር ቢያጋጥመኝስ?",fq8q:"ወደ አዲስ አበባ እና ሌሎች ከተሞች ታደርሳላችሁ?",fq1a:"ጨዋታዎን እና ጥቅልዎን ይምረጡ፣ በቴሌብር፣ በCBE፣ በኤም-ፔሳ፣ በBinance Pay ወይም በUSDT ይክፈሉ፣ ደረሰኝዎን ይጫኑ፣ ኮዱ የሚላክበትን ቴሌግራም ወይም ኢሜይል ይንገሩን፣ ከዚያ ትዕዛዝ አረጋግጥ የሚለውን ይጫኑ።",fq2a:"በቴሌብር፣ በCBE እና በኤም-ፔሳ በብር፣ በBinance Pay፣ እና በUSDT በBEP20 (BSC) ወይም ERC20 (Ethereum) አውታረ መረብ።",fq3a:"አዎ፣ በተመላሽ ህጎቻችን በተዘረዘሩት ጉዳዮች። ከፍለው ያልደረሰዎ ከሆነ ሙሉ ገንዘብዎ ይመለሳል። የተላከ ኮድ ካልተበላሸ በቀር ተመላሽ አይደረግም።",fq4a:"ክፍያዎን ካረጋገጥን በኋላ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ።",fq5a:"ኮዶቻችን ከየተፈቀደላቸው አከፋፋዮች ይመጣሉ፤ እያንዳንዱን ትዕዛዝ ከመላኩ በፊት እናረጋግጣለን። ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",fq6a:"በቴሌግራም @ethiogiftcards_support ያነጋግሩን ወይም ethiogiftcards.et@gmail.com ኢሜይል ይላኩ። የትዕዛዝ ቁጥርዎን ያካትቱ።",fq7a:"የትዕዛዝ ቁጥርዎን እና የችግሩን ስክሪንሾት ይላኩልን። ትዕዛዙን አጣርተን የሚቀጥለውን ደረጃ እንነግርዎታለን። የጨዋታ የይለፍ ቃልዎን ፈጽሞ አንጠይቅም።",fq8a:"ምርቶቻችን ዲጂታል ስለሆኑ የሚላክ ነገር የለም። ኮድዎ በቴሌግራም ወይም ኢሜይል ወደ ያሉበት ይደርሳል። ሁሉም ካርዶቻችን በኢትዮጵያ እና በመላው ዓለም ይሰራሉ።",refRules:"የተመላሽ ህጎች",ab1t:"የምንሸጠው",ab1d:"ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 የስጦታ ካርዶችን በተለያዩ ጥቅሎች እናቀርባለን። ሁሉም ካርዶቻችን በኢትዮጵያ እና በመላው ዓለም ይሰራሉ።",ab2t:"ኮዱን እንዴት እንልካለን",ab2d:"ክፍያዎን እና ደረሰኙን ካረጋገጥን በኋላ ኮዱን በቴሌግራም ወይም በኢሜይል በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ እንልካለን። ትዕዛዝ ሲያስገቡ ኮዱ የሚላክበትን ቦታ ይንገሩን።",ab3t:"እንዴት ይከፍላሉ",ab3d:"በቴሌብር፣ በሲቢኢ እና በኤም-ፔሳ በብር፤ ወይም በBinance Pay እና USDT ይከፍላሉ። ማንኛውም ክፍያ ከመላኩ በፊት ከመዝገባችን ጋር ይረጋገጣል።",ab4t:"ቃላችን",ab4d:"የጨዋታ የይለፍ ቃልዎን ፈጽሞ አንጠይቅም። ተመላሽ እና ምትክ የሚሆነው በተመላሽ ህጎቻችን መሰረት ነው፤ ጥያቄዎችዎን በቴሌግራም እና በኢሜይል እንመልሳለን።",ab5t:"ማን ነን",ab5d:"በኢትዮጵያ የሚገኝ ገለልተኛ ሻጭ ነን። ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",fAbout:"ለኢትዮጵያ ተጫዋቾች ዲጂታል የስጦታ ካርዶች። በብር ወይም በUSDT ይክፈሉ፤ ኮዱን በቴሌግራም ወይም በኢሜይል ያገኛሉ።",fMore:"ስለ እኛ ተጨማሪ ያንብቡ",fGames:"የስጦታ ካርዶቻችን",fExplore:"ያስሱ",fLegal:"እገዛ እና ህጎች",fRights:"የምርት ስሞች የየባለቤቶቻቸው ናቸው። Ethio Giftcards ገለልተኛ ሻጭ ነው።",fRoblox:"Roblox",fLol:"League of Legends",fSot:"Sea of Thieves",fOw:"Overwatch 2",whyEyebrow:"ለምን እዚህ ይግዙ",whyTitle:"ከእኛ ለመግዛት የሚያበቁ ምክንያቶች",w1t:"በሚመችዎ መንገድ ይክፈሉ",w1d:"በTelebirr፣ CBE፣ M-Pesa፣ Binance Pay፣ USDT ወይም Ethereum ይክፈሉ።",w3t:"ቀጥታ የትዕዛዝ ክትትል",w3d:"በGoogle በመግባት ሁሉንም ትዕዛዞችዎን እና የክፍያና የማድረስ ሁኔታቸውን በቀጥታ በ«ትዕዛዞቼ» ይከታተሉ።",w4t:"ሲፈልጉ እንረዳዎታለን",w4d:"ትዕዛዝዎ ላይ ችግር ከተፈጠረ በቴሌግራም ወይም በኢሜይል ያነጋግሩን።",contactEyebrow:"ያግኙን",contactTitle:"ለመርዳት ዝግጁ ነን",contactEmailLbl:"ኢሜይል",contactTgLbl:"ቴሌግራም",emailBtn:"ኢሜይል ላክ",tgBtn:"በቴሌግራም ያነጋግሩ",contactText:"ስለ ትዕዛዝዎ ወይም ስለ ካርድ ጥያቄ አለዎት? ያነጋግሩን፤ በተቻለ ፍጥነት እንመልሳለን።",gateTitle:"ከመቀጠልዎ በፊት",termsGateText:"እባክዎ የውሎች እና ሁኔታዎችን እና የግላዊነት ፖሊሲን ያንብቡ፣ ከዚያም ለመቀጠል ሳጥኑን ይምረጡ።",gateCheck:"የውሎች እና ሁኔታዎችን እና የግላዊነት ፖሊሲን አንብቤ ተስማምቻለሁ",gateOk:"ቀጥል",gateNote:"ገለልተኛ ሻጭ ነን፤ ከምንሸጣቸው የጨዋታ ብራንዶች ጋር ግንኙነት የለንም።",unlockHint:"ይህን ቁልፍ ለመክፈት በገጹ ላይ ያለውን የውሎች ሳጥን ይምረጡ።",copyright:"© 2026 Ethio Giftcards። መብቱ በህግ የተጠበቀ ነው። ገለልተኛ ሻጭ ነን፤ ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",privacyTitle:"የግላዊነት ፖሊሲ",termsTitle:"ውሎች እና ሁኔታዎች",legalUpdated:"መጨረሻ የተዘመነው፦ ታኅሣሥ 2026",signIn:"ግባ",signOut:"ውጣ",authTitle:"በGoogle ይግቡ",authText:"በGoogle አካውንትዎ ይግቡ ወይም አዲስ አካውንት ይክፈቱ። አንድ ንክኪ ብቻ ነው፤ የይለፍ ቃልዎን በፍጹም አናይም።",gateText:"ትዕዛዝ ለመስጠት በGoogle ይግቡ።",inappNote:"የGoogle አዝራሩ ካልታየ ይህን ገጽ በChrome ወይም Safari ይክፈቱ።",needSignIn:"እባክዎ መጀመሪያ በGoogle ይግቡ።",noOrders:"እስካሁን ምንም ትዕዛዝ አላስገቡም።",gSetup:"የGoogle መግቢያ ገና አልተዘጋጀም።",globalAll:"ግሎባል የስጦታ ካርዶች — በመላው ዓለም ይሠራሉ",q7:"ኮዱ ትክክለኛ ነው?",a7:"አዎ። ኮዶቻችን የሚመጡት ከየተፈቀደላቸው አከፋፋዮች ነው።",q8:"ካርዶቻችሁ በመላው ዓለም ይሠራሉ?",a8:"አዎ። Roblox፣ League of Legends እና Overwatch 2 በዓለም ዙሪያ፣ ኢትዮጵያን ጨምሮ ይሠራሉ። ለRoblox ካርድ ማሻሻል በሚፈልጉት አካውንት roblox.com/redeem ላይ ይጠቀሙት።",tagGlobal:"ግሎባል ካርድ",tagLocal:"ኢትዮጵያ እና ዓለም አቀፍ",backAll:"ሁሉም የስጦታ ካርዶች",fromLbl:"መነሻ ዋጋ",inclTitle:"ምን ያካትታል",gameFaqTitle:"የተለመዱ ጥያቄዎች",howTitle:"ኮድዎን በአራት ቀላል ደረጃዎች ያግኙ",s1t:"ይምረጡ እና ይክፈሉ",s1d:"ጨዋታዎን እና ጥቅሉን ይምረጡ፣ ከዚያ ትክክለኛውን መጠን በቴሌብር፣ በCBE፣ በኤም-ፔሳ፣ በBinance Pay ወይም በUSDT ይላኩ።",s2t:"ደረሰኝዎን ይላኩ",s2d:"የክፍያ ደረሰኝዎን ይጫኑ እና ኮዱ የሚላክበትን ይምረጡ፦ ቴሌግራም ወይም ኢሜይል።",s3t:"ኮድዎን እንልካለን",s3d:"ክፍያዎን ካረጋገጥን በኋላ ኮድዎ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ ይደርስዎታል።",s4t:"እራስዎ ይጠቀሙት",s4d:"ኮዱን በጨዋታው ኦፊሴላዊ ድረ-ገጽ ወይም መተግበሪያ ላይ ያስገቡ። የይለፍ ቃልዎን በፍጹም አንጠይቅም።",refTitle:"ተመላሽ ገንዘብ እና ምትክ",refIntro:"ከመክፈልዎ በፊት ጥቅሉን፣ መጠኑን እና የቴሌግራም ወይም የኢሜይል አድራሻዎን ያረጋግጡ። ኮድ አንዴ ከተላከ መመለስ አንችልም፤ ምክንያቱም የታየ ኮድ ቀደም ብሎ ጥቅም ላይ ውሎ ሊሆን ይችላል።",helpTitle:"ገንዘብ የምንመልስበት ወይም የምንተካበት",h1:"ከፍለዋል ነገር ግን ኮዱን አልላክንም። ሙሉ ገንዘብዎን እንመልሳለን።",h2:"ለአንድ ትዕዛዝ በስህተት ሁለት ጊዜ ከፍለዋል። ተጨማሪውን ክፍያ እንመልሳለን።",h3:"የላክንልዎት ኮድ አይሰራም ወይም የተሳሳተ ካርድ ነው። ኮዶቻችን ከየተፈቀደላቸው አከፋፋዮች የሚመጡ ስለሆነ ይህ መሆን የለበትም፤ ከሆነ ግን እንመረምራለን፤ ስህተቱ የእኛ ከሆነ እንተካለን ወይም ገንዘብዎን እንመልሳለን።",h4:"የተሳሳተ ጥቅል መርጠዋል እና ኮዱን ከመላካችን በፊት ነግረውናል። እንቀይርልዎታለን ወይም ገንዘብዎን እንመልሳለን።",noTitle:"የማንችልበት",n1:"ኮዱን ሌላ ሰው ተጠቅሞበታል፤ ለምሳሌ አሳልፈው ሰጥተውታል ወይም ባዕድ ሰው አሳምኖ እንዲልኩለት አድርጓል። ኮድ በሌላ ሰው እጅ ከገባ መመለስ አንችልም።",n2:"ኮዱ ከሰጠው ነገር የተለየ ይጠብቁ ነበር። በጨዋታው ውስጥ የሚሆነው ነገር በእኛ ቁጥጥር ስር አይደለም።",n3:"የሰጡን መረጃ የተሳሳተ ነበር፤ እኛም የጠየቁንን በትክክል ልከናል።",n4:"ኮዱ ከተላከ በኋላ ሃሳብዎን ቀይረዋል።",refNote:"የሆነ ነገር ትክክል ካልመሰለዎት ሌላ ምንም ከማድረግዎ በፊት መልዕክት ይላኩልን። ቶሎ ባወቅን መጠን የበለጠ መርዳት እንችላለን።",faqTitle:"ተደጋጋሚ ጥያቄዎች",q1:"ማድረስ ምን ያህል ጊዜ ይወስዳል?",a1:"ክፍያዎን ካረጋገጥን በኋላ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ።",q2:"የትኞቹን የክፍያ መንገዶች መጠቀም እችላለሁ?",a2:"ቴሌብር፣ CBE እና ኤም-ፔሳ በብር፣ ወይም Binance Pay በUSDT፣ ወይም USDT በBEP20 (BSC) ወይም ERC20 (Ethereum) ኔትወርክ።",q3:"በUSDT እንዴት እከፍላለሁ?",a3:"የUSDT ትርን ይክፈቱ፣ ኔትወርክ ይምረጡ፣ ከዚያ QR ኮዱን ስካን ያድርጉ ወይም አድራሻውን ይቅዱ። የሚታየውን መጠን በትክክል ይላኩ፤ እንዲሁም በመረጡት ኔትወርክ USDT ብቻ ይላኩ፤ በሌላ ኔትወርክ የተላከ ገንዘብ ሊጠፋ ይችላል።",q4:"ቴሌግራም ወይስ ኢሜይል ልምረጥ?",a4:"ቴሌግራም ፈጣኑ ነው። ከኢትዮጵያ ውጭ ከሆኑ ወይም ቴሌግራም የማይጠቀሙ ከሆነ ኢሜይል ይምረጡ።",q5:"ኮዴን እንዴት እጠቀማለሁ?",a5:"የጨዋታውን ኦፊሴላዊ ድረ-ገጽ ወይም መተግበሪያ ይክፈቱ፣ ኮድ ማስገቢያ ወይም የስጦታ ካርድ አማራጩን ያግኙ እና ኮዱን ያስገቡ። አካውንትዎ ሙሉ በሙሉ በእርስዎ እጅ ይቆያል፤ የይለፍ ቃልዎን በፍጹም አንጠይቅም።",q6:"በደረሰኜ እና በመገናኛ መረጃዬ ምን ታደርጋላችሁ?",a6:"ደረሰኝዎን ክፍያዎን ለማረጋገጥ ብቻ፣ የቴሌግራም ወይም የኢሜይል አድራሻዎን ደግሞ ኮዱን ለመላክ ብቻ እንጠቀማለን።",receiptTitle:"የክፍያ ደረሰኝዎን ያያይዙ",uploadReceipt:"ደረሰኝ ይጫኑ",uploadHint:"ፎቶ ወይም PDF · ከፍተኛ 10MB",receiptType:"ፎቶ ወይም PDF ይምረጡ።",receiptSize:"ፋይሉ ከ10MB በላይ ነው። ትንሽ ፋይል ይምረጡ።",removeFile:"ፋይሉን አስወግድ",deliverTo:"ኮዱ የሚላክበት",deliverHint:"ኮዱን የሚቀበሉበትን መንገድ ይምረጡ። ቴሌግራም ፈጣኑ ነው፤ ኢሜይል በመላው ዓለም ይሠራል።",viaTg:"ቴሌግራም",viaEmail:"ኢሜይል",tgLabel:"የቴሌግራም ተጠቃሚ ስም",emailLabel:"ኢሜይል",tgErr:"ትክክለኛ የቴሌግራም ስም ያስገቡ (5–32 ፊደል፣ ቁጥር ወይም _)።",emailErr:"ትክክለኛ ኢሜይል ያስገቡ።",txTelebirr:"የቴሌብር የግብይት ቁጥር (Transaction ID)",txCbe:"የCBE የግብይት ማጣቀሻ ቁጥር (FT...)",txMpesa:"የኤም-ፔሳ የግብይት ቁጥር (Transaction ID)",txReq:"እባክዎ የክፍያ የግብይት ቁጥርዎን ያስገቡ።",txErr:"ትክክለኛ የግብይት ቁጥር ያስገቡ (5–40 ፊደላት ወይም ቁጥሮች)።",trTx:"የግብይት ቁጥር",amount:"የሚከፈል መጠን",trackChecking:"ትዕዛዝዎን በማረጋገጥ ላይ…",network:"ኔትወርክ",usdtAddr:"የUSDT አድራሻ",binanceId:"የBinance መታወቂያ (ID)",binanceNote:"በBinance መተግበሪያ QR ኮዱን ስካን ያድርጉ ወይም Pay ን ይክፈቱ፣ ከዚያ Send ን ይምረጡ እና Binance ID ን ያስገቡ። የሚታየውን የUSDT መጠን በትክክል ይላኩ።",usdtNote:"USDT ብቻ ይላኩ፣ እና በተመረጠው ኔትወርክ ብቻ። በሌላ ኔትወርክ የተላከ ገንዘብ ሊጠፋ ይችላል።",copy:"ቅዳ",copied:"ተቀድቷል",accountName:"የአካውንት ስም",telebirrNo:"የቴሌብር ቁጥር",mpesaNo:"የኤም-ፔሳ ቁጥር",cbeNo:"የCBE አካውንት ቁጥር",prices:"ዋጋዎች",close:"ዝጋ",etb:"ብር",home:"መነሻ",giftCards:"የስጦታ ካርዶች",how:"አሰራሩ",help:"ተደጋጋሚ ጥያቄዎች",darkMode:"ጨለማ ሁነታ",lightMode:"ብርሃን ሁነታ",eyebrow:"ለጨዋታ ጊዜ ስጦታዎች",heroTitle:"እንኳን ወደ ETHIO Giftcards Store በደህና መጡ።",heroCopy:"እዚህ ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 የስጦታ ካርዶችን መግዛት ይችላሉ።",browse:"የስጦታ ካርዶችን ይመልከቱ",showcaseTitle:"ለሚቀጥለው ደረጃ ትንሽ ስጦታ።",showcaseCopy:"ጨዋታ ይምረጡ። ተስማሚ ካርድ ያግኙ።",ticket:"የጨዋታ ካርድ",payWith:"በዚህ ይክፈሉ",delivery:"ርክክብ በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ ይፈጸማል።",payAria:"ቴሌብር፣ የኢትዮጵያ ንግድ ባንክ፣ ኤም-ፔሳ፣ ቢናንስ ፔይ፣ USDT እና ኢቴሬም",catalog:"ካታሎጉን ይመልከቱ",catalogTitle:"በጨዋታ ካርድ ይምረጡ",search:"የስጦታ ካርድ ይፈልጉ",productType:"የጨዋታ ካርድ",explore:"ካርዱን ይመልከቱ",empty:"ተዛማጅ ካርድ አልተገኘም። ሌላ ፍለጋ ይሞክሩ።",footer:"Ethio Giftcards · ዲጂታል የስጦታ ካርዶች",contact:"ያግኙን",orderHelp:"የትዕዛዝ እገዛ",brandHome:"Ethio Giftcards መነሻ",mainNav:"ዋና ማውጫ",footerNav:"የግርጌ ማውጫ",accountHelp:"መለያ እና እገዛ",trackOrder:"ትዕዛዞቼ",confirmOrder:"ትዕዛዝ አረጋግጥ",confirmHint:"ክፍያ ከፈጸሙ እና ደረሰኝ ካያያዙ በኋላ ያረጋግጡ።",receiptMissing:"እባክዎ መጀመሪያ የክፍያ ደረሰኝዎን ያያይዙ።",tgReq:"የቴሌግራም ተጠቃሚ ስምዎን ያስገቡ።",emReq:"ኢሜይልዎን ያስገቡ።",orderFail:"ትዕዛዝዎን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",orderOkTitle:"ትዕዛዝዎ ደርሶናል",orderOkText:"ክፍያዎን አረጋግጠን ኮዱን በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ እንልካለን።",orderIdLbl:"የትዕዛዝ ቁጥር",saveId:"ይህን ትዕዛዝ በማንኛውም ጊዜ በ«ትዕዛዞቼ» ውስጥ መከታተል ይችላሉ።",sendTg:"ዝርዝሩን በቴሌግራም ላክ",trackTitle:"ትዕዛዞቼ",trackHint:"ትዕዛዞችዎን እና ሁኔታቸውን ለማየት በGoogle ይግቡ።",trackBtn:"ፈልግ",trackNone:"በዚህ ቁጥር ምንም ትዕዛዝ አልተገኘም። ቁጥሩን አረጋግጠው እንደገና ይሞክሩ።",trackMine:"ትዕዛዞችዎ",st1:"ትዕዛዝ ደርሷል",st2:"ክፍያ ተረጋግጧል",st3:"ኮዱ ተልኳል",nRec:"ትዕዛዝዎን እና ደረሰኝዎን ተቀብለናል። ክፍያዎን እያረጋገጥን ነው።",nConf:"ክፍያዎ ተረጋግጧል። ኮድዎ እየተዘጋጀ ነው።",nDeliv:"ኮድዎ ተልኳል። ቴሌግራምዎን ወይም ኢሜይልዎን ይመልከቱ።",stIssue:"በዚህ ትዕዛዝ ላይ ችግር አለ። እባክዎ ያነጋግሩን።",trGame:"የስጦታ ካርድ",trAmount:"መጠን",trPaid:"የከፈሉበት",trSent:"ኮዱ የሚላክበት",trPlaced:"የተመዘገበበት ጊዜ",phoneLabel:"ስልክ ቁጥር",phoneNote:"በትዕዛዝዎ ላይ ችግር ከተፈጠረ ለማግኘት ብቻ ይጠቅማል።",phoneErr:"ትክክለኛ ስልክ ቁጥር ያስገቡ፣ ለምሳሌ +251 912 345 678።",phoneReq:"ስልክ ቁጥርዎን ያስገቡ።",trPhone:"ስልክ"}};
+en:{trendingNow:"Trending now",buyNow:"Buy now",owNote:"Note: 200 Coins is delivered manually. 2,000 Coins is for Xbox.",whoRunsTitle:"Who runs it",whoRunsText:"This store is run by Zablon-Mamushet. Payments are received through accounts held by people connected to the store, and the store is responsible for every order.",w5t:"Codes from trusted sellers",w5d:"We buy our codes from Amazon and other third-party sellers, and every card on the site is shown with its price before you pay.",w6t:"Your password stays yours",w6d:"We never ask for your game password. We only need your name, phone number, receipt, Telegram username and email to deliver your code.",w7t:"Codes delivered within 48 hours",w7d:"After we check your payment and receipt, we send your code by Telegram or email, usually within 48 hours or less.",cachedOrders:"Showing saved orders on this device.",quantity:"Quantity",privacyLink:"Privacy policy",myAccount:"My account",hiPrefix:"Hi, ",logOut:"Log out",refreshOrders:"Refresh",kpiOrders:"Orders",kpiProgress:"In progress",kpiSpend:"Completed spend",favTitle:"Favourites",favEmpty:"No favourites yet. Tap the heart on any gift card to save it here.",favAdd:"Save to favourites",favRemove:"Remove from favourites",orderNow:"Order now",liveBadge:"Live",browseCatalog:"Browse the catalog",noOrdersDesc:"Orders you place while logged in will appear here with live status.",filterAll:"All",filterActive:"In progress",filterDelivered:"Delivered",filterIssues:"Issues",needHelpOrder:"Need help with this order?",termsLink:"Terms & conditions",andWord:"and",consentText:"We use your Google name and email to take orders and your receipt to check payments. By continuing you agree to our",consentEnd:"and",consentOk:"I agree",legalBack:"Back",langSwitch:"አማ",langSwitchAria:"Switch language to Amharic",joinChannel:"Join Channel",directSupport:"Direct Support",fcTag:"Digital gift cards, delivered by Telegram or email.",weAccept:"We accept",fcTelegram:"Telegram",fcChannel:"Channel",fcSupport:"Support",ohEyebrow:"Order help",ohTitle:"Get help with your order",ohIntro:"Tell us your order ID and what happened. The sooner you message us, the faster we can check it.",ohS1t:"1. Find your order ID",ohS1d:"It appears after you confirm your order, and under My orders on this device.",ohS2t:"2. Message us",ohS2d:"Send your order ID, the game and pack, and a screenshot of the problem on Telegram or email.",ohS3t:"3. We check and reply",ohS3d:"We check your payment and order, then tell you the next step.",ohIssuesTitle:"Common problems",i1t:"I have not received my code",i1d:"Codes are sent within 48 hours or less after we confirm your payment. If that time has passed, message us with your order ID.",i2t:"My code does not work",i2d:"Check that you redeemed it on the official site or app, with the right region and platform. Then send us a screenshot of the error and your order ID.",i3t:"I paid but my order is not confirmed",i3d:"Send your receipt, the time you paid and your order ID. We will check the payment against our records.",i4t:"I entered the wrong Telegram or email",i4d:"Tell us straight away with your order ID. We can fix it if the code has not been sent yet, but we cannot always change details after it has been sent.",ohTermsBtn:"Terms and conditions",ohNote:"We will never ask for your game password.",aboutEyebrow:"About us",aboutTitle:"Who we are",aboutText:"Ethio Giftcards is an independent seller based in Ethiopia. We sell digital gift cards for Roblox, League of Legends, Sea of Thieves and Overwatch 2, and send your code by Telegram or email. We are not affiliated with the game companies whose cards we sell.",tgChanFull:"Channel: @ethiogiftcards_official",tgSupFull:"Support: @ethiogiftcards_support",fqEye:"FAQ",fqTitle:"Questions, answered.",fqSub:"Still unsure? Message",fq1q:"How do I purchase products?",fq2q:"What payment methods do you accept?",fq3q:"Do you offer refunds?",fq4q:"How long does it take to receive my code?",fq5q:"Are your digital products legitimate?",fq6q:"How do I contact customer support?",fq7q:"What if I encounter issues with my account?",fq8q:"Do you deliver to Addis Ababa and other cities?",fq1a:"Choose your game and pack, pay with Telebirr, CBE, M-Pesa, Binance Pay or USDT, upload your receipt, tell us where to send your code (Telegram or email), then tap Confirm order.",fq2a:"Telebirr, CBE and M-Pesa in Ethiopian birr, Binance Pay, and USDT on the BEP20 (BSC) or ERC20 (Ethereum) network.",fq3a:"Yes, in the cases listed in our refund rules. If you paid and we did not deliver, you get a full refund. A code that has already been sent can only be refunded if it is faulty.",fq4a:"Within 48 hours or less after we confirm your payment.",fq5a:"Our codes come from authorized distributors, and we check every order before we send it. We are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",fq6a:"Message @ethiogiftcards_support on Telegram, or email ethiogiftcards.et@gmail.com. Include your order ID.",fq7a:"Message us with your order ID and a screenshot of the problem. We check your order and reply with the next step. We never ask for your game password.",fq8a:"Our products are digital, so nothing is shipped. Your code is sent to your Telegram or email wherever you are. Roblox, League of Legends and Overwatch 2 cards work globally, including Ethiopia.",refRules:"Refund rules",ab1t:"What we sell",ab1d:"Gift cards for Roblox, League of Legends, Sea of Thieves and Overwatch 2, in packs from small to large. Roblox, League of Legends and Overwatch 2 cards work worldwide, including Ethiopia.",ab2t:"How we deliver",ab2d:"After we check your payment and receipt, we send your code by Telegram or email within 48 hours or less. Tell us where to send it when you order.",ab3t:"How you pay",ab3d:"Telebirr, CBE and M-Pesa in birr, or Binance Pay and USDT. Every payment is checked against our records before we send anything.",ab4t:"Our promise",ab4d:"We never ask for your game password. Refunds and replacements follow our refund rules, and we answer questions on Telegram and email.",ab5t:"Who we are",ab5d:"An independent seller based in Ethiopia. We are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",fAbout:"Digital gift cards for gamers in Ethiopia and worldwide. Pay in birr or USDT, and get your code on Telegram or email.",fMore:"Read more about us",fGames:"Our gift cards",fExplore:"Explore",fLegal:"Help and legal",fRights:"Brand names belong to their respective owners. Ethio Giftcards is an independent reseller.",fRoblox:"Roblox",fLol:"League of Legends",fSot:"Sea of Thieves",fOw:"Overwatch 2",whyEyebrow:"Why buy here",whyTitle:"Why buy from us",w1t:"Pay your way",w1d:"Pay with Telebirr, CBE, M-Pesa, Binance Pay, USDT or Ethereum.",w3t:"Live order tracking",w3d:"Sign in with Google to view all your orders and track live payment and delivery updates in My orders.",w4t:"Help when you need it",w4d:"Message us on Telegram or email if anything goes wrong with your order.",contactEyebrow:"Contact",contactTitle:"We are here to help",contactEmailLbl:"Email",contactTgLbl:"Telegram",emailBtn:"Send an email",tgBtn:"Message on Telegram",contactText:"Questions about an order or a card? Message us and we will reply as soon as we can.",gateTitle:"Before you continue",termsGateText:"Please read our Terms & conditions and Privacy policy, then tick the box to continue.",gateCheck:"I have read and agree to the Terms & conditions and Privacy policy",gateOk:"Continue",gateNote:"We are an independent seller and are not affiliated with the game brands we sell.",unlockHint:"Tick the agreement box at the top of the page to unlock this button.",copyright:"© 2026 Ethio Giftcards. All rights reserved. We are an independent seller and are not affiliated with Roblox, Riot Games, Microsoft or Blizzard.",privacyTitle:"Privacy policy",termsTitle:"Terms & conditions",legalUpdated:"Last updated: December 2026",signIn:"Sign in",signOut:"Sign out",authTitle:"Sign in with Google",authText:"Sign in or create your account with Google. One tap, and we never see your password.",gateText:"Sign in with Google to place an order.",inappNote:"If the Google button doesn’t appear, open this page in Chrome or Safari.",needSignIn:"Please sign in with Google first.",noOrders:"You haven’t placed any orders yet.",gSetup:"Google sign-in isn’t set up yet.",globalAll:"Global gift cards — works worldwide",q7:"Is the code genuine?",a7:"Yes. Our codes come from authorized distributors.",q8:"Do your gift cards work worldwide?",a8:"Yes. Roblox, League of Legends and Overwatch 2 work globally, including Ethiopia. For Roblox, redeem yours at roblox.com/redeem on the account you want to top up.",tagGlobal:"Global card",tagLocal:"Ethiopia & worldwide",backAll:"All gift cards",fromLbl:"From",inclTitle:"What’s included",gameFaqTitle:"Common questions",howTitle:"Your code in four simple steps",s1t:"Pick and pay",s1d:"Choose your game and pack, then send the exact amount with Telebirr, CBE, M-Pesa, Binance Pay or USDT.",s2t:"Send your receipt",s2d:"Upload your payment receipt and tell us where to deliver: Telegram or email.",s3t:"We send your code",s3d:"Once we confirm your payment, your code arrives within 48 hours or less.",s4t:"Redeem it yourself",s4d:"Enter the code on the game’s official site or app. We never need your password.",refTitle:"Refunds and replacements",refIntro:"Check the pack, the amount and your Telegram or email before you pay. Once a code has been sent we can’t take it back, because a code that has been seen may already be used.",helpTitle:"When we refund or replace",h1:"You paid but we didn’t deliver your code. We refund you in full.",h2:"You accidentally paid twice for one order. We send the extra payment back.",h3:"The code we sent doesn’t work, or it’s the wrong card. Our codes come from authorized distributors, so this shouldn’t happen, but if it does we look into it and, where the fault is ours, replace it or refund you.",h4:"You chose the wrong pack but tell us before we’ve sent the code. We switch it or refund you.",noTitle:"When we can’t",n1:"Someone else used your code, for example you passed it on or a stranger persuaded you to send it. We can’t recover a code once it’s in other hands.",n2:"You expected something different from what the game gives for that code. What happens inside the game is outside our control.",n3:"The details you gave us were wrong and we delivered exactly what you asked for.",n4:"You changed your mind after the code was delivered.",refNote:"If something looks wrong, message us before you do anything else. The sooner we hear, the more we can do.",faqTitle:"FAQ",q1:"How long does delivery take?",a1:"Within 48 hours or less after we confirm your payment.",q2:"Which payment methods can I use?",a2:"Telebirr, CBE and M-Pesa in Ethiopian birr, or Binance Pay in USDT, or a USDT transfer on the BEP20 (BSC) or ERC20 (Ethereum) network.",q3:"How do I pay with USDT?",a3:"Open the USDT tab, pick a network, then scan the QR code or copy the address. Send exactly the amount shown, and only USDT on the network you chose, because funds sent on another network can be lost.",q4:"Should I choose Telegram or email?",a4:"Telegram is the fastest. Choose email if you’re outside Ethiopia or don’t use Telegram.",q5:"How do I redeem my code?",a5:"Open the game’s official website or app, find the redeem or gift card option and enter your code. Your account stays fully in your hands, and we never ask for your password.",q6:"What do you do with my receipt and contact details?",a6:"We use your receipt only to check your payment, and your Telegram or email only to send your code.",receiptTitle:"Add your payment receipt",uploadReceipt:"Upload receipt file",uploadHint:"Photo or PDF · max 10MB",receiptType:"Please choose a photo or a PDF.",receiptSize:"That file is over 10MB. Please choose a smaller one.",removeFile:"Remove file",deliverTo:"Send my code to",deliverHint:"Choose how you want to receive your code. Telegram is fastest; email works anywhere in the world.",viaTg:"Telegram",viaEmail:"Email",tgLabel:"Telegram username",emailLabel:"Email",tgErr:"Enter a valid Telegram username (5–32 letters, numbers or _).",emailErr:"Enter a valid email address.",txTelebirr:"Telebirr transaction number",txCbe:"CBE transaction reference",txMpesa:"M-Pesa transaction number",txReq:"Enter your payment transaction number.",txErr:"Enter a valid transaction number (5–40 letters or numbers).",trTx:"Transaction ID",amount:"Amount to pay",trackChecking:"Checking your order…",network:"Network",usdtAddr:"USDT address",binanceId:"Binance ID",binanceNote:"In the Binance app, scan the QR code or open Pay, then Send, and enter the Binance ID. Send exactly the USDT amount shown.",usdtNote:"Send only USDT, and only on the selected network. Funds sent on another network may be lost.",copy:"Copy",copied:"Copied",accountName:"Account name",telebirrNo:"Telebirr number",mpesaNo:"M-Pesa number",cbeNo:"CBE account number",prices:"Prices",close:"Close",etb:"ETB",home:"Home",giftCards:"Gift cards",how:"How it works",help:"FAQ",darkMode:"Dark mode",lightMode:"Light mode",eyebrow:"Gifts for game time",heroTitle:"Welcome to ETHIO Giftcards Store.",heroCopy:"Shop gift cards for Roblox, League of Legends, Sea of Thieves, and Overwatch 2.",browse:"Browse gift cards",showcaseTitle:"A little something for their next level.",showcaseCopy:"Pick a game. Find the right card.",ticket:"Game card",payWith:"Pay with",delivery:"Delivery within 48 hours or less",payAria:"Telebirr, Commercial Bank of Ethiopia, M-Pesa, Binance Pay, USDT and Ethereum",catalog:"Browse the catalog",catalogTitle:"Find a card by game",search:"Search gift cards",productType:"Game card",explore:"Explore card",empty:"No matching cards. Try another search.",footer:"Ethio Giftcards · Digital gift cards",contact:"Contact",orderHelp:"Order help",brandHome:"Ethio Giftcards home",mainNav:"Main navigation",footerNav:"Footer navigation",accountHelp:"Account and help",trackOrder:"My orders",confirmOrder:"Confirm order",confirmHint:"Confirm after you have paid and added your receipt.",receiptMissing:"Please add your payment receipt first.",tgReq:"Enter your Telegram username.",emReq:"Enter your email.",orderFail:"We couldn’t send your order. Check your connection and try again.",orderOkTitle:"Order received",orderOkText:"We’ll check your payment and send your code within 48 hours or less.",orderIdLbl:"Order ID",saveId:"You can follow this order any time in My orders.",sendTg:"Send details on Telegram",trackTitle:"My orders",trackHint:"Sign in with Google to see your orders and their status.",trackBtn:"Track",trackNone:"No order found with this ID. Check it and try again.",trackMine:"Your orders",st1:"Order received",st2:"Payment confirmed",st3:"Code delivered",nRec:"We have your order and receipt. We’re checking your payment.",nConf:"Your payment is confirmed. Your code is being prepared.",nDeliv:"Your code has been delivered. Check your Telegram or email.",stIssue:"There’s a problem with this order. Please contact us.",trGame:"Gift card",trAmount:"Amount",trPaid:"Paid with",trSent:"Code sent to",trPlaced:"Placed",phoneLabel:"Phone number",phoneNote:"Only used to reach you if there is a problem with your order.",phoneErr:"Enter a valid phone number, e.g. +251 912 345 678.",phoneReq:"Enter your phone number.",trPhone:"Phone"},
+am:{trendingNow:"አሁን ተወዳጅ",buyNow:"አሁን ይግዙ",owNote:"ማሳሰቢያ፦ 200 Coins በእጅ ይላካል። 2,000 Coins ለXbox ነው።",whoRunsTitle:"ሱቁን ማን ያስተዳድራል",whoRunsText:"ይህ ሱቅ በZablon-Mamushet ይተዳደራል። ክፍያዎች ከሱቁ ጋር ግንኙነት ባላቸው ሰዎች አካውንቶች ይቀበላሉ፤ ለእያንዳንዱ ትዕዛዝ ሱቁ ኃላፊነት ይወስዳል።",w5t:"ከታመኑ ሻጮች የሚገኙ ኮዶች",w5d:"ኮዶቻችንን ከAmazon እና ከሌሎች ታማኝ ሻጮች እንገዛለን፤ በድረ-ገጹ ላይ ያለ እያንዳንዱ ካርድ ከመክፈልዎ በፊት ከዋጋው ጋር ይታያል።",w6t:"የይለፍ ቃልዎ የእርስዎ ብቻ ነው",w6d:"የጨዋታ የይለፍ ቃልዎን ፈጽሞ አንጠይቅም። ኮድዎን ለመላክ ስምዎን፣ ስልክ ቁጥርዎን፣ ደረሰኝዎን፣ የቴሌግራም ስምዎን እና ኢሜይልዎን ብቻ እንፈልጋለን።",w7t:"ኮዶች በ48 ሰዓታት ውስጥ ይደርሳሉ",w7d:"ክፍያዎን እና ደረሰኝዎን ካረጋገጥን በኋላ ኮድዎን በቴሌግራም ወይም በኢሜይል፣ ብዙውን ጊዜ በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ እንልካለን።",cachedOrders:"በዚህ መሣሪያ ላይ የተቀመጡ ትዕዛዞች እየታዩ ነው።",quantity:"ብዛት",privacyLink:"የግላዊነት ፖሊሲ",myAccount:"የእኔ መለያ",hiPrefix:"ሰላም፣ ",logOut:"ውጣ",refreshOrders:"አድስ",kpiOrders:"ትዕዛዞች",kpiProgress:"በሂደት ላይ",kpiSpend:"የተጠናቀቀ ወጪ",favTitle:"ተወዳጆች",favEmpty:"እስካሁን ምንም ተወዳጅ የለም። እዚህ ለማስቀመጥ በማንኛውም ካርድ ላይ ያለውን ልብ ይንኩ።",favAdd:"ወደ ተወዳጆች አስቀምጥ",favRemove:"ከተወዳጆች አስወግድ",orderNow:"አሁን እዘዝ",liveBadge:"ቀጥታ",browseCatalog:"ካታሎጉን ይመልከቱ",noOrdersDesc:"ገብተው የሚያስገቧቸው ትዕዛዞች እዚህ በቀጥታ ሁኔታ ይታያሉ።",filterAll:"ሁሉም",filterActive:"በሂደት ላይ",filterDelivered:"የደረሱ",filterIssues:"ችግር ያለባቸው",needHelpOrder:"ስለዚህ ትዕዛዝ እገዛ ይፈልጋሉ?",termsLink:"ውሎች እና ሁኔታዎች",andWord:"እና",consentText:"ትዕዛዞችን ለመቀበል የGoogle ስምዎን እና ኢሜይልዎን፣ ክፍያን ለማረጋገጥ ደረሰኝዎን እንጠቀማለን። በመቀጠልዎ የሚከተሉትን ተስማምተዋል፦",consentEnd:"እና",consentOk:"እስማማለሁ",legalBack:"ተመለስ",langSwitch:"EN",langSwitchAria:"ቋንቋን ወደ እንግሊዝኛ ይቀይሩ",joinChannel:"ቻናላችንን ይቀላቀሉ",directSupport:"በቀጥታ ያነጋግሩን",fcTag:"ዲጂታል የስጦታ ካርዶች፣ በቴሌግራም ወይም በኢሜይል ይደርሳሉ።",weAccept:"የምንቀበለው",fcTelegram:"ቴሌግራም",fcChannel:"ቻናል",fcSupport:"ድጋፍ",ohEyebrow:"የትዕዛዝ እገዛ",ohTitle:"ስለ ትዕዛዝዎ እገዛ ያግኙ",ohIntro:"የትዕዛዝ ቁጥርዎን እና ምን እንደተፈጠረ ይንገሩን። ቶሎ ባነጋገሩን ቁጥር በፍጥነት እንመረምራለን።",ohS1t:"1. የትዕዛዝ ቁጥርዎን ያግኙ",ohS1d:"ትዕዛዙን ካረጋገጡ በኋላ ይታያል፤ በዚህ መሣሪያ ላይ ባሉ «ትዕዛዞቼ» ውስጥም ይገኛል።",ohS2t:"2. ያነጋግሩን",ohS2d:"የትዕዛዝ ቁጥርዎን፣ የጨዋታውን እና የፓኬጁን ስም እና የችግሩን ስክሪንሾት በቴሌግራም ወይም በኢሜይል ይላኩ።",ohS3t:"3. እናረጋግጥና እንመልሳለን",ohS3d:"ክፍያዎን እና ትዕዛዝዎን እናረጋግጣለን፤ ከዚያም የሚቀጥለውን እርምጃ እንነግርዎታለን።",ohIssuesTitle:"የተለመዱ ችግሮች",i1t:"ኮዱ አልደረሰኝም",i1d:"ክፍያዎን ካረጋገጥን በኋላ ኮዶች በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ይላካሉ። ጊዜው ካለፈ የትዕዛዝ ቁጥርዎን ይዘው ያነጋግሩን።",i2t:"ኮዴ አይሰራም",i2d:"ኮዱን በጨዋታው ይፋዊ ድረ-ገጽ ወይም መተግበሪያ ላይ፣ ትክክለኛ ክልል እና ፕላትፎርም ላይ መጠቀምዎን ያረጋግጡ። ከዚያ የስህተቱን ስክሪንሾት እና የትዕዛዝ ቁጥርዎን ይላኩ።",i3t:"ከፍዬ ትዕዛዙ አልተረጋገጠም",i3d:"ደረሰኝዎን፣ የከፈሉበትን ጊዜ እና የትዕዛዝ ቁጥርዎን ይላኩ። ክፍያውን ከመዝገባችን ጋር እናረጋግጣለን።",i4t:"የተሳሳተ ቴሌግራም ወይም ኢሜይል አስገብቻለሁ",i4d:"በትዕዛዝ ቁጥርዎ ወዲያውኑ ይንገሩን። ኮዱ ከመላኩ በፊት ከሆነ ለማስተካከል እንሞክራለን፤ ኮዱ ከተላከ በኋላ ሁልጊዜ ማስተካከል አንችልም።",ohTermsBtn:"ውሎች እና ሁኔታዎች",ohNote:"ለጨዋታ የይለፍ ቃልዎ ፈጽሞ አንጠይቅም።",aboutEyebrow:"ስለ እኛ",aboutTitle:"እኛ ማን ነን",aboutText:"Ethio Giftcards በኢትዮጵያ የሚገኝ ገለልተኛ ሻጭ ነው። ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 ዲጂታል የስጦታ ካርዶችን እንሸጣለን፤ ኮዱን በቴሌግራም ወይም በኢሜይል እንልካለን። ካርዶቹን ከምንሸጣቸው የጨዋታ ኩባንያዎች ጋር ግንኙነት የለንም።",tgChanFull:"ቻናል፦ @ethiogiftcards_official",tgSupFull:"ድጋፍ፦ @ethiogiftcards_support",fqEye:"ተደጋጋሚ ጥያቄዎች",fqTitle:"ጥያቄዎች፣ መልስ አግኝተዋል።",fqSub:"አሁንም እርግጠኛ ካልሆኑ ይላኩ",fq1q:"ምርቶችን እንዴት እገዛለሁ?",fq2q:"የትኞቹን የክፍያ መንገዶች ትቀበላላችሁ?",fq3q:"ተመላሽ ገንዘብ ትሰጣላችሁ?",fq4q:"ኮዴን ለመቀበል ስንት ጊዜ ይወስዳል?",fq5q:"ዲጂታል ምርቶቻችሁ ህጋዊ ናቸው?",fq6q:"የደንበኞች ድጋፍን እንዴት አገኛለሁ?",fq7q:"በአካውንቴ ላይ ችግር ቢያጋጥመኝስ?",fq8q:"ወደ አዲስ አበባ እና ሌሎች ከተሞች ታደርሳላችሁ?",fq1a:"ጨዋታዎን እና ጥቅልዎን ይምረጡ፣ በቴሌብር፣ በCBE፣ በኤም-ፔሳ፣ በBinance Pay ወይም በUSDT ይክፈሉ፣ ደረሰኝዎን ይጫኑ፣ ኮዱ የሚላክበትን ቴሌግራም ወይም ኢሜይል ይንገሩን፣ ከዚያ ትዕዛዝ አረጋግጥ የሚለውን ይጫኑ።",fq2a:"በቴሌብር፣ በCBE እና በኤም-ፔሳ በብር፣ በBinance Pay፣ እና በUSDT በBEP20 (BSC) ወይም ERC20 (Ethereum) አውታረ መረብ።",fq3a:"አዎ፣ በተመላሽ ህጎቻችን በተዘረዘሩት ጉዳዮች። ከፍለው ያልደረሰዎ ከሆነ ሙሉ ገንዘብዎ ይመለሳል። የተላከ ኮድ ካልተበላሸ በቀር ተመላሽ አይደረግም።",fq4a:"ክፍያዎን ካረጋገጥን በኋላ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ።",fq5a:"ኮዶቻችን ከየተፈቀደላቸው አከፋፋዮች ይመጣሉ፤ እያንዳንዱን ትዕዛዝ ከመላኩ በፊት እናረጋግጣለን። ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",fq6a:"በቴሌግራም @ethiogiftcards_support ያነጋግሩን ወይም ethiogiftcards.et@gmail.com ኢሜይል ይላኩ። የትዕዛዝ ቁጥርዎን ያካትቱ።",fq7a:"የትዕዛዝ ቁጥርዎን እና የችግሩን ስክሪንሾት ይላኩልን። ትዕዛዙን አጣርተን የሚቀጥለውን ደረጃ እንነግርዎታለን። የጨዋታ የይለፍ ቃልዎን ፈጽሞ አንጠይቅም።",fq8a:"ምርቶቻችን ዲጂታል ስለሆኑ የሚላክ ነገር የለም። ኮድዎ በቴሌግራም ወይም ኢሜይል ወደ ያሉበት ይደርሳል። ሁሉም ካርዶቻችን በኢትዮጵያ እና በመላው ዓለም ይሰራሉ።",refRules:"የተመላሽ ህጎች",ab1t:"የምንሸጠው",ab1d:"ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 የስጦታ ካርዶችን በተለያዩ ጥቅሎች እናቀርባለን። ሁሉም ካርዶቻችን በኢትዮጵያ እና በመላው ዓለም ይሰራሉ።",ab2t:"ኮዱን እንዴት እንልካለን",ab2d:"ክፍያዎን እና ደረሰኙን ካረጋገጥን በኋላ ኮዱን በቴሌግራም ወይም በኢሜይል በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ እንልካለን። ትዕዛዝ ሲያስገቡ ኮዱ የሚላክበትን ቦታ ይንገሩን።",ab3t:"እንዴት ይከፍላሉ",ab3d:"በቴሌብር፣ በሲቢኢ እና በኤም-ፔሳ በብር፤ ወይም በBinance Pay እና USDT ይከፍላሉ። ማንኛውም ክፍያ ከመላኩ በፊት ከመዝገባችን ጋር ይረጋገጣል።",ab4t:"ቃላችን",ab4d:"የጨዋታ የይለፍ ቃልዎን ፈጽሞ አንጠይቅም። ተመላሽ እና ምትክ የሚሆነው በተመላሽ ህጎቻችን መሰረት ነው፤ ጥያቄዎችዎን በቴሌግራም እና በኢሜይል እንመልሳለን።",ab5t:"ማን ነን",ab5d:"በኢትዮጵያ የሚገኝ ገለልተኛ ሻጭ ነን። ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",fAbout:"ለኢትዮጵያ ተጫዋቾች ዲጂታል የስጦታ ካርዶች። በብር ወይም በUSDT ይክፈሉ፤ ኮዱን በቴሌግራም ወይም በኢሜይል ያገኛሉ።",fMore:"ስለ እኛ ተጨማሪ ያንብቡ",fGames:"የስጦታ ካርዶቻችን",fExplore:"ያስሱ",fLegal:"እገዛ እና ህጎች",fRights:"የምርት ስሞች የየባለቤቶቻቸው ናቸው። Ethio Giftcards ገለልተኛ ሻጭ ነው።",fRoblox:"Roblox",fLol:"League of Legends",fSot:"Sea of Thieves",fOw:"Overwatch 2",whyEyebrow:"ለምን እዚህ ይግዙ",whyTitle:"ከእኛ ለመግዛት የሚያበቁ ምክንያቶች",w1t:"በሚመችዎ መንገድ ይክፈሉ",w1d:"በTelebirr፣ CBE፣ M-Pesa፣ Binance Pay፣ USDT ወይም Ethereum ይክፈሉ።",w3t:"ቀጥታ የትዕዛዝ ክትትል",w3d:"በGoogle በመግባት ሁሉንም ትዕዛዞችዎን እና የክፍያና የማድረስ ሁኔታቸውን በቀጥታ በ«ትዕዛዞቼ» ይከታተሉ።",w4t:"ሲፈልጉ እንረዳዎታለን",w4d:"ትዕዛዝዎ ላይ ችግር ከተፈጠረ በቴሌግራም ወይም በኢሜይል ያነጋግሩን።",contactEyebrow:"ያግኙን",contactTitle:"ለመርዳት ዝግጁ ነን",contactEmailLbl:"ኢሜይል",contactTgLbl:"ቴሌግራም",emailBtn:"ኢሜይል ላክ",tgBtn:"በቴሌግራም ያነጋግሩ",contactText:"ስለ ትዕዛዝዎ ወይም ስለ ካርድ ጥያቄ አለዎት? ያነጋግሩን፤ በተቻለ ፍጥነት እንመልሳለን።",gateTitle:"ከመቀጠልዎ በፊት",termsGateText:"እባክዎ የውሎች እና ሁኔታዎችን እና የግላዊነት ፖሊሲን ያንብቡ፣ ከዚያም ለመቀጠል ሳጥኑን ይምረጡ።",gateCheck:"የውሎች እና ሁኔታዎችን እና የግላዊነት ፖሊሲን አንብቤ ተስማምቻለሁ",gateOk:"ቀጥል",gateNote:"ገለልተኛ ሻጭ ነን፤ ከምንሸጣቸው የጨዋታ ብራንዶች ጋር ግንኙነት የለንም።",unlockHint:"ይህን ቁልፍ ለመክፈት በገጹ ላይ ያለውን የውሎች ሳጥን ይምረጡ።",copyright:"© 2026 Ethio Giftcards። መብቱ በህግ የተጠበቀ ነው። ገለልተኛ ሻጭ ነን፤ ከRoblox፣ Riot Games፣ Microsoft ወይም Blizzard ጋር ግንኙነት የለንም።",privacyTitle:"የግላዊነት ፖሊሲ",termsTitle:"ውሎች እና ሁኔታዎች",legalUpdated:"መጨረሻ የተዘመነው፦ ታኅሣሥ 2026",signIn:"ግባ",signOut:"ውጣ",authTitle:"በGoogle ይግቡ",authText:"በGoogle አካውንትዎ ይግቡ ወይም አዲስ አካውንት ይክፈቱ። አንድ ንክኪ ብቻ ነው፤ የይለፍ ቃልዎን በፍጹም አናይም።",gateText:"ትዕዛዝ ለመስጠት በGoogle ይግቡ።",inappNote:"የGoogle አዝራሩ ካልታየ ይህን ገጽ በChrome ወይም Safari ይክፈቱ።",needSignIn:"እባክዎ መጀመሪያ በGoogle ይግቡ።",noOrders:"እስካሁን ምንም ትዕዛዝ አላስገቡም።",gSetup:"የGoogle መግቢያ ገና አልተዘጋጀም።",globalAll:"ግሎባል የስጦታ ካርዶች — በመላው ዓለም ይሠራሉ",q7:"ኮዱ ትክክለኛ ነው?",a7:"አዎ። ኮዶቻችን የሚመጡት ከየተፈቀደላቸው አከፋፋዮች ነው።",q8:"ካርዶቻችሁ በመላው ዓለም ይሠራሉ?",a8:"አዎ። Roblox፣ League of Legends እና Overwatch 2 በዓለም ዙሪያ፣ ኢትዮጵያን ጨምሮ ይሠራሉ። ለRoblox ካርድ ማሻሻል በሚፈልጉት አካውንት roblox.com/redeem ላይ ይጠቀሙት።",tagGlobal:"ግሎባል ካርድ",tagLocal:"ኢትዮጵያ እና ዓለም አቀፍ",backAll:"ሁሉም የስጦታ ካርዶች",fromLbl:"መነሻ ዋጋ",inclTitle:"ምን ያካትታል",gameFaqTitle:"የተለመዱ ጥያቄዎች",howTitle:"ኮድዎን በአራት ቀላል ደረጃዎች ያግኙ",s1t:"ይምረጡ እና ይክፈሉ",s1d:"ጨዋታዎን እና ጥቅሉን ይምረጡ፣ ከዚያ ትክክለኛውን መጠን በቴሌብር፣ በCBE፣ በኤም-ፔሳ፣ በBinance Pay ወይም በUSDT ይላኩ።",s2t:"ደረሰኝዎን ይላኩ",s2d:"የክፍያ ደረሰኝዎን ይጫኑ እና ኮዱ የሚላክበትን ይምረጡ፦ ቴሌግራም ወይም ኢሜይል።",s3t:"ኮድዎን እንልካለን",s3d:"ክፍያዎን ካረጋገጥን በኋላ ኮድዎ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ ይደርስዎታል።",s4t:"እራስዎ ይጠቀሙት",s4d:"ኮዱን በጨዋታው ኦፊሴላዊ ድረ-ገጽ ወይም መተግበሪያ ላይ ያስገቡ። የይለፍ ቃልዎን በፍጹም አንጠይቅም።",refTitle:"ተመላሽ ገንዘብ እና ምትክ",refIntro:"ከመክፈልዎ በፊት ጥቅሉን፣ መጠኑን እና የቴሌግራም ወይም የኢሜይል አድራሻዎን ያረጋግጡ። ኮድ አንዴ ከተላከ መመለስ አንችልም፤ ምክንያቱም የታየ ኮድ ቀደም ብሎ ጥቅም ላይ ውሎ ሊሆን ይችላል።",helpTitle:"ገንዘብ የምንመልስበት ወይም የምንተካበት",h1:"ከፍለዋል ነገር ግን ኮዱን አልላክንም። ሙሉ ገንዘብዎን እንመልሳለን።",h2:"ለአንድ ትዕዛዝ በስህተት ሁለት ጊዜ ከፍለዋል። ተጨማሪውን ክፍያ እንመልሳለን።",h3:"የላክንልዎት ኮድ አይሰራም ወይም የተሳሳተ ካርድ ነው። ኮዶቻችን ከየተፈቀደላቸው አከፋፋዮች የሚመጡ ስለሆነ ይህ መሆን የለበትም፤ ከሆነ ግን እንመረምራለን፤ ስህተቱ የእኛ ከሆነ እንተካለን ወይም ገንዘብዎን እንመልሳለን።",h4:"የተሳሳተ ጥቅል መርጠዋል እና ኮዱን ከመላካችን በፊት ነግረውናል። እንቀይርልዎታለን ወይም ገንዘብዎን እንመልሳለን።",noTitle:"የማንችልበት",n1:"ኮዱን ሌላ ሰው ተጠቅሞበታል፤ ለምሳሌ አሳልፈው ሰጥተውታል ወይም ባዕድ ሰው አሳምኖ እንዲልኩለት አድርጓል። ኮድ በሌላ ሰው እጅ ከገባ መመለስ አንችልም።",n2:"ኮዱ ከሰጠው ነገር የተለየ ይጠብቁ ነበር። በጨዋታው ውስጥ የሚሆነው ነገር በእኛ ቁጥጥር ስር አይደለም።",n3:"የሰጡን መረጃ የተሳሳተ ነበር፤ እኛም የጠየቁንን በትክክል ልከናል።",n4:"ኮዱ ከተላከ በኋላ ሃሳብዎን ቀይረዋል።",refNote:"የሆነ ነገር ትክክል ካልመሰለዎት ሌላ ምንም ከማድረግዎ በፊት መልዕክት ይላኩልን። ቶሎ ባወቅን መጠን የበለጠ መርዳት እንችላለን።",faqTitle:"ተደጋጋሚ ጥያቄዎች",q1:"ማድረስ ምን ያህል ጊዜ ይወስዳል?",a1:"ክፍያዎን ካረጋገጥን በኋላ በ48 ሰዓት ውስጥ ወይም ከዚያ ባነሰ ጊዜ።",q2:"የትኞቹን የክፍያ መንገዶች መጠቀም እችላለሁ?",a2:"ቴሌብር፣ CBE እና ኤም-ፔሳ በብር፣ ወይም Binance Pay በUSDT፣ ወይም USDT በBEP20 (BSC) ወይም ERC20 (Ethereum) ኔትወርክ።",q3:"በUSDT እንዴት እከፍላለሁ?",a3:"የUSDT ትርን ይክፈቱ፣ ኔትወርክ ይምረጡ፣ ከዚያ QR ኮዱን ስካን ያድርጉ ወይም አድራሻውን ይቅዱ። የሚታየውን መጠን በትክክል ይላኩ፤ እንዲሁም በመረጡት ኔትወርክ USDT ብቻ ይላኩ፤ በሌላ ኔትወርክ የተላከ ገንዘብ ሊጠፋ ይችላል።",q4:"ቴሌግራም ወይስ ኢሜይል ልምረጥ?",a4:"ቴሌግራም ፈጣኑ ነው። ከኢትዮጵያ ውጭ ከሆኑ ወይም ቴሌግራም የማይጠቀሙ ከሆነ ኢሜይል ይምረጡ።",q5:"ኮዴን እንዴት እጠቀማለሁ?",a5:"የጨዋታውን ኦፊሴላዊ ድረ-ገጽ ወይም መተግበሪያ ይክፈቱ፣ ኮድ ማስገቢያ ወይም የስጦታ ካርድ አማራጩን ያግኙ እና ኮዱን ያስገቡ። አካውንትዎ ሙሉ በሙሉ በእርስዎ እጅ ይቆያል፤ የይለፍ ቃልዎን በፍጹም አንጠይቅም።",q6:"በደረሰኜ እና በመገናኛ መረጃዬ ምን ታደርጋላችሁ?",a6:"ደረሰኝዎን ክፍያዎን ለማረጋገጥ ብቻ፣ የቴሌግራም ወይም የኢሜይል አድራሻዎን ደግሞ ኮዱን ለመላክ ብቻ እንጠቀማለን።",receiptTitle:"የክፍያ ደረሰኝዎን ያያይዙ",uploadReceipt:"ደረሰኝ ይጫኑ",uploadHint:"ፎቶ ወይም PDF · ከፍተኛ 10MB",receiptType:"ፎቶ ወይም PDF ይምረጡ።",receiptSize:"ፋይሉ ከ10MB በላይ ነው። ትንሽ ፋይል ይምረጡ።",removeFile:"ፋይሉን አስወግድ",deliverTo:"ኮዱ የሚላክበት",deliverHint:"ኮዱን የሚቀበሉበትን መንገድ ይምረጡ። ቴሌግራም ፈጣኑ ነው፤ ኢሜይል በመላው ዓለም ይሠራል።",viaTg:"ቴሌግራም",viaEmail:"ኢሜይል",tgLabel:"የቴሌግራም ተጠቃሚ ስም",emailLabel:"ኢሜይል",tgErr:"ትክክለኛ የቴሌግራም ስም ያስገቡ (5–32 ፊደል፣ ቁጥር ወይም _)።",emailErr:"ትክክለኛ ኢሜይል ያስገቡ።",txTelebirr:"የቴሌብር የግብይት ቁጥር (Transaction ID)",txCbe:"የCBE የግብይት ማጣቀሻ ቁጥር (FT...)",txMpesa:"የኤም-ፔሳ የግብይት ቁጥር (Transaction ID)",txReq:"እባክዎ የክፍያ የግብይት ቁጥርዎን ያስገቡ።",txErr:"ትክክለኛ የግብይት ቁጥር ያስገቡ (5–40 ፊደላት ወይም ቁጥሮች)።",trTx:"የግብይት ቁጥር",amount:"የሚከፈል መጠን",trackChecking:"ትዕዛዝዎን በማረጋገጥ ላይ…",network:"ኔትወርክ",usdtAddr:"የUSDT አድራሻ",binanceId:"የBinance መታወቂያ (ID)",binanceNote:"በBinance መተግበሪያ QR ኮዱን ስካን ያድርጉ ወይም Pay ን ይክፈቱ፣ ከዚያ Send ን ይምረጡ እና Binance ID ን ያስገቡ። የሚታየውን የUSDT መጠን በትክክል ይላኩ።",usdtNote:"USDT ብቻ ይላኩ፣ እና በተመረጠው ኔትወርክ ብቻ። በሌላ ኔትወርክ የተላከ ገንዘብ ሊጠፋ ይችላል።",copy:"ቅዳ",copied:"ተቀድቷል",accountName:"የአካውንት ስም",telebirrNo:"የቴሌብር ቁጥር",mpesaNo:"የኤም-ፔሳ ቁጥር",cbeNo:"የCBE አካውንት ቁጥር",prices:"ዋጋዎች",close:"ዝጋ",etb:"ብር",home:"መነሻ",giftCards:"የስጦታ ካርዶች",how:"አሰራሩ",help:"ተደጋጋሚ ጥያቄዎች",darkMode:"ጨለማ ሁነታ",lightMode:"ብርሃን ሁነታ",eyebrow:"ለጨዋታ ጊዜ ስጦታዎች",heroTitle:"እንኳን ወደ ETHIO Giftcards Store በደህና መጡ።",heroCopy:"እዚህ ለRoblox፣ League of Legends፣ Sea of Thieves እና Overwatch 2 የስጦታ ካርዶችን መግዛት ይችላሉ።",browse:"የስጦታ ካርዶችን ይመልከቱ",showcaseTitle:"ለሚቀጥለው ደረጃ ትንሽ ስጦታ።",showcaseCopy:"ጨዋታ ይምረጡ። ተስማሚ ካርድ ያግኙ።",ticket:"የጨዋታ ካርድ",payWith:"በዚህ ይክፈሉ",delivery:"ርክክብ በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ ይፈጸማል።",payAria:"ቴሌብር፣ የኢትዮጵያ ንግድ ባንክ፣ ኤም-ፔሳ፣ ቢናንስ ፔይ፣ USDT እና ኢቴሬም",catalog:"ካታሎጉን ይመልከቱ",catalogTitle:"በጨዋታ ካርድ ይምረጡ",search:"የስጦታ ካርድ ይፈልጉ",productType:"የጨዋታ ካርድ",explore:"ካርዱን ይመልከቱ",empty:"ተዛማጅ ካርድ አልተገኘም። ሌላ ፍለጋ ይሞክሩ።",footer:"Ethio Giftcards · ዲጂታል የስጦታ ካርዶች",contact:"ያግኙን",orderHelp:"የትዕዛዝ እገዛ",brandHome:"Ethio Giftcards መነሻ",mainNav:"ዋና ማውጫ",footerNav:"የግርጌ ማውጫ",accountHelp:"መለያ እና እገዛ",trackOrder:"ትዕዛዞቼ",confirmOrder:"ትዕዛዝ አረጋግጥ",confirmHint:"ክፍያ ከፈጸሙ እና ደረሰኝ ካያያዙ በኋላ ያረጋግጡ።",receiptMissing:"እባክዎ መጀመሪያ የክፍያ ደረሰኝዎን ያያይዙ።",tgReq:"የቴሌግራም ተጠቃሚ ስምዎን ያስገቡ።",emReq:"ኢሜይልዎን ያስገቡ።",orderFail:"ትዕዛዝዎን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።",orderOkTitle:"ትዕዛዝዎ ደርሶናል",orderOkText:"ክፍያዎን አረጋግጠን ኮዱን በ48 ሰዓታት ወይም ከዚያ ባነሰ ጊዜ ውስጥ እንልካለን።",orderIdLbl:"የትዕዛዝ ቁጥር",saveId:"ይህን ትዕዛዝ በማንኛውም ጊዜ በ«ትዕዛዞቼ» ውስጥ መከታተል ይችላሉ።",sendTg:"ዝርዝሩን በቴሌግራም ላክ",trackTitle:"ትዕዛዞቼ",trackHint:"ትዕዛዞችዎን እና ሁኔታቸውን ለማየት በGoogle ይግቡ።",trackBtn:"ፈልግ",trackNone:"በዚህ ቁጥር ምንም ትዕዛዝ አልተገኘም። ቁጥሩን አረጋግጠው እንደገና ይሞክሩ።",trackMine:"ትዕዛዞችዎ",st1:"ትዕዛዝ ደርሷል",st2:"ክፍያ ተረጋግጧል",st3:"ኮዱ ተልኳል",nRec:"ትዕዛዝዎን እና ደረሰኝዎን ተቀብለናል። ክፍያዎን እያረጋገጥን ነው።",nConf:"ክፍያዎ ተረጋግጧል። ኮድዎ እየተዘጋጀ ነው።",nDeliv:"ኮድዎ ተልኳል። ቴሌግራምዎን ወይም ኢሜይልዎን ይመልከቱ።",stIssue:"በዚህ ትዕዛዝ ላይ ችግር አለ። እባክዎ ያነጋግሩን።",trGame:"የስጦታ ካርድ",trAmount:"መጠን",trPaid:"የከፈሉበት",trSent:"ኮዱ የሚላክበት",trPlaced:"የተመዘገበበት ጊዜ",phoneLabel:"ስልክ ቁጥር",phoneNote:"በትዕዛዝዎ ላይ ችግር ከተፈጠረ ለማግኘት ብቻ ይጠቅማል።",phoneErr:"ትክክለኛ ስልክ ቁጥር ያስገቡ፣ ለምሳሌ +251 912 345 678።",phoneReq:"ስልክ ቁጥርዎን ያስገቡ።",trPhone:"ስልክ"}};
 const lang=()=>root.lang==="am"?"am":"en",dark=()=>root.dataset.theme==="dark";
 function prefs(){try{return JSON.parse(localStorage.getItem("ethio-store-prefs")||"{}")||{}}catch{return{}}}
 function save(){try{localStorage.setItem("ethio-store-prefs",JSON.stringify({theme:root.dataset.theme,language:lang()}))}catch{}}
 function splitHeading(){const words=h1.textContent.trim().split(/\s+/);h1.textContent="";words.forEach((w,i)=>{const o=document.createElement("span"),n=document.createElement("span");o.className="w";o.style.setProperty("--i",i);n.textContent=w;o.append(n);h1.append(o," ")});h1.setAttribute("aria-label",words.join(" "))}
 function labels(){const c=copy[lang()],d=dark();themeLabel.textContent=c[d?"lightMode":"darkMode"];themeBtn.setAttribute("aria-pressed",String(d));themeBtn.setAttribute("aria-label",lang()==="am"?(d?"ወደ ብርሃን ሁነታ ይቀይሩ":"ወደ ጨለማ ሁነታ ይቀይሩ"):(d?"Switch to light mode":"Switch to dark mode"))}
 function setTheme(v,persist){root.dataset.theme=v==="light"?"light":"dark";$('meta[name="theme-color"]').content=dark()?"#060a13":"#f3f6fb";labels();window.syncBg&&window.syncBg();if(persist)save()}
-function setLanguage(v,persist){root.lang=v==="am"?"am":"en";if(typeof renderInfo==="function")renderInfo();const c=copy[lang()];if(typeof renderTrack==="function"){renderTrack();renderDone()}$$("[data-i18n]").forEach(n=>{if(c[n.dataset.i18n])n.textContent=c[n.dataset.i18n]});$$("[data-i18n-aria]").forEach(n=>n.setAttribute("aria-label",c[n.dataset.i18nAria]));splitHeading();input.placeholder=c.search;input.setAttribute("aria-label",c.search);empty.textContent=c.empty;langBtn.textContent=lang()==="en"?"አማ":"EN";langBtn.setAttribute("aria-label",lang()==="en"?"Switch language to Amharic":"ቋንቋን ወደ እንግሊዝኛ ይቀይሩ");labels();if(typeof renderAuth==="function")renderAuth();requestAnimationFrame(moveInk);if(persist)save()}
+function setLanguage(v,persist){root.lang=v==="am"?"am":"en";if(typeof renderInfo==="function")renderInfo();const c=copy[lang()];if(typeof renderTrack==="function"){renderTrack();renderDone()}$$("[data-i18n]").forEach(n=>{if(c[n.dataset.i18n])n.textContent=c[n.dataset.i18n]});$$("[data-i18n-aria]").forEach(n=>n.setAttribute("aria-label",c[n.dataset.i18nAria]));splitHeading();input.placeholder=c.search;input.setAttribute("aria-label",c.search);empty.textContent=c.empty;langBtn.textContent=lang()==="en"?"አማ":"EN";langBtn.setAttribute("aria-label",lang()==="en"?"Switch language to Amharic":"ቋንቋን ወደ እንግሊዝኛ ይቀይሩ");labels();if(typeof renderAuth==="function")renderAuth();if(window.refreshTrending)window.refreshTrending();requestAnimationFrame(moveInk);if(persist)save()}
 /* theme switch: circular reveal from the button */
 function switchTheme(){const next=dark()?"light":"dark";if(reduce||!document.startViewTransition){setTheme(next,true);return}
 const r=themeBtn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
@@ -1542,14 +2134,14 @@ function bindOptionList(ul){
   pick(0);
 }
 /* League of Legends: two sections in the order panel, Ethiopia and Global */
-const LOL_TIER_GROUPS={ethiopia:`<ul class="prices"><li data-etb="800" data-usd="4.22"><span class="opt"><b>575 RP · Ethiopia</b><small>Ethiopia region</small></span><span class="pw"><span class="price">800 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $4.22</small></span></li></ul>`,global:`<ul class="prices"><li data-etb="1090" data-usd="5.74"><span class="opt"><b>575 RP · Global</b><small>Global</small></span><span class="pw"><span class="price">1,090 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $5.74</small></span></li></ul>`};
+const LOL_TIER_GROUPS={ethiopia:`<ul class="prices"><li data-etb="800" data-usd="4.22"><span class="opt"><b>575 RP · Ethiopia</b><small>Ethiopia region</small></span><span class="pw"><span class="price">800 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 4.22 USDT</small></span></li></ul>`,global:`<ul class="prices"><li data-etb="1090" data-usd="5.74"><span class="opt"><b>575 RP · Global</b><small>Global</small></span><span class="pw"><span class="price">1,090 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 5.74 USDT</small></span></li></ul>`};
 let activeLolGroup="ethiopia";
 function buildLolGroupUI(k){activeLolGroup=k==="global"?"global":"ethiopia";const wrap=document.createElement("div");wrap.className="roblox-tier-box";const sw=document.createElement("div");sw.className="tier-sections";sw.setAttribute("role","group");sw.setAttribute("aria-label","League of Legends region");
 const defs=[{k:"ethiopia",title:"Ethiopia",sub:"Ethiopia region · 575 RP"},{k:"global",title:"Global",sub:"Works worldwide · 575 RP"}];
 defs.forEach(d=>{const b=document.createElement("button");b.type="button";b.className="tier-sec-btn";b.setAttribute("aria-pressed",String(d.k===activeLolGroup));b.innerHTML="<b></b><small></small>";b.querySelector("b").textContent=d.title;b.querySelector("small").textContent=d.sub;b.addEventListener("click",()=>{detailList.replaceChildren(buildLolGroupUI(d.k));bindOptionList(detailList.querySelector(".prices"))});sw.append(b)});
 const temp=document.createElement("div");temp.innerHTML=LOL_TIER_GROUPS[activeLolGroup];wrap.append(sw,temp.firstElementChild);return wrap}
 /* Sea of Thieves: two sections in the order panel, Ethiopia (birr) and Global (USDT) */
-const SOT_TIER_GROUPS={ethiopia:`<ul class="prices"><li data-etb="300" data-usd="1.58"><span class="opt"><b>150 coins</b><small>Outsetter’s Secret Stash Pack</small></span><span class="pw"><span class="price">300 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $1.58</small></span></li><li data-etb="900" data-usd="4.74"><span class="opt"><b>550 coins</b><small>Outsetter’s Lost Chest Pack</small></span><span class="pw"><span class="price">900 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $4.74</small></span></li><li data-etb="1500" data-usd="7.89"><span class="opt"><b>1000 coins</b><small>Outsetter’s Hidden Trove Pack</small></span><span class="pw"><span class="price">1,500 <i data-i18n="etb">ETB</i></span><small class="usd">≈ $7.89</small></span></li></ul>`,global:`<ul class="prices"><li data-etb="260" data-usd="1.45"><span class="opt"><b>150 Ancient Coins</b><small>Global · Ancient Coins</small></span><span class="pw"><span class="price">260 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 1.45 USDT</small></span></li><li data-etb="670" data-usd="3.72"><span class="opt"><b>550 Ancient Coins</b><small>Global · Ancient Coins</small></span><span class="pw"><span class="price">670 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 3.72 USDT</small></span></li><li data-etb="1280" data-usd="7.08"><span class="opt"><b>1,000 Ancient Coins</b><small>Global · Ancient Coins</small></span><span class="pw"><span class="price">1,280 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 7.08 USDT</small></span></li></ul>`};
+const SOT_TIER_GROUPS={ethiopia:`<ul class="prices"><li data-etb="300" data-usd="1.58"><span class="opt"><b>150 coins</b><small>Outsetter’s Secret Stash Pack</small></span><span class="pw"><span class="price">300 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 1.58 USDT</small></span></li><li data-etb="900" data-usd="4.74"><span class="opt"><b>550 coins</b><small>Outsetter’s Lost Chest Pack</small></span><span class="pw"><span class="price">900 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 4.74 USDT</small></span></li><li data-etb="1500" data-usd="7.89"><span class="opt"><b>1000 coins</b><small>Outsetter’s Hidden Trove Pack</small></span><span class="pw"><span class="price">1,500 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 7.89 USDT</small></span></li></ul>`,global:`<ul class="prices"><li data-etb="260" data-usd="1.45"><span class="opt"><b>150 Ancient Coins</b><small>Global · Ancient Coins</small></span><span class="pw"><span class="price">260 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 1.45 USDT</small></span></li><li data-etb="670" data-usd="3.72"><span class="opt"><b>550 Ancient Coins</b><small>Global · Ancient Coins</small></span><span class="pw"><span class="price">670 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 3.72 USDT</small></span></li><li data-etb="1280" data-usd="7.08"><span class="opt"><b>1,000 Ancient Coins</b><small>Global · Ancient Coins</small></span><span class="pw"><span class="price">1,280 <i data-i18n="etb">ETB</i></span><small class="usd">≈ 7.08 USDT</small></span></li></ul>`};
 let activeSotGroup="ethiopia";
 function buildSotGroupUI(k){activeSotGroup=k==="global"?"global":"ethiopia";const wrap=document.createElement("div");wrap.className="roblox-tier-box";const sw=document.createElement("div");sw.className="tier-sections";sw.setAttribute("role","group");sw.setAttribute("aria-label","Sea of Thieves region");
 const defs=[{k:"ethiopia",title:"Ethiopia",sub:"Ethioregion"},{k:"global",title:"Global",sub:"Works worldwide · Ancient Coins"}];
@@ -1637,11 +2229,13 @@ const MAXMB=10;let rUrl=null;
 const fmtSize=n=>n<1048576?Math.max(1,Math.round(n/1024))+" KB":(n/1048576).toFixed(1)+" MB";
 function clearReceipt(){if(rUrl){URL.revokeObjectURL(rUrl);rUrl=null}rIn.value="";chip.hidden=true;upBtn.hidden=false;fThumb.replaceChildren();setErr(rIn,"")}
 function takeReceipt(file){if(!file)return;
-if(!(file.type.startsWith("image/")||file.type==="application/pdf")){rIn.value="";setErr(rIn,"receiptType");return}
+const isImg=file.type.startsWith("image/")||/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name);
+const isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name);
+if(!(isImg||isPdf)){rIn.value="";setErr(rIn,"receiptType");return}
 if(file.size>MAXMB*1048576){rIn.value="";setErr(rIn,"receiptSize");return}
 if(rUrl){URL.revokeObjectURL(rUrl);rUrl=null}setErr(rIn,"");
 fName.textContent=file.name;fSize.textContent=fmtSize(file.size);fThumb.replaceChildren();
-if(file.type.startsWith("image/")){rUrl=URL.createObjectURL(file);const im=document.createElement("img");im.alt="";im.src=rUrl;fThumb.append(im)}else fThumb.textContent="PDF";
+if(isImg&&file.type.startsWith("image/")){rUrl=URL.createObjectURL(file);const im=document.createElement("img");im.alt="";im.src=rUrl;fThumb.append(im)}else fThumb.textContent=isPdf?"PDF":"IMG";
 chip.hidden=false;upBtn.hidden=true;$("#file-x").focus()}
 upBtn.addEventListener("click",()=>rIn.click());
 rIn.addEventListener("change",()=>takeReceipt(rIn.files[0]));
@@ -1757,7 +2351,7 @@ const HEART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-
 products.forEach(p=>{const nm=p.dataset.name;if(!nm||p.querySelector(".fav-btn"))return;const b=document.createElement("button");b.type="button";b.className="fav-btn";b.dataset.fav=nm;b.innerHTML=HEART_SVG;b.addEventListener("click",e=>{e.stopPropagation();toggleFav(nm)});p.append(b)});
 syncFavButtons();
 
-let trId=null,trFilter="all",ordersSyncing=false,ordersSyncedUid=null,ordersSyncedAt=0,liveTimer=null;const liveSt={},liveAt={},pend=new Set();const trPage=$("#track-page");
+let trId=null,trFilter="all",ordersSyncing=false,ordersSyncFailed=false,ordersSyncedUid=null,ordersSyncedAt=0,liveTimer=null;const liveSt={},liveAt={},pend=new Set();const trPage=$("#track-page");
 const onTrack=()=>document.body.classList.contains("on-track");
 function syncMyOrders(force){
   if(!ORDER_ENDPOINT||!authOk()||ordersSyncing)return;
@@ -1766,9 +2360,10 @@ function syncMyOrders(force){
   if(onTrack())renderTrack();
   const uid=user.sub;
   fetch(ORDER_ENDPOINT.replace(/\/+$/,"")+"/orders",{headers:{Accept:"application/json",Authorization:"Bearer "+user.credential}})
-    .then(r=>r.ok?r.json():null)
+    .then(r=>r.ok?r.json():Promise.reject())
     .then(j=>{
       if(!j||!Array.isArray(j.orders))return;
+      ordersSyncFailed=false;
       const all=loadAll();
       const map=new Map(all.map(x=>[x.id,x]));
       j.orders.forEach(srv=>{
@@ -1793,7 +2388,7 @@ function syncMyOrders(force){
       const next=[...map.values()].sort((a,b)=>(b.created||0)-(a.created||0));
       saveOrders(next);
     })
-    .catch(()=>{})
+    .catch(()=>{ordersSyncFailed=true})
     .finally(()=>{ordersSyncing=false;ordersSyncedUid=uid;ordersSyncedAt=Date.now();if(onTrack())renderTrack()});
 }
 function startLivePoll(){clearInterval(liveTimer);liveTimer=setInterval(()=>{if(onTrack()&&authOk()&&!document.hidden)syncMyOrders(true)},15000)}
@@ -1842,6 +2437,7 @@ function renderTrack(){
   btns.append(refBtn,outBtn);
   hero.append(idBox,btns);
   rootFrag.append(hero);
+  if(ordersSyncFailed&&orders.length)rootFrag.append(mk("p","tr-hint",c.cachedOrders));
 
   /* 2. 3-Column KPI Summary Strip */
   const kpis=mk("div","kpi-grid");
@@ -2063,9 +2659,9 @@ const go=()=>requestAnimationFrame(()=>root.classList.add("ready"));
 (function(){
   const card=document.getElementById("tr-card");
   if(!card)return;
-  const S=[{t:"Roblox Robux",d:"Starter packs for quick top-ups. Global, redeem on Roblox.",tiers:[["50 Robux","190","0.98"],["100 Robux","310","1.60"],["300 Robux","770","3.98"],["500 Robux","1,180","6.10"]]},
-    {t:"Roblox Robux",d:"Most popular bundles. Global, redeem on Roblox.",tiers:[["840 Robux","1,800","9.29"],["1,050 Robux","2,250","11.61"],["2,000 Robux","4,300","22.21"]]},
-    {t:"Roblox Robux",d:"Large bundles for big spenders. Global, redeem on Roblox.",tiers:[["4,500 Robux","10,250","52.94"],["10,000 Robux","21,180","109.42"],["17,000 Robux","32,700","168.94"]]}
+  const S=[{t:"Roblox Robux",d:{en:"Starter packs for quick top-ups. Global, redeem on Roblox.",am:"ለፈጣን ቶፕ-አፕ መጀመሪያ ጥቅሎች። ግሎባል፣ በRoblox ላይ ይጠቀሙ።"},tiers:[["50 Robux","190","0.98"],["100 Robux","310","1.60"],["300 Robux","770","3.98"],["500 Robux","1,180","6.10"]]},
+    {t:"Roblox Robux",d:{en:"Most popular bundles. Global, redeem on Roblox.",am:"በብዛት የሚፈለጉ ጥቅሎች። ግሎባል፣ በRoblox ላይ ይጠቀሙ።"},tiers:[["840 Robux","1,800","9.29"],["1,050 Robux","2,250","11.61"],["2,000 Robux","4,300","22.21"]]},
+    {t:"Roblox Robux",d:{en:"Large bundles for big spenders. Global, redeem on Roblox.",am:"ለትልቅ ተጫዋቾች ትላልቅ ጥቅሎች። ግሎባል፣ በRoblox ላይ ይጠቀሙ።"},tiers:[["4,500 Robux","10,250","52.94"],["10,000 Robux","21,180","109.42"],["17,000 Robux","32,700","168.94"]]}
   ];
   const title=document.getElementById("tr-title"),desc=document.getElementById("tr-desc"),
         grid=document.getElementById("tr-grid"),dotsWrap=document.getElementById("tr-dots"),
@@ -2077,13 +2673,14 @@ const go=()=>requestAnimationFrame(()=>root.classList.add("ready"));
     b.addEventListener("click",()=>{go(i);if(auto)start();});
     dotsWrap.append(b);return b;});
   function draw(i){
-    const s=S[i];title.textContent=s.t;desc.textContent=s.d;
+    const s=S[i],isAm=document.documentElement.lang==="am";title.textContent=s.t;desc.textContent=s.d[isAm?"am":"en"];
     grid.replaceChildren(...s.tiers.map(([pack,etb,usd])=>{
       const li=document.createElement("li");li.className="tr-tile";
-      const sm=document.createElement("small");sm.textContent=pack+" \u00B7 \u2248 $"+usd;
-      const b=document.createElement("b");b.textContent="ETB "+etb;
+      const sm=document.createElement("small");sm.textContent=pack+" \u00B7 \u2248 "+usd+" USDT";
+      const b=document.createElement("b");b.textContent=(isAm?"ብር ":"ETB ")+etb;
       li.append(sm,b);return li;}));
   }
+  window.refreshTrending=()=>draw(cur);
   function go(i){
     cur=(i+S.length)%S.length;draw(cur);
     dots.forEach((d,k)=>d.classList.toggle("on",k===cur));
@@ -2104,3 +2701,5 @@ const go=()=>requestAnimationFrame(()=>root.classList.add("ready"));
 <script>(function(){const card=document.getElementById("tr-card");if(!card)return;card.querySelector(".tr-buy").addEventListener("click",e=>{const b=document.querySelector('.product[data-name="roblox"] .product-link');if(b){e.preventDefault();b.click()}})})();</script>
 </body>
 </html>
+index.html
+Displaying index.html.
