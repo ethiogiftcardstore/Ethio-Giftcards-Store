@@ -2101,5 +2101,49 @@ const go=()=>requestAnimationFrame(()=>root.classList.add("ready"));
 })();
 </script>
 <script>(function(){const card=document.getElementById("tr-card");if(!card)return;card.querySelector(".tr-buy").addEventListener("click",e=>{const b=document.querySelector('.product[data-name="roblox"] .product-link');if(b){e.preventDefault();b.click()}})})();</script>
+<script>
+(function () {
+  const IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes of no interaction
+  const VERIFICATION_PAGE_URL = "/security-verification.html";
+
+  let idleTimer = null;
+
+  function sendBackToVerification() {
+    try {
+      sessionStorage.removeItem("turnstile_verified_at");
+    } catch (e) {}
+
+    const currentPath = window.location.pathname + window.location.search;
+    const separator = VERIFICATION_PAGE_URL.includes("?") ? "&" : "?";
+    const target =
+      VERIFICATION_PAGE_URL +
+      separator +
+      "next=" +
+      encodeURIComponent(currentPath || "/");
+
+    window.location.replace(target);
+  }
+
+  function resetIdleTimer() {
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(sendBackToVerification, IDLE_TIMEOUT_MS);
+  }
+
+  const activityEvents = [
+    "mousemove",
+    "mousedown",
+    "keydown",
+    "scroll",
+    "touchstart",
+    "click"
+  ];
+
+  activityEvents.forEach((eventName) => {
+    window.addEventListener(eventName, resetIdleTimer, { passive: true });
+  });
+
+  resetIdleTimer();
+})();
+</script>
 </body>
 </html>
