@@ -2466,12 +2466,12 @@ b.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"})
     const go=x=>{tab=x;draw();poll()};
     $("ec-chips").replaceChildren(...(tab==="live"?[chip(t.back,()=>go("ai"),"main")]:ai.length?[chip(t.live,()=>go("live"),"main")]:[chip(t.live,()=>go("live"),"main"),...t.q.map(q=>chip(q,()=>{$("ec-in").value=q;send()}))]));
     $("ec-sub").textContent=t.sub;$("ec-in").placeholder=t.ph;$("ec-note").textContent="";$("ec-lang").textContent=L==="am"?"EN":"አማ";
-    const locked=tab==="ai"&&!authOk();
+    const locked=!authOk();
     if(locked){
       const am=L==="am",p=document.createElement("p");
-      p.textContent=am?"AI ረዳቱን ለመጠቀም እባክዎ በGoogle ይግቡ።":"Please sign in with Google to use the AI assistant.";
+      p.textContent=am?"ቻቱን ለመጠቀም እባክዎ በGoogle ይግቡ።":"Please sign in with Google to use the chat.";
       $("ec-log").replaceChildren(p);
-      $("ec-chips").replaceChildren(chip(am?"በGoogle ይግቡ":"Sign in with Google",openAuth,"main"),chip(t.live,()=>go("live")));
+      $("ec-chips").replaceChildren(chip(am?"በGoogle ይግቡ":"Sign in with Google",openAuth,"main"));
     }
     $("ec-in").disabled=$("ec-send").disabled=$("ec-pic").disabled=locked;
     if(busy&&tab===waiting){const d=document.createElement("p");d.className="dots";d.setAttribute("aria-label","…");d.innerHTML="<i></i><i></i><i></i>";$("ec-log").append(d)}
@@ -2480,17 +2480,18 @@ b.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"})
   const post=async(path,data)=>{const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!r.ok)throw r.status;return r.json()};
   async function poll(){
     if($("ec-box").hidden||tab!=="live")return;
-    try{const d=await (await fetch(API+"/poll?sid="+sid)).json();if(d.messages&&d.messages.length!==live.length){live=d.messages;let k=pics.length;for(let i=live.length-1;i>=0&&k;i--)if(live[i].who==="customer"&&live[i].text.startsWith("📷"))live[i].img=pics[--k];draw()}}catch(e){}
+    if(!authOk())return;
+    try{const d=await (await fetch(API+"/poll",{headers:{Authorization:"Bearer "+user.credential}})).json();if(d.messages&&d.messages.length!==live.length){live=d.messages;let k=pics.length;for(let i=live.length-1;i>=0&&k;i--)if(live[i].who==="customer"&&live[i].text.startsWith("📷"))live[i].img=pics[--k];draw()}}catch(e){}
   }
   async function send(img){
     img=typeof img==="string"?img:"";
-    const typed=$("ec-in").value.trim(),text=typed||(img?"📷":""),t=tab,image=img.split(",")[1];if(!text||busy||(t==="ai"&&!authOk()))return;
+    const typed=$("ec-in").value.trim(),text=typed||(img?"📷":""),t=tab,image=img.split(",")[1];if(!text||busy||!authOk())return;
     busy=true;waiting=t;$("ec-send").disabled=true;
     try{
       if(t==="ai"){
         ai.push({who:"you",text,img});$("ec-in").value="";draw();
         const d=await post("/ai",{history:ai.map(m=>({who:m.who,text:m.text})),image,token:user.credential});ai.push({who:"ai",text:d.text});
-      }else{draw();await post("/send",{sid,text:typed,image});$("ec-in").value="";if(img)pics.push(img);await poll()}
+      }else{draw();await post("/send",{text:typed,image,token:user.credential});$("ec-in").value="";if(img)pics.push(img);await poll()}
     }catch(e){
       if(t==="ai"){ai.pop();$("ec-in").value=typed;if(e===401)signOut();draw()}
       $("ec-note").textContent=T[L].fail;
@@ -2515,7 +2516,7 @@ b.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"})
   };
   $("ec-in").onkeydown=e=>{if(e.key==="Enter")send()};
   setInterval(poll,5000);
-  new MutationObserver(()=>{if(!authOk())ai=[];if(!$("ec-box").hidden)draw()}).observe(document.querySelector("#acct"),{attributes:true,childList:true});
+  new MutationObserver(()=>{if(!authOk()){ai=[];live=[];pics=[]}if(!$("ec-box").hidden)draw()}).observe(document.querySelector("#acct"),{attributes:true,childList:true});
 })();
 </script>
 </body>
