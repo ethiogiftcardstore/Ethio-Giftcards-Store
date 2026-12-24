@@ -2453,216 +2453,70 @@ b.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"})
 (function(){
   const API="https://ethiogiftcardschatbot.ethiogiftcards-et.workers.dev";
   const $=id=>document.getElementById(id);
-  const T={
-    en:{
-      sub:"AI helper · English & አማርኛ",
-      hi:"Hi! I’m the Ethio Giftcards assistant. Pick a question below, type your own, or tap Live support to write to our team.",
-      liveHi:"You’re writing to our team. Replies appear here.",
-      live:"Live support",
-      back:"AI assistant",
-      ph:"Type your question…",
-      lockPh:"Sign in with Google to chat…",
-      lockMsg:"Please sign in with Google to use the chatbot (both AI assistant and Live support).",
-      lockBtn:"Sign in with Google",
-      fail:"Not sent. Try again, or message @ethiogiftcards_support on Telegram.",
-      expired:"Your session expired. Please sign in with Google again.",
-      q:["How do I buy?","Which payment methods can I use?","How long does delivery take?","How do I redeem my code?","Problem with my order","Refunds and replacements"]
-    },
-    am:{
-      sub:"AI ረዳት · English & አማርኛ",
-      hi:"ሰላም! የEthio Giftcards ረዳት ነኝ። ጥያቄ ይምረጡ፣ የራስዎን ይጻፉ፣ ወይም ቡድናችንን ለማግኘት የቀጥታ ድጋፍን ይጫኑ።",
-      liveHi:"ለቡድናችን እየጻፉ ነው። መልሶች እዚህ ይታያሉ።",
-      live:"የቀጥታ ድጋፍ",
-      back:"AI ረዳት",
-      ph:"ጥያቄዎን ይጻፉ…",
-      lockPh:"ለመወያየት በGoogle ይግቡ…",
-      lockMsg:"ቻትቦቱን (AI ረዳትን እና የቀጥታ ድጋፍን) ለመጠቀም እባክዎ በGoogle ይግቡ።",
-      lockBtn:"በGoogle ይግቡ",
-      fail:"አልተላከም። እንደገና ይሞክሩ ወይም በቴሌግራም @ethiogiftcards_support ያግኙን።",
-      expired:"የመግቢያ ጊዜዎ አብቅቷል። እባክዎ በGoogle እንደገና ይግቡ።",
-      q:["እንዴት ልግዛ?","ምን የክፍያ ዘዴዎች አሉ?","ማድረስ ምን ያህል ጊዜ ይወስዳል?","ኮዴን እንዴት ልጠቀም?","በትዕዛዜ ላይ ችግር","ተመላሽ ገንዘብ እና ምትክ"]
-    }
-  };
+  const T={en:{sub:"AI helper · English & አማርኛ",hi:"Hi! I’m the Ethio Giftcards assistant. Pick a question below, type your own, or tap Live support to write to our team.",liveHi:"You’re writing to our team. Replies appear here.",live:"Live support",back:"AI assistant",ph:"Type your question…",fail:"Not sent. Try again, or message @ethiogiftcards_support on Telegram.",q:["How do I buy?","Which payment methods can I use?","How long does delivery take?","How do I redeem my code?","Problem with my order","Refunds and replacements"]},
+  am:{sub:"AI ረዳት · English & አማርኛ",hi:"ሰላም! የEthio Giftcards ረዳት ነኝ። ጥያቄ ይምረጡ፣ የራስዎን ይጻፉ፣ ወይም ቡድናችንን ለማግኘት የቀጥታ ድጋፍን ይጫኑ።",liveHi:"ለቡድናችን እየጻፉ ነው። መልሶች እዚህ ይታያሉ።",live:"የቀጥታ ድጋፍ",back:"AI ረዳት",ph:"ጥያቄዎን ይጻፉ…",fail:"አልተላከም። እንደገና ይሞክሩ ወይም በቴሌግራም @ethiogiftcards_support ያግኙን።",q:["እንዴት ልግዛ?","ምን የክፍያ ዘዴዎች አሉ?","ማድረስ ምን ያህል ጊዜ ይወስዳል?","ኮዴን እንዴት ልጠቀም?","በትዕዛዜ ላይ ችግር","ተመላሽ ገንዘብ እና ምትክ"]}};
   let L=document.documentElement.lang==="am"?"am":"en";
-  let tab="ai",ai=[],live=[],busy=false,waiting="",pics=[],lastSub=null,noteKey="",gen=0;
-
-  function newSid(){
-    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
-    return "ec-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
-  }
-  function getSid(){
-    if(!authOk()||!user||!user.sub)return null;
-    const key="ec-sid-"+user.sub;
-    let id=null;
-    try{id=localStorage.getItem(key)}catch(e){}
-    if(!id){
-      id=newSid();
-      try{localStorage.setItem(key,id)}catch(e){}
-    }
-    return id;
-  }
-  function clearState(){
-    gen++;
-    ai=[];live=[];pics=[];tab="ai";waiting="";busy=false;
-    $("ec-in").value="";$("ec-file").value="";
-  }
-  function syncUser(){
-    const sub=authOk()&&user&&user.sub?user.sub:null;
-    if(sub!==lastSub){
-      clearState();
-      noteKey="";
-      lastSub=sub;
-    }
-    return !!sub;
-  }
+  let tab="ai",ai=[],live=[],busy=false,waiting="",pics=[],sid;
+  try{sid=localStorage.getItem("ec-sid")}catch(e){}
+  if(!sid){sid=crypto.randomUUID();try{localStorage.setItem("ec-sid",sid)}catch(e){}}
   function draw(){
-    const inn=syncUser(),t=T[L],locked=!inn;
-    $("ec-sub").textContent=t.sub;
-    $("ec-lang").textContent=L==="am"?"EN":"አማ";
-    $("ec-note").textContent=noteKey?t[noteKey]:"";
-    const chip=(label,fn,cls)=>{
-      const b=document.createElement("button");
-      b.type="button";b.textContent=label;b.className=cls||"";b.onclick=fn;
-      return b;
-    };
+    const t=T[L],list=[{who:"ai",text:tab==="ai"?t.hi:t.liveHi},...(tab==="ai"?ai:live)];
+    $("ec-log").replaceChildren(...list.map(m=>{const p=document.createElement("p");p.textContent=m.text;if(m.img){const im=document.createElement("img");im.src=m.img;im.alt="";im.onload=()=>$("ec-scroll").scrollTop=1e6;p.prepend(im)}if(m.who==="you"||m.who==="customer")p.className="me";return p}));
+    const chip=(label,fn,cls)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.className=cls||"";b.onclick=fn;return b};
+    const go=x=>{tab=x;draw();poll()};
+    $("ec-chips").replaceChildren(...(tab==="live"?[chip(t.back,()=>go("ai"),"main")]:ai.length?[chip(t.live,()=>go("live"),"main")]:[chip(t.live,()=>go("live"),"main"),...t.q.map(q=>chip(q,()=>{$("ec-in").value=q;send()}))]));
+    $("ec-sub").textContent=t.sub;$("ec-in").placeholder=t.ph;$("ec-note").textContent="";$("ec-lang").textContent=L==="am"?"EN":"አማ";
+    const locked=tab==="ai"&&!authOk();
     if(locked){
-      const p=document.createElement("p");
-      p.textContent=t.lockMsg;
+      const am=L==="am",p=document.createElement("p");
+      p.textContent=am?"AI ረዳቱን ለመጠቀም እባክዎ በGoogle ይግቡ።":"Please sign in with Google to use the AI assistant.";
       $("ec-log").replaceChildren(p);
-      $("ec-chips").replaceChildren(chip(t.lockBtn,openAuth,"main"));
-      $("ec-in").placeholder=t.lockPh;
-      $("ec-in").value="";
-      $("ec-in").disabled=$("ec-send").disabled=$("ec-pic").disabled=$("ec-file").disabled=$("ec-reset").disabled=true;
-      $("ec-scroll").scrollTop=1e6;
-      return;
+      $("ec-chips").replaceChildren(chip(am?"በGoogle ይግቡ":"Sign in with Google",openAuth,"main"),chip(t.live,()=>go("live")));
     }
-    const list=[{who:"ai",text:tab==="ai"?t.hi:t.liveHi},...(tab==="ai"?ai:live)];
-    $("ec-log").replaceChildren(...list.map(m=>{
-      const p=document.createElement("p");
-      p.textContent=typeof m.text==="string"?m.text:"";
-      if(m.img){
-        const im=document.createElement("img");
-        im.src=m.img;im.alt="";
-        im.onload=()=>{$("ec-scroll").scrollTop=1e6};
-        p.prepend(im);
-      }
-      if(m.who==="you"||m.who==="customer")p.className="me";
-      return p;
-    }));
-    const go=x=>{if(!syncUser()){draw();return}tab=x;noteKey="";draw();poll()};
-    $("ec-chips").replaceChildren(...(
-      tab==="live"
-        ?[chip(t.back,()=>go("ai"),"main")]
-        :ai.length
-          ?[chip(t.live,()=>go("live"),"main")]
-          :[chip(t.live,()=>go("live"),"main"),...t.q.map(q=>chip(q,()=>{if(!syncUser()||busy)return;$("ec-in").value=q;send()}))]
-    ));
-    $("ec-in").placeholder=t.ph;
-    $("ec-in").disabled=$("ec-reset").disabled=false;
-    $("ec-send").disabled=$("ec-pic").disabled=$("ec-file").disabled=busy;
-    if(busy&&tab===waiting){
-      const d=document.createElement("p");
-      d.className="dots";d.setAttribute("aria-label","…");
-      d.innerHTML="<i></i><i></i><i></i>";
-      $("ec-log").append(d);
-    }
+    $("ec-in").disabled=$("ec-send").disabled=$("ec-pic").disabled=locked;
+    if(busy&&tab===waiting){const d=document.createElement("p");d.className="dots";d.setAttribute("aria-label","…");d.innerHTML="<i></i><i></i><i></i>";$("ec-log").append(d)}
     $("ec-scroll").scrollTop=1e6;
   }
-  const post=async(path,data)=>{
-    const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-    if(!r.ok)throw r.status;
-    return r.json();
-  };
+  const post=async(path,data)=>{const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!r.ok)throw r.status;return r.json()};
   async function poll(){
-    if($("ec-box").hidden)return;
-    if(!syncUser()){draw();return}
-    if(tab!=="live")return;
-    const sid=getSid(),token=user.credential,myGen=gen;
-    if(!sid||!token)return;
-    try{
-      const r=await fetch(API+"/poll?sid="+encodeURIComponent(sid),{
-        headers:{"Authorization":"Bearer "+token}
-      });
-      if(myGen!==gen)return;
-      if(r.status===401){
-        signOut();syncUser();noteKey="expired";draw();return;
-      }
-      if(!r.ok)return;
-      const d=await r.json();
-      if(myGen!==gen||!syncUser()||tab!=="live")return;
-      if(Array.isArray(d.messages)&&d.messages.length!==live.length){
-        live=d.messages;
-        let k=pics.length;
-        for(let i=live.length-1;i>=0&&k;i--){
-          if(live[i].who==="customer"&&typeof live[i].text==="string"&&live[i].text.startsWith("📷")){
-            live[i].img=pics[--k];
-          }
-        }
-        draw();
-      }
-    }catch(e){}
+    if($("ec-box").hidden||tab!=="live")return;
+    try{const d=await (await fetch(API+"/poll?sid="+sid)).json();if(d.messages&&d.messages.length!==live.length){live=d.messages;let k=pics.length;for(let i=live.length-1;i>=0&&k;i--)if(live[i].who==="customer"&&live[i].text.startsWith("📷"))live[i].img=pics[--k];draw()}}catch(e){}
   }
   async function send(img){
-    if(!syncUser()){draw();return}
     img=typeof img==="string"?img:"";
-    const typed=$("ec-in").value.trim(),text=typed||(img?"📷":""),t=tab,image=img?img.split(",")[1]:undefined;
-    if(!text||busy)return;
-    const sid=getSid(),token=user.credential,myGen=gen;
-    if(!token||(t==="live"&&!sid)){draw();return}
-    busy=true;waiting=t;noteKey="";
-    $("ec-send").disabled=$("ec-pic").disabled=$("ec-file").disabled=true;
+    const typed=$("ec-in").value.trim(),text=typed||(img?"📷":""),t=tab,image=img.split(",")[1];if(!text||busy||(t==="ai"&&!authOk()))return;
+    busy=true;waiting=t;$("ec-send").disabled=true;
     try{
       if(t==="ai"){
-        ai.push({who:"you",text,img});
-        $("ec-in").value="";
-        draw();
-        const d=await post("/ai",{history:ai.map(m=>({who:m.who,text:m.text})),image,token});
-        if(myGen!==gen||!syncUser())return;
-        ai.push({who:"ai",text:d.text});
-      }else{
-        draw();
-        await post("/send",{sid,text,image,token});
-        if(myGen!==gen||!syncUser())return;
-        $("ec-in").value="";
-        if(img)pics.push(img);
-        await poll();
-        if(myGen!==gen||!syncUser())return;
-      }
+        ai.push({who:"you",text,img});$("ec-in").value="";draw();
+        const d=await post("/ai",{history:ai.map(m=>({who:m.who,text:m.text})),image,token:user.credential});ai.push({who:"ai",text:d.text});
+      }else{draw();await post("/send",{sid,text:typed,image});$("ec-in").value="";if(img)pics.push(img);await poll()}
     }catch(e){
-      if(myGen!==gen)return;
-      if(e===401){
-        signOut();syncUser();noteKey="expired";busy=false;draw();return;
-      }
-      if(t==="ai"&&syncUser()&&tab==="ai"){ai.pop();$("ec-in").value=typed}
-      noteKey="fail";
+      if(t==="ai"){ai.pop();$("ec-in").value=typed;if(e===401)signOut();draw()}
+      $("ec-note").textContent=T[L].fail;
     }
-    if(myGen!==gen)return;
-    busy=false;
-    draw();
+    busy=false;$("ec-send").disabled=false;
+    const note=$("ec-note").textContent;draw();if(note===T[L].fail)$("ec-note").textContent=note;
   }
   const open=on=>{$("ec-box").hidden=!on;$("ec-btn").hidden=on;if(on){draw();poll()}};
-  $("ec-btn").onclick=()=>open(true);
-  $("ec-x").onclick=()=>open(false);
+  $("ec-btn").onclick=()=>open(true);$("ec-x").onclick=()=>open(false);
   $("ec-lang").onclick=()=>{L=L==="am"?"en":"am";draw()};
-  $("ec-reset").onclick=()=>{if(!syncUser()){draw();return}gen++;ai=[];tab="ai";waiting="";busy=false;noteKey="";draw()};
+  $("ec-reset").onclick=()=>{ai=[];tab="ai";draw()};
   $("ec-send").onclick=()=>send();
-  $("ec-pic").onclick=()=>{if(!busy&&syncUser())$("ec-file").click();else if(!syncUser())draw()};
+  $("ec-pic").onclick=()=>{if(!busy)$("ec-file").click()};
   $("ec-file").onchange=async e=>{
-    const f=e.target.files[0];e.target.value="";
-    if(!f||!syncUser()){draw();return}
+    const f=e.target.files[0];e.target.value="";if(!f)return;
     try{
       const bmp=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
       c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
       const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
       send(c.toDataURL("image/jpeg",.8));
-    }catch(x){noteKey="fail";draw()}
+    }catch(x){$("ec-note").textContent=T[L].fail}
   };
-  $("ec-in").onkeydown=e=>{if(e.key==="Enter"&&!busy&&syncUser())send()};
+  $("ec-in").onkeydown=e=>{if(e.key==="Enter")send()};
   setInterval(poll,5000);
-  new MutationObserver(()=>{syncUser();if(!$("ec-box").hidden)draw()}).observe(document.querySelector("#acct"),{attributes:true,childList:true});
-  new MutationObserver(()=>{L=document.documentElement.lang==="am"?"am":"en";if(!$("ec-box").hidden)draw()}).observe(document.documentElement,{attributeFilter:["lang"]});
+  new MutationObserver(()=>{if(!authOk())ai=[];if(!$("ec-box").hidden)draw()}).observe(document.querySelector("#acct"),{attributes:true,childList:true});
 })();
 </script>
 </body>
 </html>
-
