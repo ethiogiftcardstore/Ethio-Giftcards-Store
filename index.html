@@ -2427,55 +2427,84 @@ b.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"})
 #ec-send{width:46px;border-radius:14px!important;background:#25457c!important;color:#fff!important;font-size:18px!important}
 #ec-note{display:block;margin-top:6px;font-size:11px;color:#5f6f88}
 </style>
+<style>
+[data-theme=dark] #ec-box{background:#0b1324;color:#eaf2ff;border-color:#24344f;color-scheme:dark}
+[data-theme=dark] #ec-box button,[data-theme=dark] #ec-scroll p,[data-theme=dark] #ec-in{background:#16233b;color:#eaf2ff;border-color:#2b3f60}
+[data-theme=dark] #ec-scroll p.me,[data-theme=dark] #ec-chips button.main{background:#3563b8;border-color:#3563b8;color:#fff}
+[data-theme=dark] #ec-foot{background:#0f1a2e;border-color:#24344f}
+[data-theme=dark] #ec-note{color:#93a4bf}
+#ec-scroll p.dots{display:flex;gap:5px;padding:15px 14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:ec-dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}
+.dots i:nth-child(3){animation-delay:.3s}
+@keyframes ec-dot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:.9;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.5}}
+#ec-pic{width:46px;flex:none;display:grid;place-items:center;border-radius:14px!important}
+#ec-scroll p img{display:block;max-width:180px;max-height:180px;border-radius:10px;margin-bottom:4px}
+#ec-note:empty{display:none}
+</style>
 <button id="ec-btn" type="button" aria-label="Chat"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></button>
 <div id="ec-box" hidden>
   <div id="ec-head"><span id="ec-av" aria-hidden="true">🤖</span><div><b>Ethio Assistant</b><small id="ec-sub"></small></div><button type="button" id="ec-lang"></button><button type="button" id="ec-reset" aria-label="Restart">↻</button><button type="button" id="ec-x" aria-label="Close">✕</button></div>
   <div id="ec-scroll"><div id="ec-log" aria-live="polite"></div><div id="ec-chips"></div></div>
-  <div id="ec-foot"><div id="ec-row"><input id="ec-in" maxlength="1000" aria-label="Your message"><button id="ec-send" type="button" aria-label="Send">➤</button></div><small id="ec-note"></small></div>
+  <div id="ec-foot"><div id="ec-row"><button id="ec-pic" type="button" aria-label="Upload image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4L6 21"/></svg></button><input id="ec-file" type="file" accept="image/*" hidden><input id="ec-in" maxlength="1000" aria-label="Your message"><button id="ec-send" type="button" aria-label="Send">➤</button></div><small id="ec-note"></small></div>
 </div>
 <script>
 (function(){
   const API="https://ethiogiftcardschatbot.ethiogiftcards-et.workers.dev";
   const $=id=>document.getElementById(id);
-  const T={en:{sub:"AI helper · English & አማርኛ",hi:"Hi! I’m the Ethio Giftcards assistant. Pick a question below, type your own, or tap Live support to write to our team.",liveHi:"You’re writing to our team. Replies appear here.",live:"Live support",back:"AI assistant",ph:"Type your question…",fail:"Not sent. Try again, or message @ethiogiftcards_support on Telegram.",ai:"AI replies can be wrong and are processed by Google Gemini. Don’t share passwords or codes.",team:"Messages go to our team on Telegram. Don’t send passwords or codes.",q:["How do I buy?","Which payment methods can I use?","How long does delivery take?","How do I redeem my code?","Problem with my order","Refunds and replacements"]},
-  am:{sub:"AI ረዳት · English & አማርኛ",hi:"ሰላም! የEthio Giftcards ረዳት ነኝ። ጥያቄ ይምረጡ፣ የራስዎን ይጻፉ፣ ወይም ቡድናችንን ለማግኘት የቀጥታ ድጋፍን ይጫኑ።",liveHi:"ለቡድናችን እየጻፉ ነው። መልሶች እዚህ ይታያሉ።",live:"የቀጥታ ድጋፍ",back:"AI ረዳት",ph:"ጥያቄዎን ይጻፉ…",fail:"አልተላከም። እንደገና ይሞክሩ ወይም በቴሌግራም @ethiogiftcards_support ያግኙን።",ai:"AI ሊሳሳት ይችላል፤ መልዕክቶች በGoogle Gemini ይሠራሉ። የይለፍ ቃል ወይም ኮድ አያጋሩ።",team:"መልዕክቶች በቴሌግራም ወደ ቡድናችን ይሄዳሉ። የይለፍ ቃል ወይም ኮድ አይላኩ።",q:["እንዴት ልግዛ?","ምን የክፍያ ዘዴዎች አሉ?","ማድረስ ምን ያህል ጊዜ ይወስዳል?","ኮዴን እንዴት ልጠቀም?","በትዕዛዜ ላይ ችግር","ተመላሽ ገንዘብ እና ምትክ"]}};
+  const T={en:{sub:"AI helper · English & አማርኛ",hi:"Hi! I’m the Ethio Giftcards assistant. Pick a question below, type your own, or tap Live support to write to our team.",liveHi:"You’re writing to our team. Replies appear here.",live:"Live support",back:"AI assistant",ph:"Type your question…",fail:"Not sent. Try again, or message @ethiogiftcards_support on Telegram.",q:["How do I buy?","Which payment methods can I use?","How long does delivery take?","How do I redeem my code?","Problem with my order","Refunds and replacements"]},
+  am:{sub:"AI ረዳት · English & አማርኛ",hi:"ሰላም! የEthio Giftcards ረዳት ነኝ። ጥያቄ ይምረጡ፣ የራስዎን ይጻፉ፣ ወይም ቡድናችንን ለማግኘት የቀጥታ ድጋፍን ይጫኑ።",liveHi:"ለቡድናችን እየጻፉ ነው። መልሶች እዚህ ይታያሉ።",live:"የቀጥታ ድጋፍ",back:"AI ረዳት",ph:"ጥያቄዎን ይጻፉ…",fail:"አልተላከም። እንደገና ይሞክሩ ወይም በቴሌግራም @ethiogiftcards_support ያግኙን።",q:["እንዴት ልግዛ?","ምን የክፍያ ዘዴዎች አሉ?","ማድረስ ምን ያህል ጊዜ ይወስዳል?","ኮዴን እንዴት ልጠቀም?","በትዕዛዜ ላይ ችግር","ተመላሽ ገንዘብ እና ምትክ"]}};
   let L=document.documentElement.lang==="am"?"am":"en";
-  let tab="ai",ai=[],live=[],busy=false,sid;
+  let tab="ai",ai=[],live=[],busy=false,waiting="",pics=[],sid;
   try{sid=localStorage.getItem("ec-sid")}catch(e){}
   if(!sid){sid=crypto.randomUUID();try{localStorage.setItem("ec-sid",sid)}catch(e){}}
   function draw(){
     const t=T[L],list=[{who:"ai",text:tab==="ai"?t.hi:t.liveHi},...(tab==="ai"?ai:live)];
-    $("ec-log").replaceChildren(...list.map(m=>{const p=document.createElement("p");p.textContent=m.text;if(m.who==="you"||m.who==="customer")p.className="me";return p}));
+    $("ec-log").replaceChildren(...list.map(m=>{const p=document.createElement("p");p.textContent=m.text;if(m.img){const im=document.createElement("img");im.src=m.img;im.alt="";im.onload=()=>$("ec-scroll").scrollTop=1e6;p.prepend(im)}if(m.who==="you"||m.who==="customer")p.className="me";return p}));
     const chip=(label,fn,cls)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.className=cls||"";b.onclick=fn;return b};
     const go=x=>{tab=x;draw();poll()};
     $("ec-chips").replaceChildren(...(tab==="live"?[chip(t.back,()=>go("ai"),"main")]:ai.length?[chip(t.live,()=>go("live"),"main")]:[chip(t.live,()=>go("live"),"main"),...t.q.map(q=>chip(q,()=>{$("ec-in").value=q;send()}))]));
-    $("ec-sub").textContent=t.sub;$("ec-in").placeholder=t.ph;$("ec-note").textContent=tab==="ai"?t.ai:t.team;$("ec-lang").textContent=L==="am"?"EN":"አማ";
+    $("ec-sub").textContent=t.sub;$("ec-in").placeholder=t.ph;$("ec-note").textContent="";$("ec-lang").textContent=L==="am"?"EN":"አማ";
+    if(busy&&tab===waiting){const d=document.createElement("p");d.className="dots";d.setAttribute("aria-label","…");d.innerHTML="<i></i><i></i><i></i>";$("ec-log").append(d)}
     $("ec-scroll").scrollTop=1e6;
   }
   const post=async(path,data)=>{const r=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!r.ok)throw 0;return r.json()};
   async function poll(){
     if($("ec-box").hidden||tab!=="live")return;
-    try{const d=await (await fetch(API+"/poll?sid="+sid)).json();if(d.messages&&d.messages.length!==live.length){live=d.messages;draw()}}catch(e){}
+    try{const d=await (await fetch(API+"/poll?sid="+sid)).json();if(d.messages&&d.messages.length!==live.length){live=d.messages;let k=pics.length;for(let i=live.length-1;i>=0&&k;i--)if(live[i].who==="customer"&&live[i].text.startsWith("📷"))live[i].img=pics[--k];draw()}}catch(e){}
   }
-  async function send(){
-    const text=$("ec-in").value.trim(),t=tab;if(!text||busy)return;
-    busy=true;$("ec-send").disabled=true;
+  async function send(img){
+    img=typeof img==="string"?img:"";
+    const typed=$("ec-in").value.trim(),text=typed||(img?"📷":""),t=tab,image=img.split(",")[1];if(!text||busy)return;
+    busy=true;waiting=t;$("ec-send").disabled=true;
     try{
       if(t==="ai"){
-        ai.push({who:"you",text});$("ec-in").value="";draw();
-        const d=await post("/ai",{history:ai});ai.push({who:"ai",text:d.text});draw();
-      }else{await post("/send",{sid,text});$("ec-in").value="";await poll()}
+        ai.push({who:"you",text,img});$("ec-in").value="";draw();
+        const d=await post("/ai",{history:ai.map(m=>({who:m.who,text:m.text})),image});ai.push({who:"ai",text:d.text});
+      }else{draw();await post("/send",{sid,text:typed,image});$("ec-in").value="";if(img)pics.push(img);await poll()}
     }catch(e){
-      if(t==="ai"){ai.pop();$("ec-in").value=text;draw()}
+      if(t==="ai"){ai.pop();$("ec-in").value=typed;draw()}
       $("ec-note").textContent=T[L].fail;
     }
     busy=false;$("ec-send").disabled=false;
+    const note=$("ec-note").textContent;draw();if(note===T[L].fail)$("ec-note").textContent=note;
   }
   const open=on=>{$("ec-box").hidden=!on;$("ec-btn").hidden=on;if(on){draw();poll()}};
   $("ec-btn").onclick=()=>open(true);$("ec-x").onclick=()=>open(false);
   $("ec-lang").onclick=()=>{L=L==="am"?"en":"am";draw()};
   $("ec-reset").onclick=()=>{ai=[];tab="ai";draw()};
-  $("ec-send").onclick=send;
+  $("ec-send").onclick=()=>send();
+  $("ec-pic").onclick=()=>{if(!busy)$("ec-file").click()};
+  $("ec-file").onchange=async e=>{
+    const f=e.target.files[0];e.target.value="";if(!f)return;
+    try{
+      const bmp=await createImageBitmap(f),k=Math.min(1,1280/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
+      c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+      const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+      send(c.toDataURL("image/jpeg",.8));
+    }catch(x){$("ec-note").textContent=T[L].fail}
+  };
   $("ec-in").onkeydown=e=>{if(e.key==="Enter")send()};
   setInterval(poll,5000);
 })();
