@@ -1837,7 +1837,7 @@ const saveOrders=a=>{try{localStorage.setItem(OKEY,JSON.stringify(a.slice(0,100)
 const newId=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint32Array(6);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(r);else for(let i=0;i<6;i++)r[i]=Math.floor(Math.random()*4e9);return"ETH-"+[...r].map(n=>c[n%c.length]).join("")};
 const cBtn=$("#confirm-btn"),cErr=$("#confirm-err"),done=$("#order-done"),cHint=$(".confirm-hint");let lastOrder=null;
 function cfmErr(k){if(k){cErr.dataset.i18n=k;cErr.textContent=copy[lang()][k]}else{delete cErr.dataset.i18n;cErr.textContent=""}}
-function resetConfirm(){lastOrder=null;done.hidden=true;done.replaceChildren();cBtn.hidden=false;cHint.hidden=false;if(typeof txIn!=="undefined"&&txIn){txIn.value="";setErr(txIn,"")}cfmErr("");syncLock()}
+function resetConfirm(){lastOrder=null;done.hidden=true;done.replaceChildren();cBtn.hidden=false;cHint.hidden=false;if(typeof txIn!=="undefined"&&txIn){txIn.value="";setErr(txIn,"")}cfmErr("");cBtn.disabled=false}
 products.forEach(p=>p.addEventListener("click",resetConfirm));
 function renderDone(){if(!lastOrder){return}const c=copy[lang()],o=lastOrder;done.hidden=false;
 done.innerHTML='<p class="od-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></p><p class="od-text"></p><div class="od-id"><div><small></small><b></b></div></div><p class="od-text od-save"></p><div class="od-actions"></div>';
@@ -1847,7 +1847,7 @@ done.querySelector(".od-id").append(copyBtn(o.id));done.querySelector(".od-save"
 const acts=done.querySelector(".od-actions"),t=document.createElement("button");t.type="button";t.className="primary";t.textContent=c.trackOrder;t.addEventListener("click",()=>showTrack(o.id));acts.append(t);
 if(SELLER_TELEGRAM){const a=document.createElement("a");a.className="ghost";a.target="_blank";a.rel="noopener";a.textContent=c.sendTg;
 a.href="https://t.me/"+SELLER_TELEGRAM+"?text="+encodeURIComponent("Order "+o.id+"\n"+o.game+" · "+o.pack+"\n"+Number(o.etb).toLocaleString("en-US")+" ETB via "+o.pay+(o.txId?"\nTransaction ID: "+o.txId:"")+"\nSend code to: "+o.contact.value+"\nPhone: "+o.phone);acts.append(a)}}
-cBtn.addEventListener("click",async()=>{cfmErr("");if(!accepted){cfmErr("unlockHint");return}if(!authOk()){renderAuth();cfmErr("needSignIn");if(gReady)google.accounts.id.prompt();return}const f=getReceipt(),ct=getContact();let ok=true;
+cBtn.addEventListener("click",async()=>{cfmErr("");if(gate.open)return;if(!authOk()){renderAuth();cfmErr("needSignIn");if(gReady)google.accounts.id.prompt();return}const f=getReceipt(),ct=getContact();let ok=true;
 if(!ct.valid){const key=via==="tg"?(tgVal()?"tgErr":"tgReq"):(emVal()?"emailErr":"emReq");setErr(via==="tg"?tgIn:emIn,key);ok=false}
 checkPh();const phOk=PHRE.test(phClean(phVal()));if(!phOk){setErr(phIn,phVal()?"phoneErr":"phoneReq");ok=false}
 const reqTx=needsTxPay();if(reqTx)checkTx();const txCur=reqTx?txVal():"";const txOk=!reqTx||TXRE.test(txCur);if(!txOk){setErr(txIn,txCur?"txErr":"txReq");ok=false}
@@ -1855,6 +1855,8 @@ if(!f){setErr(rIn,"receiptMissing");ok=false}
 const pub=isPubg();let gUid="",gName="";if(pub){gUid=$("#pubg-uid").value.replace(/\s/g,"");gName=$("#pubg-name").value.trim();const uOk=/^\d{6,12}$/.test(gUid),nOk=!!gName;setErr($("#pubg-uid"),uOk?"":"pubgUidErr");setErr($("#pubg-name"),nOk?"":"pubgNameErr");if(!uOk||!nOk){ok=false;(uOk?$("#pubg-name"):$("#pubg-uid")).focus();}}
 if(!ok){(!ct.valid?(via==="tg"?tgIn:emIn):(!phOk?phIn:(!txOk?txIn:upBtn))).focus();return}
 const o={id:newId(),game:sel.game,pack:sel.label,quantity:qty,etb:String(Math.round(Number(sel.etb||0)*qty)),usd:(Number(sel.usd)*qty).toFixed(2),pay:PAY[curPay].name,txId:txCur,contact:{method:ct.method,value:ct.value},phone:phClean(phVal()),gameUid:gUid,gameName:gName,receipt:{name:f.name,size:f.size},created:Date.now(),status:"received",uid:user.sub,gmail:user.email,gname:user.name};
+if(!await askTerms())return;
+if(!authOk()){renderAuth();cfmErr("needSignIn");return}
 cBtn.disabled=true;
 if(ORDER_ENDPOINT){try{const fd=new FormData();fd.append("order_id",o.id);fd.append("id_token",user.credential);fd.append("google_email",user.email);fd.append("google_name",user.name);fd.append("game",o.game);fd.append("pack",o.pack);fd.append("game_uid",o.gameUid||"");fd.append("game_name",o.gameName||"");fd.append("quantity",String(o.quantity));fd.append("amount_etb",o.etb);fd.append("paid_with",o.pay);if(o.txId)fd.append("transaction_id",o.txId);fd.append("send_code_via",o.contact.method);fd.append("send_code_to",o.contact.value);fd.append("phone",o.phone);fd.append("receipt",f,f.name);
 const r=await fetch(ORDER_ENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}});if(!r.ok)throw 0}catch{cBtn.disabled=false;cfmErr("orderFail");return}}
@@ -2148,22 +2150,25 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("click",e=>{if(!onLegal())return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href").length>1)hideLegal()},true);
 addEventListener("popstate",e=>{if(onLegal()&&!(e.state&&e.state.legal))hideLegal()});
 addEventListener("load",()=>{const h=location.hash.slice(1);if(h==="privacy"||h==="terms")showLegal(h,false)});
-/* ---- terms gate: in front of the site until the customer ticks "I agree" ---- */
+/* ---- terms popup: shown before an order is sent ---- */
 const GATE_KEY="ethio-gate-v3";  /* change the version to ask every customer again after you update the terms */
 const gate=$("#gate"),gCheck=$("#gate-check"),gOk=$("#gate-ok"),gBox=$("#gate-box"),gateLangBtn=$("#gate-lang");
 gateLangBtn.addEventListener("click",()=>setLanguage(lang()==="en"?"am":"en",true));
-let accepted=false;try{accepted=!!localStorage.getItem(GATE_KEY)}catch{}
+
 /* copy the full Terms and Privacy text (both languages) into the box; the language switch shows the right one */
 gBox.replaceChildren(...["termsTitle","privacyTitle"].flatMap((k,i)=>{const h=document.createElement("h2");h.dataset.i18n=k;
   const parts=[...document.querySelectorAll('article.lg-doc[data-doc="'+(i?"privacy":"terms")+'"] > .lg')].map(n=>{const c=n.cloneNode(true);c.querySelectorAll("h2,.lg-up").forEach(e=>e.remove());return c});return[h,...parts]}));
-function syncLock(){const on=accepted;cBtn.disabled=!on;cBtn.classList.toggle("is-locked",!on);cBtn.setAttribute("aria-disabled",String(!on));
-  cHint.dataset.i18n=on?"confirmHint":"unlockHint";cHint.textContent=copy[lang()][cHint.dataset.i18n]}
-function acceptGate(){accepted=true;try{localStorage.setItem(GATE_KEY,new Date().toISOString())}catch{}gate.close();syncLock()}
+const gCancel=document.createElement("button");gCancel.type="button";gCancel.className="ghost";gOk.after(gCancel);
+/* shown after Continue at checkout; resolves true only when the box is ticked and the customer continues */
+let gateDone=null;
+function askTerms(){return new Promise(done=>{gCheck.checked=false;gOk.disabled=true;gCancel.textContent=lang()==="am"?"ተመለስ":"Go back";gateDone=done;gate.showModal();gBox.scrollTop=0})}
+function closeGate(ok){const done=gateDone;gateDone=null;if(gate.open)gate.close();if(done)done(ok)}
 gCheck.addEventListener("change",()=>{gOk.disabled=!gCheck.checked});
-gOk.addEventListener("click",()=>{if(gCheck.checked)acceptGate()});
-gate.addEventListener("cancel",e=>{if(!accepted)e.preventDefault()});
-if(!accepted)gate.showModal();
-syncLock();
+gOk.addEventListener("click",()=>{if(gCheck.checked)closeGate(true)});
+gCancel.addEventListener("click",()=>closeGate(false));
+gateLangBtn.addEventListener("click",()=>{gCancel.textContent=lang()==="am"?"ተመለስ":"Go back"});
+gate.addEventListener("close",()=>closeGate(false));
+
 /* at the very bottom of the page, show anything still waiting to fade in (the footer on tall screens) */
 addEventListener("scroll",()=>{if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)$$(".reveal:not(.in)").forEach(e=>e.classList.add("in"))},{passive:true});
 /* quantity buttons */
@@ -2452,6 +2457,7 @@ a.call-btn{justify-content:center;color:inherit;text-decoration:none}
 @media (max-width:640px){a.call-btn{order:1;width:31px;min-width:31px;height:31px;min-height:31px;border-radius:9px}}
 </style>
 <style>.tick:has(.bn-logo) b{color:#f0b90b}</style>
+<style>#gate button.ghost{width:100%;min-height:44px;justify-content:center;margin-top:8px}</style>
 <button id="ec-btn" type="button" aria-label="Chat"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></button>
 <div id="ec-box" hidden>
   <div id="ec-head"><span id="ec-av" aria-hidden="true">🤖</span><div><b>Ethio Assistant</b><small id="ec-sub"></small></div><button type="button" id="ec-lang"></button><button type="button" id="ec-reset" aria-label="Restart">↻</button><button type="button" id="ec-x" aria-label="Close">✕</button></div>
