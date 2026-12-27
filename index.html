@@ -1275,7 +1275,7 @@ header.site-header .actions{margin-left:auto}
   </section>
   <section class="trust reveal" id="trust" aria-label="Payment and delivery">
     <div class="deliver"><span class="d-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong data-i18n="delivery">Delivery within 48 hours or less</strong></span><span class="d-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><strong data-i18n="globalAll">Global gift cards — works worldwide</strong></span></div>
-    <div class="ticker" role="img" data-i18n-aria="payAria" aria-label="Telebirr, Commercial Bank of Ethiopia, M-Pesa"><div class="tick-track"><span class="tick"><span class="tick-ico"><img src="assets/pay-telebirr.png" loading="lazy" decoding="async" alt="" width="112" height="112"></span><b>Telebirr</b></span><span class="tick"><span class="tick-ico"><img src="assets/pay-cbe.png" loading="lazy" decoding="async" alt="" width="176" height="176"></span><b>CBE</b></span><span class="tick"><span class="tick-logo"><img src="assets/pay-mpesa.webp" loading="lazy" decoding="async" alt="M-Pesa" width="640" height="249"></span></span></div></div>
+    <div class="ticker" role="img" data-i18n-aria="payAria" aria-label="Telebirr, Commercial Bank of Ethiopia, M-Pesa"><div class="tick-track"><span class="tick"><span class="tick-ico"><img src="assets/pay-telebirr.png" loading="lazy" decoding="async" alt="" width="112" height="112"></span><b>Telebirr</b></span><span class="tick"><span class="tick-ico"><img src="assets/pay-cbe.png" loading="lazy" decoding="async" alt="" width="176" height="176"></span><b>CBE</b></span><span class="tick"><span class="tick-logo"><img src="assets/pay-mpesa.png" loading="lazy" decoding="async" alt="M-Pesa" width="640" height="249"></span></span></div></div>
   </section>
   <section class="trending" id="trending" aria-labelledby="trend-title">
   <h2 id="trend-title" class="tr-label" data-i18n="trendingNow">Trending now</h2>
@@ -1292,7 +1292,7 @@ header.site-header .actions{margin-left:auto}
       </div>
       <ul class="tr-grid" id="tr-grid"></ul>
       <div class="tr-foot">
-        <div class="tr-pays"><span class="tr-pay"><img src="assets/pay-telebirr.webp" alt="Telebirr" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-cbe.webp" alt="Commercial Bank of Ethiopia" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-mpesa.webp" alt="M-Pesa" loading="lazy" decoding="async"></span></div>
+        <div class="tr-pays"><span class="tr-pay"><img src="assets/pay-telebirr.png" alt="Telebirr" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-cbe.png" alt="Commercial Bank of Ethiopia" loading="lazy" decoding="async"></span><span class="tr-pay"><img src="assets/pay-mpesa.png" alt="M-Pesa" loading="lazy" decoding="async"></span></div>
         <a class="primary tr-buy" href="#cards"><span data-i18n="buyNow">Buy now</span> <span class="arr">&rarr;</span></a>
       </div>
     </article>
@@ -2761,5 +2761,21 @@ window.mountGuides=function(){
   set(location.hash.slice(1),is(location.hash.slice(1)));
 })();
 </script>
+<style>
+/* product panel: the picture area is filled edge to edge */
+.detail-art.psn,.detail.as-page .detail-art.psn{background:linear-gradient(#0072d0,#002470)!important}
+.detail-art.spotify,.detail.as-page .detail-art.spotify{background:#24ce7c!important}
+.detail-art.spotify img{object-fit:contain!important;clip-path:inset(3px)}
+.detail-art.netflix{background:#000!important}
+.detail-art.steam img,.detail-art.xbox img{object-fit:cover!important;object-position:center}
+.detail-art.xbox{background:#02301f!important}
+.tr-icon[src*="spotify" i]{object-fit:contain!important;background:#24ce7c}
+/* payment logos without white boxes */
+.ticker .tick-ico,.ticker .tick-logo,.tr-pay{background:none!important;box-shadow:none!important;border:0!important}
+.ticker .tick-ico{border-radius:0}
+.ticker .tick-ico img{object-fit:contain;padding:0}
+/* dark mode footer uses the page colour; light mode is unchanged */
+[data-theme=dark] footer.site-foot{background:transparent!important;box-shadow:none!important}
+</style>
 </body>
 </html>
