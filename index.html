@@ -2811,5 +2811,12 @@ window.mountGuides=function(){
 nav.main{border:1px solid var(--line)!important;border-radius:14px;background:var(--surface);box-shadow:0 4px 14px rgba(0,0,0,.08);padding:4px 6px!important;margin-top:4px}
 }
 </style>
+<style>
+/* payment buttons: the logo only, no white box */
+.pay-tab .pico,.pay-tab .plogo,.pay-tab .pico.pad{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+.pay-tab .pico img{object-fit:contain!important;padding:0!important}
+/* pale highlight instead of navy, so the blue and brown logos stay visible */
+.pay-tab[id^="tab-"][aria-selected=true]:has(.pico,.plogo){background:rgba(var(--glow),.14)!important;color:var(--text)!important;box-shadow:inset 0 0 0 2px var(--accent)!important}
+</style>
 </body>
 </html>
