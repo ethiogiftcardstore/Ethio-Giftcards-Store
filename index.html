@@ -1909,6 +1909,8 @@ function syncMyOrders(force){
           id:srv.id,
           game:srv.game||prev.game||"",
           pack:srv.pack||prev.pack||"",
+          gameName:srv.gameName||prev.gameName||"",
+          gameUid:srv.gameUid||prev.gameUid||"",
           etb:srv.etb||prev.etb||"0",
           pay:srv.pay||prev.pay||"",
           txId:srv.txId||srv.transaction_id||prev.txId||"",
@@ -1933,6 +1935,25 @@ trId=id?String(id).toUpperCase():null;if(trId)trFilter="all";syncMyOrders(true);
 function hideTrack(){if(!onTrack())return;stopLivePoll();document.body.classList.remove("on-track");trPage.hidden=true;document.title=baseTitle;onScroll()}
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 
+/* "My orders" wording: subscriptions and top-ups have no code */
+function orderWords(o,c){
+  const g=String(o.game||"").toLowerCase(),am=lang()==="am",p=o.game;
+  const sub=/telegram|spotify/.test(g),top=/pubg|free fire|call of duty|blood strike/.test(g);
+  if(!sub&&!top)return c;
+  const to=(/telegram/.test(g)?o.gameName:top?(o.gameUid||o.gameName):"")||(o.contact&&o.contact.value)||"";
+  const who=to?(top?(am?" (ID/ስም፦ "+to+")":" (ID/name: "+to+")"):" "+to):"";
+  return Object.assign({},c,am?{
+    st3:p+" ደርሷል",
+    nConf:"ክፍያዎ ተረጋግጧል። "+p+" እየተዘጋጀ ነው።",
+    nDeliv:top?p+" ወደ አካውንትዎ ተጨምሯል"+who+"።":p+" ደርሷል፦"+who,
+    trSent:"የተላከለት",to:to
+  }:{
+    st3:(top?"Top-up":"Premium")+" delivered",
+    nConf:"Your payment is confirmed. Your "+p+(top?" top-up":"")+" is being prepared.",
+    nDeliv:top?"Your "+p+" top-up has been added to your account"+who+".":p+" has been delivered to"+(who||" your account")+".",
+    trSent:"Delivered to",to:to
+  });
+}
 function renderTrack(){
   const dash=$("#acct-dash"),gateEl=$("#tr-gate");if(!dash)return;
   const c=copy[lang()],inn=authOk();
@@ -2086,6 +2107,7 @@ function renderTrack(){
 
     visible.forEach(o=>{
       const st=o.status;
+      const w=orderWords(o,c),stText={received:w.st1,confirmed:w.st2,delivered:w.st3,issue:c.stIssue},stNote={received:w.nRec,confirmed:w.nConf,delivered:w.nDeliv,issue:c.stIssue};
       const card=mk("div","ord-card"+(o.id===trId?" active":""));
       const top=mk("div","ord-top");
       const left=mk("div");
@@ -2100,7 +2122,7 @@ function renderTrack(){
       /* Horizontal 3-Step Live Progress */
       const prog=mk("div","ord-prog");
       const cur={received:1,confirmed:2,delivered:3,issue:1}[st]||1;
-      [c.st1,c.st2,c.st3].forEach((label,idx)=>{
+      [w.st1,w.st2,w.st3].forEach((label,idx)=>{
         const stepCls=idx<cur?"done":(idx===cur&&st!=="issue"?"now":"");
         const stDiv=mk("div","ord-step "+stepCls);
         stDiv.append(mk("div","ord-bar"),mk("span",null,(idx+1)+". "+label));
@@ -2115,7 +2137,7 @@ function renderTrack(){
         [c.trAmount,Number(o.etb).toLocaleString("en-US")+" ETB"],
         [c.trPaid,o.pay],
         ...(o.txId?[[c.trTx,o.txId]]:[]),
-        [c.trSent,o.contact&&o.contact.value?o.contact.value:"—"],
+        [w!==c&&st!=="delivered"?(lang()==="am"?"የሚላክለት":"Sending to"):w.trSent,w.to||(o.contact&&o.contact.value)||"—"],
         ...(o.phone?[[c.trPhone,o.phone]]:[]),
         [c.trPlaced,new Date(o.created).toLocaleString([],{dateStyle:"medium",timeStyle:"short"})]
       ];
